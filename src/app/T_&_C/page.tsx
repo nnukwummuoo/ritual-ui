@@ -383,8 +383,7 @@ const TermsAndConditions = () => {
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">24. Suspended Accounts (Creators)</h3>
         <p className="mb-6">
-          Suspension of an account does not forfeit earnings from completed bookings. Legitimate earnings for meets
-          that already took place will still be paid out in accordance with our normal payout process.
+          Suspension of an account does not forfeit your earnings. Legitimate earnings already earned on the platform will still be paid out in accordance with our normal payout process.
         </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">25. Lost Account Access (Creators)</h3>

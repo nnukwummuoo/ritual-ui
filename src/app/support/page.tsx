@@ -493,7 +493,7 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "Do I lose my earnings if my account is suspended?",
           answer:
-            "No. Suspension of an account does not forfeit earnings from completed bookings. Legitimate earnings for meets that already took place will still be paid out in accordance with our normal payout process.",
+            "No. Suspension of an account does not forfeit your earnings. Legitimate earnings already earned on the platform will still be paid out in accordance with our normal payout process.",
         },
         {
           question: "What if I lose access to my account?",
