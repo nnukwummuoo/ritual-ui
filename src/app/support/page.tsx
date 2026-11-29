@@ -259,6 +259,11 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           answer:
             "The Universal Passport is Mmeko's one-time verification system for fans.\n\nYou verify your account once by uploading a government ID and a selfie holding that ID. After that, you can book any creator on Mmeko without repeating the full verification process every time.\n\nThis means:\n• You only go through ID verification once\n• Your verified status works across all creators on the platform\n• Creators can trust who's booking them\n• You avoid having to resubmit screening details for every new booking\n\nIt's designed to make booking smoother for you while giving creators the security they need.",
         },
+        {
+          question: "Who can see my ID and selfie?",
+          answer:
+            "Only the creator you send a booking request to, and only so they know who they are meeting. Your ID and selfie are never public and are not shown to other fans or other creators.\n\nOnce the booking is over, the creator's access to those documents is automatically removed. A creator you book later sees them only for that new booking.",
+        },
       ],
     },
     {

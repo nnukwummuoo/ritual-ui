@@ -67,6 +67,12 @@ const TermsAndConditions = () => {
           including their ID and selfie confirmation. This ensures creators always know who they are meeting before
           confirming any booking. Creators may decline any request at their discretion.
         </p>
+        <p className="mb-6">
+          A fan&apos;s ID and selfie are shared with the creator only for the booking in question. Once the booking is
+          over (completed, declined, cancelled, expired or refunded), the creator&apos;s access to those documents is
+          automatically removed. Creators must not copy, download, screenshot, store or share a fan&apos;s verification
+          documents, and doing so may result in account suspension or permanent removal.
+        </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">5. Fan Cancellation Policy</h3>
         <p className="mb-6">
@@ -388,9 +394,9 @@ const TermsAndConditions = () => {
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">25. Lost Account Access (Creators)</h3>
         <p className="mb-6">
-          We cannot recover a lost account. If you lose access to your account (forgotten password or lost recovery
+          We cannot recover a lost account. If you lose access to your account (forgotten password, lost biometric login or lost recovery
           phrase), create a new account and contact Support. After you verify that you are the owner of the previous
-          account, any legitimate outstanding earnings from completed bookings will be transferred/paid out to you.
+          account, any legitimate outstanding earnings will be transferred/paid out to you.
         </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">26. Lost Account Access (Fans)</h3>
