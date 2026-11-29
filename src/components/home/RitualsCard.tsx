@@ -254,14 +254,14 @@ export const RitualsPromoCard: React.FC = () => {
           </div>
           <div>
             <h3 className="text-white font-semibold text-lg">🔥 Today's Rituals</h3>
-            <p className="text-purple-300 text-xs">Creator fan meet stories — live for 24h</p>
+            <p className="text-purple-300 text-xs">Creator fan meet stories — live for 30 days</p>
           </div>
         </div>
         <p className="text-gray-300 text-sm leading-relaxed mb-4">
           Creators share their daily fan meet stories in 15 panels. Watch before they're gone.
         </p>
         <div className="flex items-center gap-2 mb-4">
-          <span className="text-xs px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">⏱️ 24h only</span>
+          <span className="text-xs px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">⏱️ 30 days</span>
           <span className="text-xs px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">🔄 Daily fresh</span>
         </div>
         <button onClick={() => router.push('/ritual')} className="w-full py-3 px-4 rounded-lg text-sm font-medium bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:from-purple-700 hover:to-blue-700 transition-all">

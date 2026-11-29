@@ -35,6 +35,8 @@ import SafetyRulesBanner from "./SafetyRulesBanner";
 import PromotionalBanner from "./PromotionalBanner";
 import HowItWorksCard from "./HowItWorksCard";
 import StartGettingRequestsBanner from "./StartGettingRequestsBanner";
+import axios from "axios";
+import RitualPostCard, { FeedRitual } from "./RitualPostCard";
 
 
 // Utility function to format relative time
@@ -182,6 +184,29 @@ export default function PostsCard() {
   const loadMoreRef = React.useRef<HTMLDivElement>(null); // Ref for intersection observer
   const [autoLoadEnabled, setAutoLoadEnabled] = React.useState(true); // Enable/disable auto-load
   const postRefs = React.useRef<Map<number, HTMLDivElement>>(new Map()); // Track individual post refs for batch loading
+
+const [feedRituals, setFeedRituals] = React.useState<FeedRitual[]>([]);
+
+  // Load live rituals (last 30 days) so they can be mixed into the feed
+  React.useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await axios.get("/api/proxy/api/creator-rituals/feed", {
+          params: { limit: 20, ...(loggedInUserId ? { userId: loggedInUserId } : {}) },
+        });
+        const list = res?.data?.rituals;
+        if (!cancelled && Array.isArray(list)) {
+          setFeedRituals(list.filter((r: FeedRitual) => r?.panels?.length && r?.user));
+        }
+      } catch {
+        /* rituals are optional, ignore */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [loggedInUserId]);
 
   // Performance monitoring
   const {
@@ -544,8 +569,50 @@ export default function PostsCard() {
   // Use directPosts as primary source, fallback to Redux, then local state
   const allPosts = directPosts.length > 0 ? directPosts : (posts.length > 0 ? posts : postResolve);
   const filteredPosts = filterPostsByType(allPosts);
-  const firstPost = filteredPosts[0];
+ const firstPost = filteredPosts[0];
   const remainingPosts = filteredPosts.slice(1);
+
+  // Place each ritual before the first post that is older than it (newest first).
+  // slot 0 = above first post, slot k = above filteredPosts[k], slot length = end of list.
+  const postTime = (p: any) => new Date(p?.createdAt || p?.created_at || p?.date || 0).getTime();
+  const ritualSlots = new Map<number, FeedRitual[]>();
+  if (contentFilter === "all") {
+    const lastLoadedTime = filteredPosts.length ? postTime(filteredPosts[filteredPosts.length - 1]) : 0;
+    [...feedRituals]
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .forEach((r) => {
+        const t = new Date(r.createdAt).getTime();
+        let slot = filteredPosts.findIndex((p) => postTime(p) <= t);
+        if (slot === -1) {
+          // older than every loaded post: only show once there are no more posts to load
+          if (hasMorePosts && t < lastLoadedTime) return;
+          slot = filteredPosts.length;
+        }
+        ritualSlots.set(slot, [...(ritualSlots.get(slot) || []), r]);
+      });
+  }
+  // Work out which item is 2nd in the merged feed (post or ritual) so the Rituals carousel follows it
+  const orderKeys: string[] = [];
+  for (let k = 0; k <= filteredPosts.length; k++) {
+    (ritualSlots.get(k) || []).forEach((r) => orderKeys.push(`r:${r._id}`));
+    if (k < filteredPosts.length) orderKeys.push(`p:${k}`);
+  }
+  const secondKey = orderKeys[1];
+  const carouselEl = (
+    <div className="md:hidden mx-auto max-w-[30rem] w-full">
+      <RitualsCard />
+    </div>
+  );
+
+  const renderRitualList = (list: FeedRitual[]) =>
+    list.map((r) => (
+      <React.Fragment key={`ritual-${r._id}`}>
+        <RitualPostCard ritual={r} loggedInUserId={loggedInUserId || ""} username={username} />
+        {secondKey === `r:${r._id}` && carouselEl}
+      </React.Fragment>
+    ));
+  const renderRituals = (slot: number) => renderRitualList(ritualSlots.get(slot) || []);
+  const firstRituals = ritualSlots.get(0) || [];
 
   // Determine if we should use virtualization (for large lists)
   const shouldUseVirtualization = useVirtualization && filteredPosts.length > 20;
@@ -639,6 +706,22 @@ export default function PostsCard() {
 <div className="mx-auto max-w-[30rem] w-full"><PromotionalBanner /></div>
 <div className="mx-auto max-w-[30rem] w-full"><StartGettingRequestsBanner /></div>
 
+     {firstRituals.length > 0 && (
+        <div className="flex flex-col gap-6">
+          {/* newest item is a ritual: show it, then Creators for you, then any other new rituals */}
+          <RitualPostCard
+            key={`ritual-${firstRituals[0]._id}`}
+            ritual={firstRituals[0]}
+            loggedInUserId={loggedInUserId || ""}
+            username={username}
+          />
+          <div className="md:hidden mx-auto max-w-[30rem] w-full">
+            <CreatorCards />
+          </div>
+          {renderRitualList(firstRituals.slice(1))}
+        </div>
+      )}
+
       {/* First Post - Always render normally for better UX */}
       {firstPost && !shouldUseVirtualization && (
         <FirstPost
@@ -657,6 +740,8 @@ export default function PostsCard() {
           photolink={photolink}
         />
       )}
+
+      {secondKey === "p:0" && firstPost && !shouldUseVirtualization && carouselEl}
 
       {/* Posts Rendering - Choose between virtualized and lazy loading */}
       {shouldUseVirtualization ? (
@@ -685,8 +770,9 @@ export default function PostsCard() {
             {/* <SafetyRulesBanner /> */}
             {remainingPosts.map((post, index) => (
               <React.Fragment key={post?.postid || post?.id || post?._id || index}>
+              
                 {/* Inject How It Works + Creator Cards above first post */}
-                {index === 0 && (
+               {index === 0 && firstRituals.length === 0 && (
                   <div className="flex flex-col gap-3 -mt-1 -mb-2">
                     <div className="mx-auto max-w-[30rem] w-full">
                       {/* <HowItWorksCard /> */}
@@ -696,6 +782,7 @@ export default function PostsCard() {
 </div>
                   </div>
                 )}
+                {renderRituals(index + 1)}
                 <div
                   ref={(el) => {
                     if (el) {
@@ -723,8 +810,8 @@ export default function PostsCard() {
                     isFirstPost={index === 0}
                   />
                 </div>
-                {/* After post 2 (index 1): TopFans desktop, RitualsCard mobile */}
-                {index === 0 && (
+               {/* Rituals carousel (mobile): always right after the 2nd item in the feed */}
+                {secondKey === `p:${index + 1}` && (
                   <>
                  
                     {/* <div className="hidden lg:block mx-auto max-w-[30rem] w-full">
@@ -766,8 +853,9 @@ export default function PostsCard() {
                     <NewRitualCard />
                   </div>
                 )} */}
-              </React.Fragment>
+             </React.Fragment>
             ))}
+            {filteredPosts.length > 0 && renderRituals(filteredPosts.length)}
           </div>
         </>
       )}
