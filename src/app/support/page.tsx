@@ -491,9 +491,9 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
       title: "Suspended & Lost Accounts",
       items: [
         {
-          question: "Do I lose my earnings if my account is suspended?",
+          question: "Do I lose my earnings if my account is suspended or Banned?",
           answer:
-            "No. Suspension of an account does not forfeit your earnings. Legitimate earnings already earned on the platform will still be paid out in accordance with our normal payout process.",
+            "No. A suspension or ban does not cancel legitimate earnings already earned. Confirmed balances will be paid out to your connected wallet after review, in accordance with our normal payout process.",
         },
         {
           question: "What if I lose access to my account?",

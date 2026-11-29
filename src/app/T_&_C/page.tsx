@@ -381,9 +381,9 @@ const TermsAndConditions = () => {
           False disputes or abuse of the system will result in account suspension or permanent ban.
         </p>
 
-        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">24. Suspended Accounts (Creators)</h3>
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">24. Suspended or Banned Accounts (Creators)</h3>
         <p className="mb-6">
-          Suspension of an account does not forfeit your earnings. Legitimate earnings already earned on the platform will still be paid out in accordance with our normal payout process.
+          A suspension or ban does not cancel legitimate earnings already earned. Confirmed balances will be paid out to your connected wallet after review, in accordance with our normal payout process.
         </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">25. Lost Account Access (Creators)</h3>
