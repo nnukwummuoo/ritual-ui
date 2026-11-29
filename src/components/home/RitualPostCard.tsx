@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import axios from "axios";
 import { BadgeCheck, Volume2, VolumeX, Heart, Eye, MessageCircle, ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
 import VIPBadge from "@/components/VIPBadge";
+import CommentModal from "@/components/CommentModal";
+import { StoryProvider } from "@/contexts/StoryContext";
 import { getImageSource } from "@/lib/imageUtils";
 
 export interface FeedRitual {
@@ -65,6 +67,8 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleted, setDeleted] = useState(false);
+  const [commentsOpen, setCommentsOpen] = useState(false);
+  const [commentTotal, setCommentTotal] = useState(ritual.commentCount ?? 0);
   const isOwner = !!loggedInUserId && String(ritual.userId) === String(loggedInUserId);
 
   const u = ritual.user || {};
@@ -305,10 +309,10 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
             <Heart size={18} className={liked ? "text-[#9b59f5]" : ""} fill={liked ? "#9b59f5" : "none"} />
             <span>{likeCount}</span>
           </button>
-          <span className="flex items-center gap-1.5 text-sm">
+          <button type="button" onClick={() => setCommentsOpen(true)} className="flex items-center gap-1.5 text-sm">
             <MessageCircle size={18} />
-            {ritual.commentCount ?? 0}
-          </span>
+            {commentTotal}
+          </button>
           <span className="flex items-center gap-1.5 text-sm">
             <Eye size={18} />
             {ritual.views || 0}
@@ -322,6 +326,28 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
          Open Ritual →
         </button>
       </div>
+
+      <StoryProvider>
+        <CommentModal
+          isOpen={commentsOpen}
+          onClose={() => {
+            setCommentsOpen(false);
+            // refresh the count shown on the card
+            axios
+              .get(`/api/proxy/api/creator-rituals/${ritual._id}`)
+              .then((res) => {
+                const list = res?.data?.ritual?.comments;
+                if (Array.isArray(list)) setCommentTotal(list.length);
+              })
+              .catch(() => {});
+          }}
+          storyId={ritual._id}
+          storyTitle={ritual.title}
+          userId={loggedInUserId}
+          username={username || ""}
+          isCreatorRitual={true}
+        />
+      </StoryProvider>
 
       {confirmOpen && (
         <div

@@ -48,7 +48,7 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What if I lose my 12-secret-phrase?",
           answer:
-            "If you can still sign in with biometric login (for example a passkey synced to your Google or Apple account), you can keep using your account and view or save your phrase again from Settings. If you have lost your password, your phrase and every other way to sign in, your account cannot be recovered. Keep it safe.",
+            "If you can still sign in with biometric login (for example a passkey synced to your Google or Apple account), you can keep using your account and view or save your phrase again from Settings. If you have lost your password, your phrase and every other way to sign in, your account cannot be recovered. Keep it safe. You can create a new account and contact Support: after you verify you own the old account, eligible earnings (creators) or your remaining Gold balance (fans) can be transferred to you. Purchased Gold cannot be withdrawn as cash.",
         },
       ],
     },
@@ -258,6 +258,17 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           question: "What is the Universal Passport?",
           answer:
             "The Universal Passport is Mmeko's one-time verification system for fans.\n\nYou verify your account once by uploading a government ID and a selfie holding that ID. After that, you can book any creator on Mmeko without repeating the full verification process every time.\n\nThis means:\n• You only go through ID verification once\n• Your verified status works across all creators on the platform\n• Creators can trust who's booking them\n• You avoid having to resubmit screening details for every new booking\n\nIt's designed to make booking smoother for you while giving creators the security they need.",
+        },
+      ],
+    },
+    {
+      icon: "🔐",
+      title: "Lost Account Access",
+      items: [
+        {
+          question: "What if I lose access to my account?",
+          answer:
+            "We cannot recover a lost account. If you lose access, create a new account and contact Support. After you verify that you are the owner of the previous account with government ID and selfie, any remaining Gold balance will be transferred to your new account. Purchased Gold cannot be withdrawn as cash.",
         },
       ],
     },
@@ -472,6 +483,22 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "Does the platform profit from this fee?",
           answer: "⚙ No. The fee only covers blockchain and processing expenses — not a platform charge.",
+        },
+      ],
+    },
+    {
+      icon: "🔐",
+      title: "Suspended & Lost Accounts",
+      items: [
+        {
+          question: "Do I lose my earnings if my account is suspended?",
+          answer:
+            "No. Suspension of an account does not forfeit earnings from completed bookings. Legitimate earnings for meets that already took place will still be paid out in accordance with our normal payout process.",
+        },
+        {
+          question: "What if I lose access to my account?",
+          answer:
+            "We cannot recover a lost account. If you lose access to your account (forgotten password or lost recovery phrase), create a new account and contact Support. After you verify that you are the owner of the previous account, any legitimate outstanding earnings from completed bookings will be transferred/paid out to you.",
         },
       ],
     },

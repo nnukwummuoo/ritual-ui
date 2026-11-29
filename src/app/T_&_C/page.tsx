@@ -380,6 +380,26 @@ const TermsAndConditions = () => {
         <p className="mb-6">
           False disputes or abuse of the system will result in account suspension or permanent ban.
         </p>
+
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">24. Suspended Accounts (Creators)</h3>
+        <p className="mb-6">
+          Suspension of an account does not forfeit earnings from completed bookings. Legitimate earnings for meets
+          that already took place will still be paid out in accordance with our normal payout process.
+        </p>
+
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">25. Lost Account Access (Creators)</h3>
+        <p className="mb-6">
+          We cannot recover a lost account. If you lose access to your account (forgotten password or lost recovery
+          phrase), create a new account and contact Support. After you verify that you are the owner of the previous
+          account, any legitimate outstanding earnings from completed bookings will be transferred/paid out to you.
+        </p>
+
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">26. Lost Account Access (Fans)</h3>
+        <p className="mb-6">
+          We cannot recover a lost account. If you lose access, create a new account and contact Support. After you
+          verify that you are the owner of the previous account with government ID and selfie, any remaining Gold
+          balance will be transferred to your new account. Purchased Gold cannot be withdrawn as cash.
+        </p>
       </div>
     </div>
   );
