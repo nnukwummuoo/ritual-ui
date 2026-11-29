@@ -262,7 +262,7 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "Who can see my ID and selfie?",
           answer:
-            "Only the creator you send a booking request to, and only so they know who they are meeting. Your ID and selfie are never public and are not shown to other fans or other creators.\n\nOnce the booking is over, the creator's access to those documents is automatically removed. A creator you book later sees them only for that new booking.",
+            "Only the creator you send a booking request to, and only so they know who they are meeting. Your ID and selfie are never public and are not shown to other fans or other creators.\n\nOnce the booking is over (completed, declined, cancelled, expired or refunded), the creator's access to those documents is automatically removed. A creator you book later sees them only for that new booking.",
         },
       ],
     },
