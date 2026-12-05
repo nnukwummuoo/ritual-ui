@@ -81,7 +81,7 @@ export default function BlogPage() {
         <Link href="/" className="text-lg font-extrabold tracking-tight text-white">
           Mmeko
         </Link>
-        <nav className="flex items-center gap-2 text-sm">
+        <div role="navigation" aria-label="Main" className="flex items-center gap-2 text-sm">
           <Link href="/creators" className="hidden rounded-full px-3 py-2 text-slate-400 hover:text-white sm:block">
             Creators
           </Link>
@@ -94,7 +94,7 @@ export default function BlogPage() {
           >
             Join Mmeko
           </Link>
-        </nav>
+       </div>
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-20 md:px-6">

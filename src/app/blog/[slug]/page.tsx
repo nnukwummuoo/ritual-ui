@@ -94,11 +94,11 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
       <main className="mx-auto max-w-3xl px-4 pb-20 md:px-6">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500">
+        <div role="navigation" aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500">
           <Link href="/blog" className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-[#161b2e] px-3 py-1.5 text-slate-300 hover:text-white">
-            ← All articles
+          ← All articles
           </Link>
-        </nav>
+        </div>
 
         {/* Header */}
         <article>
@@ -121,7 +121,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
           {/* In this article */}
           {headings.length > 2 && (
-            <nav aria-label="In this article" className="mt-6 rounded-3xl border border-white/[0.08] bg-[#0d1220] p-5">
+            <div role="navigation" aria-label="In this article" className="mt-6 rounded-3xl border border-white/[0.08] bg-[#0d1220] p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">In this article</p>
               <ul className="mt-3 space-y-1.5 text-sm">
                 {headings.map((h) => (
@@ -132,7 +132,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
                   </li>
                 ))}
               </ul>
-            </nav>
+            </div>
           )}
 
           {/* Body */}
