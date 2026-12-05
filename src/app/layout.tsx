@@ -41,9 +41,19 @@ export const metadata: Metadata = {
     default: "Mmeko",
   },
   description: "The platform where fans meet creators safely. Structured fan meets, calls, PPV content and exclusive sales. You keep 100%. Always.",
+ metadataBase: new URL("https://mmeko.com"),
   alternates: {
-    canonical: 'https://mmeko.com',
+    canonical: "./", // each page points to itself, not the homepage
   },
+  openGraph: {
+    type: "website",
+    siteName: "Mmeko",
+    title: "Mmeko",
+    description: "The platform where fans meet creators safely. Structured fan meets, calls, PPV content and exclusive sales. You keep 100%. Always.",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true },
   manifest: "/manifest.json",
 };
 

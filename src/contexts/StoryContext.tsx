@@ -122,7 +122,7 @@ const refreshStoryData = async (storyId: string, isCreatorRitual = false) => {
 const getStoryComments = async (storyId: string, isCreatorRitual = false) => {
     try {
         if (isCreatorRitual) {
-            const response = await axios.get(`/api/proxy/api/creator-rituals/${storyId}`);
+            const response = await axios.get(`/api/proxy/api/creator-rituals/${storyId}?noView=1`);
             return response.data.ritual?.comments || [];
         }
         const response = await axios.get(`/api/proxy/api/ai-story/stories/${storyId}`);

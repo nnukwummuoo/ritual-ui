@@ -81,8 +81,8 @@ const Community = () => {
             <section className="mb-6">
                 <h2 className="text-xl font-semibold text-gray-300">🛡️ 5. No Prostitution or Escorting</h2>
                 <ul className="mt-2 text-gray-400 list-disc list-inside space-y-2">
-                <li>Offering or requesting sexual services in exchange for money or gifts is strictly forbidden.</li>
-                <li>Fan Dates and Fan Meets must remain non-sexual in both agreement and intent.</li>
+               <li>Prostitution and escorting are strictly forbidden. Do not offer, request or arrange sex in exchange for money or gifts.</li>
+                <li>Bookings on Mmeko (Fan Dates, Fan Meets) must never include or promise sex as part of the agreement or payment.</li>
                 </ul>
             </section>
 
@@ -98,7 +98,7 @@ const Community = () => {
             <section className="mb-6">
                 <h2 className="text-xl font-semibold text-gray-300">📷 7. Content Guidelines</h2>
                 <ul className="mt-2 text-gray-400 list-disc list-inside space-y-2">
-                <li>Do not post: pornographic material, or child exploitation of any kind — real or implied.</li>
+                <li>Explicit content is only allowed inside Exclusive content and PPV, never in public areas. Child exploitation of any kind — real or implied — is never allowed and results in an immediate permanent ban.</li>
                 <li>All uploaded content must be original or you must have full legal rights to share it.</li>
                 <li>Stolen, copyrighted, or impersonated content will result in immediate removal and account ban.</li>
                 </ul>
@@ -147,6 +147,14 @@ const Community = () => {
                 <li><strong>24-Hour Rule:</strong> If a fan books and goes silent, meaning no reply within 24 hours, the creator can contact Support and the payment will be released to the creator.</li>
                 <li>Fans: always reply to booking messages promptly. Going silent after booking means you forfeit the payment.</li>
                 </ul>
+            </section>
+
+           
+           <section className="mb-6">
+                <h2 className="text-xl font-semibold text-gray-300">📈 13. Fair Rankings</h2>
+                <p className="mt-2 text-gray-400">
+                Creator rankings are based on merit: real portfolio views from registered users and current online status. Rankings cannot be bought. Manipulating rankings or views, such as using fake accounts, bots, or repeatedly viewing your own portfolio, is not allowed and may result in suspension or removal.
+                </p>
             </section>
 
             <section className="mb-6">

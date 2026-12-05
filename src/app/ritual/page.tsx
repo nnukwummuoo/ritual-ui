@@ -31,6 +31,7 @@ interface Story {
   comments?: Array<{ userId: string; username: string; text: string; createdAt: string; }>;
   createdAt: string;
   isCreatorRitual?: boolean;
+   user?: any;
 }
 
 export default function RitualPage() {
@@ -78,7 +79,7 @@ useEffect(() => {
         })),
         coverImage: r.coverImage || null, views: r.views || 0, likes: r.likes || 0,
         likedBy: r.likedBy || [], comments: r.comments || [],
-        createdAt: r.createdAt, isCreatorRitual: true,
+        createdAt: r.createdAt, isCreatorRitual: true, user: r.user || null,
       }));
       setStories(rituals);
       setLoading(false);
@@ -104,7 +105,7 @@ useEffect(() => {
       })),
       coverImage: r.coverImage || null, views: r.views || 0, likes: r.likes || 0,
       likedBy: r.likedBy || [], comments: r.comments || [],
-      createdAt: r.createdAt, isCreatorRitual: true,
+      createdAt: r.createdAt, isCreatorRitual: true, user: r.user || null,
     }));
     tryRedirect(rituals);
     setStories(rituals);
@@ -124,7 +125,7 @@ useEffect(() => {
         })),
         coverImage: r.coverImage || null, views: r.views || 0, likes: r.likes || 0,
         likedBy: r.likedBy || [], comments: r.comments || [],
-        createdAt: r.createdAt, isCreatorRitual: true,
+        createdAt: r.createdAt, isCreatorRitual: true, user: r.user || null,
       }));
       setStories(rituals);
       rituals.forEach(s => refreshStoryData(s._id));
@@ -219,10 +220,15 @@ useEffect(() => {
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-                {/* Badge: creator vs AI */}
-                {story.isCreatorRitual && (
-                  <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-                    🔥 Creator
+               {/* Tag: only for verified creators / fans */}
+                {story.user?.creator_verified && (
+                  <div className="absolute top-2 left-2 rounded-full border border-[#f5c451]/30 bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-[#f5c451] backdrop-blur-md">
+                    Creator
+                  </div>
+                )}
+                {!story.user?.creator_verified && story.user?.fan_verified && (
+                  <div className="absolute top-2 left-2 rounded-full border border-[#2dd4bf]/30 bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-[#2dd4bf] backdrop-blur-md">
+                    Fan
                   </div>
                 )}
 

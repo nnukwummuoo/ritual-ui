@@ -25,6 +25,12 @@ const publicRoutes = [
   '/creators',
   '/offline',
   '/banned',
+ '/discover',
+  '/feed',
+  '/search',
+  '/learn-more',
+  '/be-a-creator',
+  '/vip',
 ];
 
 const prohibitedRoutes = [
@@ -45,6 +51,24 @@ const adminRoutes = [
 ];
 
 const PUBLIC_PROFILE_ROUTE = /^\/@[^/]+$/;
+
+// Top-level app routes. Any OTHER single-segment path (/username) is a public creator/fan profile.
+const RESERVED_ROOTS = new Set([
+  'T_&_C', 'about', 'api', 'auth', 'banned', 'be-a-creator', 'blog', 'buy-gold', 'change-log',
+  'collections', 'createcreator', 'creator', 'creators', 'discover', 'explorer', 'fans', 'feed',
+  'feedback', 'following', 'gold', 'goldstat', 'guidelines', 'learn-more', 'login', 'message',
+  'mmeko', 'notifications', 'offline', 'portfolio', 'post', 'privacy-policy', 'quickchat',
+  'refer-and-earn', 'ritual', 'search', 'settings', 'support', 'test-middleware', 'upload',
+  'upload-ritual', 'verify-creators', 'vip', 'whats-new', 'robots.txt', 'sitemap.xml', 'llms.txt',
+]);
+
+const isProfilePath = (p: string) => {
+  const m = /^\/([^/]+)$/.exec(p);
+  if (!m) return false;
+  let seg = m[1];
+  try { seg = decodeURIComponent(seg); } catch {}
+  return !RESERVED_ROOTS.has(seg.replace(/^@/, '')) && !RESERVED_ROOTS.has(seg);
+};
 
 const PUBLIC_FILE = /\.(.*)$/;
 
@@ -76,7 +100,10 @@ export async function middleware(request: NextRequest) {
   publicRoutes.includes(pathname) ||
   publicRoutePrefixes.some((prefix) => pathname.startsWith(prefix)) ||
   PUBLIC_PROFILE_ROUTE.test(pathname) ||
-  pathname.startsWith('/portfolio/') ; 
+  isProfilePath(pathname) ||
+  pathname.startsWith('/portfolio/') ||
+  pathname.startsWith('/post/') ||
+  pathname.startsWith('/ritual/'); 
   
   const isProhibitedRoute = prohibitedRoutes.some((route) => pathname === route);
   const isAdminRoute = adminRoutes.some((route) => pathname.startsWith(route));

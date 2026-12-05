@@ -1,0 +1,31 @@
+import type { MetadataRoute } from "next";
+
+const SITE = "https://mmeko.com";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
+  const pages: { path: string; priority: number; freq: "daily" | "weekly" | "monthly" }[] = [
+    { path: "", priority: 1, freq: "daily" },
+    { path: "/creators", priority: 0.9, freq: "daily" },
+    { path: "/discover", priority: 0.7, freq: "daily" },
+    { path: "/feed", priority: 0.7, freq: "daily" },
+    { path: "/be-a-creator", priority: 0.8, freq: "monthly" },
+    { path: "/learn-more", priority: 0.7, freq: "monthly" },
+    { path: "/vip", priority: 0.6, freq: "monthly" },
+    { path: "/about", priority: 0.6, freq: "monthly" },
+    { path: "/support", priority: 0.6, freq: "weekly" },
+    { path: "/guidelines", priority: 0.5, freq: "monthly" },
+    { path: "/T_%26_C", priority: 0.5, freq: "monthly" },
+    { path: "/privacy-policy", priority: 0.5, freq: "monthly" },
+    { path: "/whats-new", priority: 0.4, freq: "weekly" },
+    { path: "/change-log", priority: 0.3, freq: "weekly" },
+    { path: "/blog", priority: 0.4, freq: "weekly" },
+  ];
+
+  return pages.map((p) => ({
+    url: `${SITE}${p.path}`,
+    lastModified: now,
+    changeFrequency: p.freq,
+    priority: p.priority,
+  }));
+}

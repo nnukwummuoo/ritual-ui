@@ -334,7 +334,7 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
             setCommentsOpen(false);
             // refresh the count shown on the card
             axios
-              .get(`/api/proxy/api/creator-rituals/${ritual._id}`)
+              .get(`/api/proxy/api/creator-rituals/${ritual._id}?noView=1`)
               .then((res) => {
                 const list = res?.data?.ritual?.comments;
                 if (Array.isArray(list)) setCommentTotal(list.length);

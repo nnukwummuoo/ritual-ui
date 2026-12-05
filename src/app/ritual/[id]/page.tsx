@@ -11,6 +11,8 @@ import { useStory } from '@/contexts/StoryContext';
 import { useSelector } from 'react-redux';
 import type { RootState } from '@/store/store';
 import CommentModal from '@/components/CommentModal';
+import VIPBadge from '@/components/VIPBadge';
+import { BadgeCheck } from 'lucide-react';
 
 interface Panel { panel_number: number; text: string; imageUrl: string | null; }
 interface Story {
@@ -22,6 +24,7 @@ interface Story {
   createdAt: string;
   isCreatorRitual?: boolean;
   song?: string | null;
+  user?: any;
 }
 
 // ── Per-ritual state (panel index + like count) ───────────────────────────────
@@ -57,6 +60,10 @@ function RitualRow({
 
 const [creatorPhoto, setCreatorPhoto] = useState<string | null>(null);
   const [creatorName, setCreatorName] = useState<string | null>(null);
+  const [creatorUser, setCreatorUser] = useState<any>(null);
+  const poster = story.user || creatorUser || {};
+  const posterVerified = !!(poster.creator_verified || poster.fan_verified);
+  const posterTag = poster.creator_verified ? 'Creator' : poster.fan_verified ? 'Fan' : null;
 
   // ── Ritual music playback ────────────────────────────────────────────
   const musicRef = useRef<HTMLAudioElement | null>(null);
@@ -102,6 +109,7 @@ const [creatorPhoto, setCreatorPhoto] = useState<string | null>(null);
       .then(res => {
         const user = res.data?.user || res.data?.profile || res.data;
         setCreatorPhoto(user?.photolink || null);
+        setCreatorUser(user || null);
         setCreatorName(`${user?.firstname || ''} ${user?.lastname || ''}`.trim() || user?.username || null);
       })
       .catch(() => {});
@@ -370,18 +378,18 @@ const handleLike = async (e: React.MouseEvent) => {
 
       {/* ACTION BAR — right side */}
 <div className="absolute right-4 md:right-6 bottom-48 md:bottom-1/3 z-20 flex flex-col gap-6">
-         {/* CREATOR AVATAR — now inside action bar */}
+        {/* CREATOR AVATAR — now inside action bar */}
   {isActive && (
     <motion.div
       className="flex flex-col items-center gap-1 cursor-pointer"
       onClick={(e) => { e.stopPropagation(); router.push(`/${story.userId}`); }}
     >
-      <div className="w-12 h-12 rounded-full p-[2px]"
+      <div className="relative w-12 h-12 rounded-full p-[2px]"
         style={{ background: 'linear-gradient(135deg,#6c63ff,#9b59f5)' }}>
         <div className="w-full h-full rounded-full overflow-hidden bg-black">
-          {creatorPhoto ? (
+          {(creatorPhoto || poster.photolink) ? (
             <img
-              src={getImageSource(creatorPhoto, 'profile').src}
+              src={getImageSource(creatorPhoto || poster.photolink, 'profile').src}
               alt="Creator"
               className="w-full h-full object-cover"
               onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
@@ -393,8 +401,26 @@ const handleLike = async (e: React.MouseEvent) => {
             </div>
           )}
         </div>
+        <VIPBadge size="md" className="absolute -top-2 -right-2 z-10" isVip={!!poster.isVip} vipEndDate={poster.vipEndDate || undefined} />
       </div>
-      <span className="text-white/60 text-[10px] text-center leading-tight">Profile</span>
+
+      {/* name + verified badge */}
+      <span className="flex max-w-[84px] items-center justify-center gap-0.5 text-white text-[11px] font-semibold leading-tight drop-shadow">
+        <span className="truncate">{poster.username || 'Profile'}</span>
+        {posterVerified && <BadgeCheck size={13} fill="#6c63ff" className="text-white shrink-0" />}
+      </span>
+
+      {/* creator / fan tag */}
+      {posterTag === 'Creator' && (
+        <span className="rounded-full border border-[#f5c451]/30 bg-black/50 px-2 py-0.5 text-[9px] font-semibold text-[#f5c451] backdrop-blur-md">
+          Creator
+        </span>
+      )}
+      {posterTag === 'Fan' && (
+        <span className="rounded-full border border-[#2dd4bf]/30 bg-black/50 px-2 py-0.5 text-[9px] font-semibold text-[#2dd4bf] backdrop-blur-md">
+          Fan
+        </span>
+      )}
     </motion.div>
   )}
 
@@ -531,6 +557,7 @@ let creatorRituals: Story[] = creatorRes[0].status === 'fulfilled'
       comments: r.comments || [],
       createdAt: r.createdAt,
       isCreatorRitual: true,
+      user: r.user || null,
     }))
   : [];
 
@@ -561,6 +588,7 @@ if (!foundInFeed) {
         comments: r.comments || [],
         createdAt: r.createdAt,
         isCreatorRitual: true,
+        user: r.user || null,
       };
       // Put it at the front so it's index 0
       creatorRituals = [singleStory, ...creatorRituals];

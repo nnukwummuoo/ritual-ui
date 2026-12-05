@@ -2239,7 +2239,31 @@ const formatTimer = (seconds: number) => {
               </InfoSection>
             )}
 
-            {/* Safety Rules */}
+            {/* 15 Minute & 24 Hour rules for fan */}
+{type === "fan" && hosttype?.toLowerCase() !== "fan call" && (
+  <div className="flex items-start gap-3 mb-4">
+    <span className="text-xl mt-1">⏱️</span>
+    <div>
+      <h3 className="font-semibold text-gray-800">Payment Release Rules</h3>
+
+      <p className="text-gray-800 text-sm font-semibold mt-2">15 Minute Rule</p>
+      <ul className="text-gray-600 text-sm mt-1 space-y-1">
+        <li>• <span className="font-medium text-gray-700">At the meeting point:</span> If the creator arrives and you don&apos;t respond within 15 minutes, they may leave and contact Support, and your payment will be released to them.</li>
+        <li>• <span className="font-medium text-gray-700">After the {hosttype?.toLowerCase() === "fan date" ? "date" : "meet"}:</span> The creator will mark it as complete and you&apos;ll be reminded to do the same. If you don&apos;t release the payment within 15 minutes, the creator can contact Support and it will be released to them immediately.</li>
+      </ul>
+
+      <p className="text-gray-800 text-sm font-semibold mt-3">24 Hour Rule</p>
+      <p className="text-gray-600 text-sm mt-1">
+        Once you book, reply to the creator&apos;s messages promptly. If you go silent and don&apos;t reply within 24 hours, the creator can contact Support and your payment will be released to them.
+      </p>
+      <p className="text-gray-600 text-sm mt-1.5">
+                  The reason is simple: if a fan is not responding, there is no real arrangement. You shouldn’t have to keep waiting or travel when they have gone silent. Your protection is in the chat record.
+                </p>
+    </div>
+  </div>
+)}
+
+{/* Off-Platform Safety Notice */}
             <InfoSection
               icon="🛡️"
               title="Safety Rules (Important!)"

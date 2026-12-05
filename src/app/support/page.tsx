@@ -102,7 +102,11 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
 },
         {
           question: "What if a fan/creator breaks the rules?",
-          answer: "Use the Report button. Our team will review immediately and take action.",
+         answer: "Use the Report button. Our team will review immediately and take action.",
+        },
+        {
+          question: "When can an account be suspended or banned?",
+          answer: "We only suspend or ban accounts when there is a clear violation of our Terms, suspected fraud, or behavior that puts the platform or other users at risk. Legitimate earnings already earned remain subject to our normal payout process.",
         },
       ],
     },
@@ -274,6 +278,11 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           question: "What if I lose access to my account?",
           answer:
             "We cannot recover a lost account. If you lose access, create a new account and contact Support. After you verify that you are the owner of the previous account with government ID and selfie, any remaining Gold balance will be transferred to your new account. Purchased Gold cannot be withdrawn as cash.",
+        },
+        {
+          question: "Is there a time limit to get my Gold back?",
+          answer:
+            "Yes. You have 6 months to create a new account, verify it, and contact Support to request transfer of any legitimate earnings or Gold from a previous account you can no longer access. After 6 months, transfer requests may be declined.",
         },
       ],
     },
@@ -505,6 +514,11 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           answer:
             "We cannot recover a lost account. If you lose access to your account (forgotten password or lost recovery phrase), create a new account and contact Support. After you verify that you are the owner of the previous account, any legitimate outstanding earnings from completed bookings will be transferred/paid out to you.",
         },
+        {
+          question: "Is there a time limit to claim my earnings from a lost account?",
+          answer:
+            "Yes. You have 6 months to create a new account, verify it, and contact Support to request transfer of any legitimate earnings or Gold from a previous account you can no longer access. After 6 months, transfer requests may be declined.",
+        },
       ],
     },
   ],
@@ -677,7 +691,7 @@ Timestamp: ${new Date().toLocaleString()}`;
                 </div>
                 <div className="flex items-center gap-3 text-sm text-gray-300">
                   <FaClock className="w-4 h-4 text-gray-500" />
-                  24/7 Support · replies within 24h
+                  24/7 Support · replies within 1h
                 </div>
               </div>
             </div>

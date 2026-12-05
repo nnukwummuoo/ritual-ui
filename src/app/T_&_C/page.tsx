@@ -405,6 +405,20 @@ const TermsAndConditions = () => {
           verify that you are the owner of the previous account with government ID and selfie, any remaining Gold
           balance will be transferred to your new account. Purchased Gold cannot be withdrawn as cash.
         </p>
+
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">27. Lost Account Access – Time Limit</h3>
+        <p className="mb-6">
+          You have 6 months to create a new account, verify it, and contact Support to request transfer of any
+          legitimate earnings or Gold from a previous account you can no longer access. After 6 months, transfer
+          requests may be declined.
+        </p>
+
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">28. Account Suspension and Bans</h3>
+        <p className="mb-6">
+          We only suspend or ban accounts when there is a clear violation of our Terms, suspected fraud, or behavior
+          that puts the platform or other users at risk. Legitimate earnings already earned remain subject to our
+          normal payout process.
+        </p>
       </div>
     </div>
   );

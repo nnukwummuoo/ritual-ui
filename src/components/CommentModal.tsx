@@ -4,12 +4,22 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { IoClose, IoSend } from 'react-icons/io5';
 import { useStory } from '@/contexts/StoryContext';
+import { BadgeCheck } from 'lucide-react';
+import VIPBadge from '@/components/VIPBadge';
+import { getImageSource } from '@/lib/imageUtils';
 
 interface Comment {
     userId: string;
     username: string;
     text: string;
     createdAt: string;
+    photolink?: string;
+    firstname?: string;
+    lastname?: string;
+    isVip?: boolean;
+    vipEndDate?: string | null;
+    creator_verified?: boolean;
+    fan_verified?: boolean;
 }
 
 interface CommentModalProps {
@@ -91,7 +101,7 @@ export default function CommentModal({ isOpen, onClose, storyId, storyTitle, use
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={onClose}
-                        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
+                        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200]"
                     />
 
                     {/* Modal */}
@@ -100,7 +110,7 @@ export default function CommentModal({ isOpen, onClose, storyId, storyTitle, use
                         animate={{ y: 0 }}
                         exit={{ y: '100%' }}
                         transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-                        className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-gray-900 to-black rounded-t-3xl z-50 max-h-[80vh] flex flex-col"
+                        className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-gray-900 to-black rounded-t-3xl z-[201] max-h-[80vh] flex flex-col"
                     >
                         {/* Header */}
                         <div className="flex items-center justify-between p-4 border-b border-white/10">
@@ -136,19 +146,36 @@ export default function CommentModal({ isOpen, onClose, storyId, storyTitle, use
                                         transition={{ delay: index * 0.05 }}
                                         className="flex gap-3"
                                     >
-                                        {/* Avatar */}
-                                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0">
-                                            <span className="text-white font-bold text-sm">
-                                                {comment.username?.[1]?.toUpperCase() || '?'}
-                                            </span>
+                                      {/* Avatar */}
+                                        <div className="relative w-10 h-10 flex-shrink-0">
+                                            {comment.photolink ? (
+                                                <img
+                                                    src={getImageSource(comment.photolink, 'profile').src}
+                                                    alt={comment.username}
+                                                    className="w-10 h-10 rounded-full object-cover"
+                                                />
+                                            ) : (
+                                                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                                                    <span className="text-white font-bold text-sm">
+                                                        {(comment.username || '?').charAt(0).toUpperCase()}
+                                                    </span>
+                                                </div>
+                                            )}
+                                            {comment.isVip && (
+                                                <VIPBadge size="md" className="absolute -top-2 -right-2 z-10" isVip={comment.isVip} vipEndDate={comment.vipEndDate || undefined} />
+                                            )}
                                         </div>
 
                                         {/* Comment Content */}
-                                        <div className="flex-1">
+                                        <div className="flex-1 min-w-0">
                                             <div className="flex items-center gap-2 mb-1">
-                                                <span className="text-white font-semibold text-sm">
-                                                    {comment.username}
+                                                <span className="flex items-center gap-1 min-w-0">
+                                                    <span className="text-white font-semibold text-sm truncate">{comment.username}</span>
+                                                    {(comment.creator_verified || comment.fan_verified) && (
+                                                        <BadgeCheck size={15} fill="#6c63ff" className="text-white shrink-0" />
+                                                    )}
                                                 </span>
+                                                
                                                 <span className="text-gray-500 text-xs">
                                                     {formatDate(comment.createdAt)}
                                                 </span>

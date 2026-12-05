@@ -1,0 +1,13 @@
+# Mmeko
+
+> Mmeko is a platform where fans meet creators safely: structured fan meets and fan dates, calls, pay-per-view (PPV) and exclusive content, with secure payments held until the meet is complete. Creators keep 100% of what they earn.
+
+## Key pages
+- [Home](https://mmeko.com/): overview of the platform
+- [Creators](https://mmeko.com/creators): browse creators
+- [Become a creator](https://mmeko.com/be-a-creator): how creators join and earn
+- [Learn more](https://mmeko.com/learn-more): how Mmeko works
+- [Support & FAQ](https://mmeko.com/support): answers for fans and creators
+- [Community guidelines](https://mmeko.com/guidelines): rules for the community
+- [Terms and conditions](https://mmeko.com/T_%26_C)
+- [Privacy policy](https://mmeko.com/privacy-policy)
