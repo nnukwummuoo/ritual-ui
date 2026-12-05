@@ -50,7 +50,14 @@ const PrivacyPolicy = () => {
             <p className="mb-3">
               We do not sell your personal data to third parties.
               Creators can view a fan&apos;s verification ID and selfie before accepting a booking request, so that every meet starts with trust and safety.
-              We may share data with payment processors or law enforcement if legally required.
+            We may share data with payment processors or law enforcement if legally required.
+            </p>
+            <p className="mb-3">
+              Verified creator profile and portfolio pages (username, name, public photos, bio and general location) are public
+              and may be indexed by search engines and AI tools. We never list fan accounts, private messages, bookings,
+              verification documents or exclusive content. Verified creators can opt out of search engine listing in
+              Settings &gt; Privacy &amp; safety; this asks search engines not to list their pages but cannot remove copies
+              already held by third parties.
             </p>
 
             <h2 className="my-2 text-xl font-semibold text-gray-300">4. Cookies & Tracking</h2>
@@ -71,6 +78,7 @@ const PrivacyPolicy = () => {
             <h2 className="my-2 text-xl font-semibold text-gray-300">6. Your Rights</h2>
             <p className="mb-3">
               You can request access or deletion of your data at any time, subject to records we must keep for payments, disputes, and legal compliance.
+              Verified creators can also turn off search engine listing of their pages at any time in Settings &gt; Privacy &amp; safety.
               Contact support for any privacy-related concerns.
             </p>
 

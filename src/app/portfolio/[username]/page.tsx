@@ -1,35 +1,29 @@
-"use client";
+import type { Metadata } from "next";
+import PortfolioClient from "./PortfolioClient";
+import { getCreatorSeo, creatorMetadata, creatorJsonLd } from "@/lib/creatorSeo";
 
-import React, { useEffect, useRef } from "react";
-import { useParams } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch } from "@/store/store";
-import { getmycreatorbyid } from "@/store/creatorSlice";
-import { useAuthToken } from "@/lib/hooks/useAuthToken";
-import { useUserId } from "@/lib/hooks/useUserId";
-import CreatorPortfolioView from "@/app/creators/_components/CreatorPortfolioView";
-import LoaderVisual from "@/components/LoaderVisual";
+type Props = { params: Promise<{ username: string }> };
 
-export default function PortfolioByUsernamePage() {
-  const params = useParams<{ username: string }>();
-  const username = params?.username?.split(",")[0] || "";
-  const dispatch = useDispatch<AppDispatch>();
-  const token = useAuthToken();
-  const userid = useUserId();
+const cleanName = (raw: string) => decodeURIComponent(raw || "").split(",")[0];
 
-  // Resolve username -> the creator's real database ID once.
-  const resolvedId = useSelector((s: any) => s.creator?.creatorbyid?.hostid as string | undefined);
-  const requested = useRef(false);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { username } = await params;
+  const name = cleanName(username);
+  return creatorMetadata(await getCreatorSeo(name), name, "portfolio");
+}
 
-  useEffect(() => {
-    if (!username || requested.current) return;
-    requested.current = true;
-    dispatch(getmycreatorbyid({ hostid: null, token: token || undefined, userid: userid || undefined, username }));
-  }, [username, token, userid, dispatch]);
-
- if (!resolvedId) {
-    return <LoaderVisual />;
-  }
-
-  return <CreatorPortfolioView creatorPortfolioId={resolvedId} />;
+export default async function Page({ params }: Props) {
+  const { username } = await params;
+  const seo = await getCreatorSeo(cleanName(username));
+  return (
+    <>
+      {seo && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: creatorJsonLd(seo, "portfolio") }}
+        />
+      )}
+      <PortfolioClient />
+    </>
+  );
 }

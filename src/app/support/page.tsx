@@ -404,8 +404,13 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
             "Fans are charged per minute, and the money is transferred live to the Creator's account during the call.",
         },
          {
-          question: "Do Creators keep 100% of their money?",
+         question: "Do Creators keep 100% of their money?",
           answer: "Yes 💯. Creators always keep 100% of their earnings.",
+        },
+        {
+          question: "Can my profile show up on Google?",
+          answer:
+            "Yes. Verified creator profile and portfolio pages (username, name, public photos, bio and general location) are public and can appear in Google and other search engines. This helps fans find you.\n\nNever listed: fan accounts, private chats, bookings, ID and selfie photos, and exclusive content.\n\nWant to opt out? Go to Settings > Privacy & safety and turn on \"Hide from search engines\". It can take days or weeks for search engines to remove your pages, and people with your link can still open your profile.",
         },
         {
           question: "Do I really get instant crypto payouts with Mmeko?",

@@ -419,6 +419,17 @@ const TermsAndConditions = () => {
           that puts the platform or other users at risk. Legitimate earnings already earned remain subject to our
           normal payout process.
         </p>
+
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">29. Search Engine Visibility</h3>
+        <p className="mb-6">
+          Verified creator profile and portfolio pages (your username, name, public photos, bio and general
+          location) are public and may appear in Google, other search engines and AI tools. Fan accounts,
+          private chats, bookings, ID and selfie photos, and exclusive content are never listed. Verified
+          creators can turn off search engine listing at any time in Settings &gt; Privacy &amp; safety.
+          Turning it off asks search engines not to list your pages, but it can take time to take effect and
+          cannot remove copies already saved by third parties. Your profile can still be opened by anyone
+          who has your link.
+        </p>
       </div>
     </div>
   );

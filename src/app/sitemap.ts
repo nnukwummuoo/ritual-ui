@@ -3,7 +3,22 @@ import { POSTS } from "@/lib/blog/posts";
 
 const SITE = "https://mmeko.com";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600; // rebuild the sitemap at most once an hour
+
+async function fetchCreators(): Promise<{ username: string; updatedAt?: string }[]> {
+  const api = process.env.NEXT_PUBLIC_API;
+  if (!api) return [];
+  try {
+    const res = await fetch(`${api}/sitemap-creators`, { next: { revalidate: 3600 } });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.creators) ? data.creators : [];
+  } catch {
+    return [];
+  }
+}
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const pages: { path: string; priority: number; freq: "daily" | "weekly" | "monthly" }[] = [
     { path: "", priority: 1, freq: "daily" },
@@ -37,5 +52,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  const creators = await fetchCreators();
+  const creatorEntries = creators.flatMap((c) => {
+    const lastModified = c.updatedAt ? new Date(c.updatedAt) : now;
+    const name = encodeURIComponent(c.username);
+    return [
+      { url: `${SITE}/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.7 },
+      { url: `${SITE}/portfolio/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.8 },
+    ];
+  });
+
+  return [...staticEntries, ...blogEntries, ...creatorEntries];
 }
