@@ -1783,7 +1783,17 @@ const formatTimer = (seconds: number) => {
   if (type !== "creator" || !fanUserid) return;
   const fetchFanDoc = async () => {
     try {
-      const res = await fetch(`${URL}/getdocument/fan/${fanUserid}`);
+      let token = "";
+      try {
+        const raw = localStorage.getItem("login");
+        if (raw) {
+          const d = JSON.parse(raw);
+          token = d?.accesstoken || d?.user?.accesstoken || "";
+        }
+      } catch {}
+      const res = await fetch(`${URL}/getdocument/fan/${fanUserid}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       const data = await res.json();
       if (data.ok && data.document) {
         setFanDocument({
@@ -2076,28 +2086,28 @@ const formatTimer = (seconds: number) => {
 
             {fanDocument && fanVerified && (
               <div className="mt-4 grid grid-cols-2 gap-3">
-                {fanDocument.idPhotofilelink && (
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">ID Document</p>
-                    <img
-                      src={docImg(fanDocument.idPhotofilelink)}
-                      alt="Fan ID"
-                      className="w-full aspect-[4/3] rounded-xl object-cover border border-white/[0.08] cursor-pointer hover:opacity-90 transition-opacity"
-                      onClick={() => setLightboxSrc(docImgLightbox(fanDocument.idPhotofilelink!))}
-                    />
-                  </div>
-                )}
-                {fanDocument.holdingIdPhotofilelink && (
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Selfie with ID</p>
-                    <img
-                      src={docImg(fanDocument.holdingIdPhotofilelink)}
-                      alt="Fan selfie with ID"
-                      className="w-full aspect-[4/3] rounded-xl object-cover border border-white/[0.08] cursor-pointer hover:opacity-90 transition-opacity"
-                      onClick={() => setLightboxSrc(docImgLightbox(fanDocument.holdingIdPhotofilelink!))}
-                    />
-                  </div>
-                )}
+              {fanDocument.idPhotofilelink && (
+  <div>
+    <p className="text-xs text-gray-500 mb-1">ID Document</p>
+    <img
+      src={fanDocument.idPhotofilelink}
+      alt="Fan ID"
+      className="w-full rounded-lg object-cover border border-gray-200 cursor-pointer hover:opacity-90 transition-opacity"
+      onClick={() => setLightboxSrc(fanDocument.idPhotofilelink!)}
+    />
+  </div>
+)}
+{fanDocument.holdingIdPhotofilelink && (
+  <div>
+    <p className="text-xs text-gray-500 mb-1">Selfie with ID</p>
+    <img
+      src={fanDocument.holdingIdPhotofilelink}
+      alt="Fan selfie with ID"
+      className="w-full rounded-lg object-cover border border-gray-200 cursor-pointer hover:opacity-90 transition-opacity"
+      onClick={() => setLightboxSrc(fanDocument.holdingIdPhotofilelink!)}
+    />
+  </div>
+)}
               </div>
             )}
           </div>

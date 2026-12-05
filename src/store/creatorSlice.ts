@@ -2,6 +2,7 @@
 import { createSlice, createAsyncThunk, PayloadAction } from "@reduxjs/toolkit";
 import { URL } from "@/api/config";
 import axios from "axios";
+import { getAuthHeaders } from "@/utils/authHeaders";
 import { CreateCreatorPayload, 
   CreatorState,
   UpdateCreatorPayload,
@@ -573,7 +574,7 @@ export const remove_Crush = createAsyncThunk(
 // New thunk: getdocument (GET /getdocument/:userid)
 export const getdocument = createAsyncThunk("creator/getdocument", async () => {
   try {
-    let response = await axios.get(`${URL}/getdocument`);
+    let response = await axios.get(`${URL}/getdocument`, { headers: getAuthHeaders() });
 
     return response.data;
   } catch (err: any) {
@@ -587,7 +588,7 @@ export const getdocument = createAsyncThunk("creator/getdocument", async () => {
 // Add this new thunk
 export const getFanDocuments = createAsyncThunk("creator/getFanDocuments", async () => {
   try {
-    const response = await axios.get(`${URL}/getdocument/fan`);  // 👈 fix this
+    const response = await axios.get(`${URL}/getdocument/fan`, { headers: getAuthHeaders() });
     return response.data;
   } catch (err: any) {
     if (!err.response?.data?.message) {
@@ -611,7 +612,7 @@ export const updateApplicationDocument = createAsyncThunk<
     if (files?.holdingIdPhotofile) formData.append("holdingIdPhotofile", files.holdingIdPhotofile);
 
     const response = await axios.put(`${URL}/getdocument/${docid}`, formData, {
-      headers: { "Content-Type": "multipart/form-data" },
+      headers: { "Content-Type": "multipart/form-data", ...getAuthHeaders() },
     });
     return response.data;
   } catch (err: any) {
@@ -637,7 +638,7 @@ export const adminFillDocument = createAsyncThunk<
     if (files?.holdingIdPhotofile) formData.append("holdingIdPhotofile", files.holdingIdPhotofile);
 
     const response = await axios.put(`${URL}/getdocument/admin/${userid}`, formData, {
-      headers: { "Content-Type": "multipart/form-data" },
+      headers: { "Content-Type": "multipart/form-data", ...getAuthHeaders() },
     });
     return response.data;
   } catch (err: any) {
@@ -653,7 +654,7 @@ export const deleteApplicationDocument = createAsyncThunk<any, { docid: string }
   "creator/deleteApplicationDocument",
   async ({ docid }) => {
     try {
-      const response = await axios.delete(`${URL}/getdocument/${docid}`);
+      const response = await axios.delete(`${URL}/getdocument/${docid}`, { headers: getAuthHeaders() });
       return response.data;
     } catch (err: any) {
       if (!err.response?.data?.message) {

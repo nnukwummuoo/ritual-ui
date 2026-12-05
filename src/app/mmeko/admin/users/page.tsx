@@ -15,6 +15,7 @@ import { URL } from "@/api/config";
 import { getImageSource } from "@/lib/imageUtils";
 import { checkUserBanStatus } from "@/utils/banCheck";
 import { useVideoAutoPlay } from "@/hooks/useVideoAutoPlayNew";
+import { getAuthHeaders } from "@/utils/authHeaders";
 import { URL as API_BASE } from "@/api/config";
 const PROD_BASE = process.env.NEXT_PUBLIC_API || "";
 import { verifyfan, rejectfan, updateApplicationDocument, deleteApplicationDocument, adminFillDocument } from "@/store/creatorSlice";
@@ -160,7 +161,7 @@ const FanVerificationSection: React.FC<{
   useEffect(() => {
     if (!user._id) return;
     setLoadingDoc(true);
-    fetch(`${URL}/getdocument`)
+    fetch(`${URL}/getdocument`, { headers: getAuthHeaders() })
       .then((r) => r.json())
       .then((data) => {
         const docs: any[] = data.documents || [];
@@ -515,7 +516,7 @@ const FanDocsViewer = useMemo(() => {
       const timer = setTimeout(() => controller.abort(), 20000);
       setLoading(true);
       setLoadError("");
-      fetch(`${URL}/getdocument`, { signal: controller.signal })
+      fetch(`${URL}/getdocument`, { signal: controller.signal, headers: getAuthHeaders() })
         .then((r) => {
           if (!r.ok) throw new Error(`Server returned ${r.status}`);
           return r.json();
