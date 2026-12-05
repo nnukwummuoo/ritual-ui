@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { POSTS } from "@/lib/blog/posts";
 
 const SITE = "https://mmeko.com";
 
@@ -22,10 +23,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", priority: 0.4, freq: "weekly" },
   ];
 
-  return pages.map((p) => ({
+  const staticEntries = pages.map((p) => ({
     url: `${SITE}${p.path}`,
     lastModified: now,
     changeFrequency: p.freq,
     priority: p.priority,
   }));
+
+  const blogEntries = POSTS.map((post) => ({
+    url: `${SITE}/blog/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...blogEntries];
 }

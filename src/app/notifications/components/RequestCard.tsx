@@ -1877,7 +1877,7 @@ const formatTimer = (seconds: number) => {
   };
   const docImgLightbox = (link: string) => {
     const key = link.split("/").pop()?.split("?")[0] || "";
-    return `${API_BASE}/api/image/view?publicId=${encodeURIComponent(key)}&bucket=post`;
+    return `${API_BASE}/api/image/view?publicId=${encodeURIComponent(key)}&bucket=creator-application`;
   };
 
   return (

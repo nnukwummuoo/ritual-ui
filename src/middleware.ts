@@ -103,6 +103,7 @@ export async function middleware(request: NextRequest) {
   isProfilePath(pathname) ||
   pathname.startsWith('/portfolio/') ||
   pathname.startsWith('/post/') ||
+  pathname.startsWith('/blog/') ||
   pathname.startsWith('/ritual/'); 
   
   const isProhibitedRoute = prohibitedRoutes.some((route) => pathname === route);
