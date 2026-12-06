@@ -2267,7 +2267,7 @@ const formatTimer = (seconds: number) => {
         Once you book, reply to the creator&apos;s messages promptly. If you go silent and don&apos;t reply within 24 hours, the creator can contact Support and your payment will be released to them.
       </p>
       <p className="text-gray-600 text-sm mt-1.5">
-                  The reason is simple: if a fan is not responding, there is no real arrangement. You shouldn’t have to keep waiting or travel when they have gone silent. Your protection is in the chat record.
+                  The reason is simple: if you are not responding, there is no real arrangement. The creator shouldn’t have to keep waiting or travel when you have gone silent.
                 </p>
     </div>
   </div>
