@@ -2211,6 +2211,27 @@ const formatTimer = (seconds: number) => {
                 </ul>
 
                 <p className="mt-4 text-slate-200 font-semibold">
+                  What if I get sick or have an emergency and can&apos;t make a booking?
+                </p>
+                <p className="mt-1">
+                  You have up to 18 days from the booking request date to reschedule. The fan&apos;s payment stays secured during this time, so you don&apos;t lose the booking or feel pressured to rush back before you&apos;re ready.
+                </p>
+
+                <p className="mt-4 text-slate-200 font-semibold">
+                  How many days do I have to contact Mmeko Support if a fan refuses to mark a meet/date as complete, doesn&apos;t show up, or asks to cancel?
+                </p>
+                <p className="mt-1">
+                  You have 18 days from the booking request date to contact Mmeko Support. If Support is not contacted within 18 days, the client will automatically receive a refund on day 20.
+                </p>
+              </InfoSection>
+            )}
+
+             {/* Creator payment release rules FAQ */}
+            {type === "creator" && !isCall && (
+              <InfoSection icon="⏱️" title="Payment Release Rules" open={openSection === "faq"} onToggle={() => toggleSection("faq")}>
+               
+
+                <p className="mt-4 text-slate-200 font-semibold">
                   Clear Payment Release Rules (15 Minutes Rule)
                 </p>
                 <p className="mt-1">
@@ -2233,19 +2254,7 @@ const formatTimer = (seconds: number) => {
                   The reason is simple: if a fan is not responding, there is no real arrangement. You shouldn’t have to keep waiting or travel when they have gone silent. Your protection is in the chat record.
                 </p>
 
-                <p className="mt-4 text-slate-200 font-semibold">
-                  What if I get sick or have an emergency and can&apos;t make a booking?
-                </p>
-                <p className="mt-1">
-                  You have up to 18 days from the booking request date to reschedule. The fan&apos;s payment stays secured during this time, so you don&apos;t lose the booking or feel pressured to rush back before you&apos;re ready.
-                </p>
-
-                <p className="mt-4 text-slate-200 font-semibold">
-                  How many days do I have to contact Mmeko Support if a fan refuses to mark a meet/date as complete, doesn&apos;t show up, or asks to cancel?
-                </p>
-                <p className="mt-1">
-                  You have 18 days from the booking request date to contact Mmeko Support. If Support is not contacted within 18 days, the client will automatically receive a refund on day 20.
-                </p>
+                
               </InfoSection>
             )}
 
