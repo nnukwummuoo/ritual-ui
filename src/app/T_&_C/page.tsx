@@ -61,7 +61,7 @@ const TermsAndConditions = () => {
         </p>
         <p className="mb-6">Creators always have the right to accept or decline any request.</p>
 
-        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">4. Client Verification & Booking Transparency</h3>
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">4. Fan Verification & Booking Transparency</h3>
         <p className="mb-6">
           When a fan submits a booking request, Mmeko immediately sends the creator the fan's verified identity details,
           including their ID and selfie confirmation. This ensures creators always know who they are meeting before
@@ -162,7 +162,7 @@ const TermsAndConditions = () => {
 
         <p className="mb-6">5. The 15-Minute Rule</p>
         <p className="mb-6">
-          If you have arrived at the meeting point and the client is silent, message them on the platform that you
+          If you have arrived at the meeting point and the fan is silent, message them on the platform that you
           have arrived. If there is no response within 15 minutes, you may leave and contact Support. Support will
           review the on-platform chat and release your payment immediately.
         </p>

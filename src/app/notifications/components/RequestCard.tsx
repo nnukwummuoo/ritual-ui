@@ -2221,7 +2221,7 @@ const formatTimer = (seconds: number) => {
                   How many days do I have to contact Mmeko Support if a fan refuses to mark a meet/date as complete, doesn&apos;t show up, or asks to cancel?
                 </p>
                 <p className="mt-1">
-                  You have 18 days from the booking request date to contact Mmeko Support. If Support is not contacted within 18 days, the client will automatically receive a refund on day 20.
+                  You have 18 days from the booking request date to contact Mmeko Support. If Support is not contacted within 18 days, the fan will automatically receive a refund on day 20.
                 </p>
               </InfoSection>
             )}
