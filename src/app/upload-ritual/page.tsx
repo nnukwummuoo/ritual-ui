@@ -332,8 +332,7 @@ const handlePreview = (song: typeof SONGS[0]) => {
   borderBottom: '1px solid rgba(255,255,255,.07)',
   padding: '0 24px', height: 60,
   alignItems: 'center', justifyContent: 'space-between',
-  display: 'flex',
-zIndex: 50,
+  display: 'flex'
 }}>
  
 
@@ -954,7 +953,7 @@ zIndex: 50,
                   <input
                     ref={audioInputRef}
                     type="file"
-                    accept="audio/mpeg,audio/mp3,audio/aac,audio/wav,audio/ogg,audio/mp4"
+                    accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg"
                     style={{ display: 'none' }}
                     onChange={handleAudioChange}
                   />
