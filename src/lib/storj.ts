@@ -83,32 +83,51 @@ export async function uploadToStorj(file: File, folder: string = 'post'): Promis
 
 export async function uploadPostMediaFiles(
   files: File[],
-  onEachUploaded?: (index: number, total: number) => void
+  onEachUploaded?: (index: number, total: number) => void,
+  onProgress?: (percent: number) => void
 ): Promise<{ url: string; publicId: string; type: "image" | "video" }[]> {
   const results: { url: string; publicId: string; type: "image" | "video" }[] = [];
+  const totalBytes = files.reduce((sum, f) => sum + f.size, 0) || 1;
+  let doneBytes = 0;
+
+  const postWithProgress = (base: string, formData: FormData, fileSize: number) =>
+    new Promise<{ ok: boolean; body: any }>((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("POST", `${base}/api/image/save`);
+      xhr.withCredentials = true;
+      xhr.upload.onprogress = (e) => {
+        if (!e.lengthComputable || !e.total) return;
+        const current = (e.loaded / e.total) * fileSize;
+        onProgress?.(Math.min(100, Math.round(((doneBytes + current) / totalBytes) * 100)));
+      };
+      xhr.onload = () => {
+        let body: any = null;
+        try { body = JSON.parse(xhr.responseText); } catch {}
+        resolve({ ok: xhr.status >= 200 && xhr.status < 300, body });
+      };
+      xhr.onerror = () => reject(new Error("Network error"));
+      xhr.send(formData);
+    });
 
   const uploadOnce = async (file: File): Promise<{ url: string; publicId: string; type: "image" | "video" }> => {
     const fieldName = file.type.startsWith("video/") ? "video" : "image";
     const formData = new FormData();
     formData.append(fieldName, file);
 
-    const tryOnce = async (base: string) =>
-      fetch(`${base}/api/image/save`, { method: "POST", body: formData, credentials: "include" });
-
-    let res: Response | undefined;
+    let res: { ok: boolean; body: any } | undefined;
     try {
-      res = await tryOnce(API_BASE);
+      res = await postWithProgress(API_BASE, formData, file.size);
     } catch {}
     if (!res || !res.ok) {
       try {
-        res = await tryOnce(PROD_BASE);
+        res = await postWithProgress(PROD_BASE, formData, file.size);
       } catch {}
     }
     if (!res || !res.ok) {
       throw new Error(`Upload failed for ${file.name}`);
     }
 
-    const result: UploadResponse = await res.json();
+    const result: UploadResponse = res.body || ({} as UploadResponse);
     return {
       url: result.file_link || result.proxy_view || "",
       publicId: (result as any).public_id || "",
@@ -142,12 +161,13 @@ export async function uploadPostMediaFiles(
       throw new Error(`Upload failed for file ${i + 1} of ${files.length} (${file.name}) after ${MAX_ATTEMPTS} attempts`);
     }
 
+    doneBytes += file.size;
+    onProgress?.(Math.min(100, Math.round((doneBytes / totalBytes) * 100)));
     onEachUploaded?.(i + 1, files.length);
   }
 
   return results;
 }
-      
 
 /**
  * Upload multiple files to Storj via backend API

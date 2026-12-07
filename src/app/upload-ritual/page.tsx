@@ -92,6 +92,7 @@ const [agreedToPolicy, setAgreedToPolicy] = useState(false);
   const [audioFile, setAudioFile] = useState<File | null>(null);
 
   const [publishing, setPublishing] = useState(false);
+  const [uploadPercent, setUploadPercent] = useState(0);
   const [published, setPublished]   = useState(false);
 
   // ── playingId: which library song is currently previewing ──
@@ -292,9 +293,7 @@ const handlePreview = (song: typeof SONGS[0]) => {
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
           onUploadProgress: (e) => {
-            if (e.total) {
-              console.log(`Upload progress: ${Math.round((e.loaded / e.total) * 100)}%`);
-            }
+          if (e.total) setUploadPercent(Math.round((e.loaded / e.total) * 100));
           },
         }
       );
@@ -311,6 +310,7 @@ const handlePreview = (song: typeof SONGS[0]) => {
       alert(msg);
     } finally {
       setPublishing(false);
+      setUploadPercent(0);
     }
   };
 
@@ -1004,7 +1004,7 @@ zIndex: 50,
               }}
             >Cancel</button>
 
-            <button
+           <button
               onClick={() => {
                       if (!canPublish || publishing || published) return;
                       setAgreedToPolicy(false);
@@ -1012,18 +1012,34 @@ zIndex: 50,
                     }}
               disabled={!canPublish || publishing || published}
               style={{
+                position: 'relative', overflow: 'hidden', minWidth: 170,
                 padding: '12px 28px', borderRadius: 10, fontSize: 13, fontWeight: 700,
                 background: published
                   ? 'linear-gradient(135deg,#22c55e,#16a34a)'
-                  : 'linear-gradient(135deg,#6c63ff,#9b59f5)',
+                  : publishing
+                    ? 'linear-gradient(135deg,#2e2a6b,#45296b)'
+                    : 'linear-gradient(135deg,#6c63ff,#9b59f5)',
                 color: 'white', border: 'none',
                 cursor: canPublish && !publishing ? 'pointer' : 'not-allowed',
-                fontFamily: 'inherit', display: 'flex', alignItems: 'center', gap: 8,
-                opacity: (!canPublish || publishing) && !published ? 0.4 : 1,
+                fontFamily: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                opacity: !canPublish && !publishing && !published ? 0.4 : 1,
                 boxShadow: '0 4px 16px rgba(108,99,255,.3)',
               }}
             >
-              {publishing ? '⏳ Publishing…' : published ? '✓ Published!' : '🔥 Publish Ritual'}
+              <span
+                aria-hidden
+                style={{
+                  position: 'absolute', top: 0, bottom: 0, left: 0,
+                  width: `${publishing ? uploadPercent : 0}%`,
+                  background: 'linear-gradient(135deg,#6c63ff,#9b59f5)',
+                  transition: 'width .2s ease-out',
+                }}
+              />
+              <span style={{ position: 'relative', zIndex: 1 }}>
+                {publishing
+                  ? uploadPercent >= 100 ? '⏳ Finishing…' : `⏳ Uploading ${uploadPercent}%`
+                  : published ? '✓ Published!' : '🔥 Publish Ritual'}
+              </span>
             </button>
           </div>
         </div>

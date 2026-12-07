@@ -394,23 +394,17 @@ const TermsAndConditions = () => {
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">25. Lost Account Access (Creators)</h3>
         <p className="mb-6">
-          We cannot recover a lost account. If you lose access to your account (forgotten password, lost biometric login or lost recovery
-          phrase), create a new account and contact Support. After you verify that you are the owner of the previous
-          account, any legitimate outstanding earnings will be transferred/paid out to you.
+          We cannot recover access to a creator account if you lose your password, biometric login, or recovery phrase. To claim unpaid earnings from an inaccessible account, you must create a new account, complete creator verification using a valid government-issued ID and selfie, and contact Support. Once we verify to our satisfaction that you owned the previous account, we may transfer or pay out eligible, undisputed earnings to your new account, subject to applicable payout rules, and verification checks. We may deny a request if ownership cannot be confirmed or if we suspect fraud or policy violations.
         </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">26. Lost Account Access (Fans)</h3>
         <p className="mb-6">
-          We cannot recover a lost account. If you lose access, create a new account and contact Support. After you
-          verify that you are the owner of the previous account with government ID and selfie, any remaining Gold
-          balance will be transferred to your new account. Purchased Gold cannot be withdrawn as cash.
+          We cannot recover access to a fan account if you lose your password, biometric login, or recovery phrase. To claim an unused Gold balance from an inaccessible account, you must create a new account, complete fan verification using a valid government-issued ID and selfie, and contact Support. Once we verify to our satisfaction that you owned the previous account, we may transfer any eligible, undisputed Gold balance to your new account, subject to our verification checks and platform rules. Purchased Gold has no cash value and cannot be redeemed or withdrawn for cash. We may deny a request if ownership cannot be confirmed or if we suspect fraud or policy violations.
         </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">27. Lost Account Access – Time Limit</h3>
         <p className="mb-6">
-          You have 6 months to create a new account, verify it, and contact Support to request transfer of any
-          legitimate earnings or Gold from a previous account you can no longer access. After 6 months, transfer
-          requests may be declined.
+          You must create a new account, complete the applicable verification (creator verification or fan verification), and submit a transfer request to Support within twelve (12) months of losing access to your previous account (or from your last recorded account activity, if the exact date of loss cannot be determined). Accounts that remain inactive for twelve (12) months are automatically and permanently deleted; after this period, transfer requests can no longer be processed and any remaining balances are forfeited.
         </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">28. Account Suspension and Bans</h3>
@@ -429,6 +423,11 @@ const TermsAndConditions = () => {
           Turning it off asks search engines not to list your pages, but it can take time to take effect and
           cannot remove copies already saved by third parties. Your profile can still be opened by anyone
           who has your link.
+        </p>
+
+         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">30. Account Inactivity</h3>
+        <p className="mb-6">
+          Accounts with no login or transaction activity for twelve (12) consecutive months are considered inactive and will be automatically and permanently deleted. Upon deletion, all associated account data, content, and any remaining Gold balances or unpaid earnings are permanently erased and cannot be recovered.
         </p>
       </div>
     </div>

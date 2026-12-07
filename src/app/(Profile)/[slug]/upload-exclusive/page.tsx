@@ -95,6 +95,7 @@ const triggerFileInput = () => {
   const [exclusiveContentPreview, setExclusiveContentPreview] = useState<string | null>(null);
   const [exclusiveContentDescription, setExclusiveContentDescription] = useState<string>("");
   const [isUploadingExclusive, setIsUploadingExclusive] = useState(false);
+  const [uploadPercent, setUploadPercent] = useState(0);
   const [isEditMode, setIsEditMode] = useState(false);
   const [editingPost, setEditingPost] = useState<any>(null);
   const [isLoadingPost, setIsLoadingPost] = useState(false);
@@ -278,6 +279,9 @@ const triggerFileInput = () => {
         }));
 
         const response = await axios.put(`${API_URL}/updateExclusivePost`, formData, {
+          onUploadProgress: (e) => {
+            if (e.total) setUploadPercent(Math.round((e.loaded / e.total) * 100));
+          },
           headers: {
             "Content-Type": "multipart/form-data",
             ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
@@ -301,6 +305,9 @@ const triggerFileInput = () => {
         }));
 
         const response = await axios.post(`${API_URL}/exclusivepost`, formData, {
+          onUploadProgress: (e) => {
+            if (e.total) setUploadPercent(Math.round((e.loaded / e.total) * 100));
+          },
           headers: {
             "Content-Type": "multipart/form-data",
             ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
@@ -318,8 +325,9 @@ const triggerFileInput = () => {
       console.error("Upload error:", error);
       const errorMessage = error.response?.data?.message || error.message || (isEditMode ? "Update failed. Please try again." : "Upload failed. Please try again.");
       toast.error(errorMessage);
-    } finally {
+   } finally {
       setIsUploadingExclusive(false);
+      setUploadPercent(0);
     }
   };
 
@@ -498,14 +506,25 @@ const triggerFileInput = () => {
                   >
                     Cancel
                   </button>
-                  <button
+                 <button
                     onClick={handleUpload}
                     disabled={isUploadingExclusive}
-                    className="flex-1 px-4 py-3 bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] text-white rounded-xl font-semibold shadow-[0_10px_24px_-8px_rgba(108,99,255,0.5)] hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                    className="relative overflow-hidden flex-1 px-4 py-3 bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] text-white rounded-xl font-semibold shadow-[0_10px_24px_-8px_rgba(108,99,255,0.5)] hover:-translate-y-0.5 transition-all disabled:opacity-90 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                   >
-                    {isUploadingExclusive
-                      ? (isEditMode ? "Updating..." : "Uploading...")
-                      : (isEditMode ? "Update" : "Upload")}
+                    <span
+                      aria-hidden
+                      className="absolute inset-y-0 left-0 bg-white/25 transition-[width] duration-200 ease-out"
+                      style={{ width: `${isUploadingExclusive && exclusiveContentFile ? uploadPercent : 0}%` }}
+                    />
+                    <span className="relative z-10">
+                      {isUploadingExclusive
+                        ? exclusiveContentFile
+                          ? uploadPercent >= 100
+                            ? "Finishing…"
+                            : `${isEditMode ? "Updating" : "Uploading"} ${uploadPercent}%`
+                          : isEditMode ? "Updating..." : "Uploading..."
+                        : isEditMode ? "Update" : "Upload"}
+                    </span>
                   </button>
                 </div>
               </>

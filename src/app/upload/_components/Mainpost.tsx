@@ -39,6 +39,7 @@ export const Mainpost = () => {
   const [showModal, setShowModal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<{ current: number; total: number } | null>(null);
+  const [uploadPercent, setUploadPercent] = useState(0);
 
   const [showBanWarning, setShowBanWarning] = useState(false);
   const [agreedToPolicy, setAgreedToPolicy] = useState(false);
@@ -132,10 +133,12 @@ export const Mainpost = () => {
       let mediaItems: { url: string; publicId: string; type: "image" | "video" }[] = [];
 
       if (selectedFiles.length > 0) {
+       setUploadPercent(0);
         setUploadProgress({ current: 0, total: selectedFiles.length });
         mediaItems = await uploadPostMediaFiles(
           selectedFiles.map((f) => f.file),
-          (current, total) => setUploadProgress({ current, total })
+          (current, total) => setUploadProgress({ current, total }),
+          (percent) => setUploadPercent(percent)
         );
       }
 
@@ -165,8 +168,9 @@ export const Mainpost = () => {
       const msg = typeof e === "string" ? e : e?.message || "Failed to create post";
       toast.error(msg);
     } finally {
-      setLoading(false);
+     setLoading(false);
       setUploadProgress(null);
+      setUploadPercent(0);
     }
   };
 
@@ -242,15 +246,30 @@ export const Mainpost = () => {
           <button
             disabled={loading || (!postcontent.trim() && selectedFiles.length === 0)}
             onClick={handlePostClick}
-            className="px-6 py-2 font-semibold text-white transition bg-orange-600 rounded-lg hover:bg-orange-500 disabled:opacity-60 flex items-center justify-center gap-2 min-w-[100px]"
+            className={`relative overflow-hidden px-6 py-2 font-semibold text-white transition rounded-lg flex items-center justify-center gap-2 min-w-[150px] ${
+              uploadProgress ? "bg-orange-900 disabled:opacity-100" : "bg-orange-600 hover:bg-orange-500 disabled:opacity-60"
+            }`}
           >
-            {loading && (
-              <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-            )}
-            {uploadProgress ? `Uploading ${uploadProgress.current}/${uploadProgress.total}` : loading ? "Posting" : "Post"}
+            <span
+              aria-hidden
+              className="absolute inset-y-0 left-0 bg-orange-500 transition-[width] duration-200 ease-out"
+              style={{ width: `${uploadProgress ? uploadPercent : 0}%` }}
+            />
+            <span className="relative z-10 flex items-center gap-2">
+              {loading && (
+                <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+              )}
+              {uploadProgress
+                ? uploadPercent >= 100
+                  ? "Finishing…"
+                  : `Uploading ${uploadPercent}%${uploadProgress.total > 1 ? ` (${uploadProgress.current}/${uploadProgress.total})` : ""}`
+                : loading
+                ? "Posting"
+                : "Post"}
+            </span>
           </button>
         </div>
       </div>

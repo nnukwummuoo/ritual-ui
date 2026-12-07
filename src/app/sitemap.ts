@@ -18,6 +18,19 @@ async function fetchCreators(): Promise<{ username: string; updatedAt?: string }
   }
 }
 
+async function fetchPostIds(): Promise<{ id: string; createdAt?: string }[]> {
+  const api = process.env.NEXT_PUBLIC_API;
+  if (!api) return [];
+  try {
+    const res = await fetch(`${api}/public-feed?limit=5000`, { next: { revalidate: 3600 } });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return Array.isArray(data?.posts) ? data.posts : [];
+  } catch {
+    return [];
+  }
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const pages: { path: string; priority: number; freq: "daily" | "weekly" | "monthly" }[] = [
@@ -59,8 +72,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
       { url: `${SITE}/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.7 },
       { url: `${SITE}/portfolio/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.8 },
+      { url: `${SITE}/feed`, lastModified: now, changeFrequency: "hourly" as const, priority: 0.8 },
     ];
   });
 
-  return [...staticEntries, ...blogEntries, ...creatorEntries];
+  const posts = await fetchPostIds();
+  const postEntries = posts.map((p) => ({
+    url: `${SITE}/post/${p.id}`,
+    lastModified: p.createdAt ? new Date(p.createdAt) : now,
+    changeFrequency: "weekly" as const,
+    priority: 0.5,
+  }));
+
+  return [...staticEntries, ...blogEntries, ...creatorEntries, ...postEntries];
 }

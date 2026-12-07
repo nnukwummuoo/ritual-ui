@@ -1,25 +1,98 @@
-export default function SocialPost() {
-    return (
-        <div className="min-h-screen bg-gray-50 flex flex-col items-center py-10">
-            <h1 className="text-2xl font-bold mb-8 text-gray-800">Video Feed Demo</h1>
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getPublicFeed } from "@/lib/publicFeed";
 
-            <div className="max-w-md w-full border border-gray-200 rounded-xl overflow-hidden bg-white shadow-sm">
-                <div className="p-4 font-bold flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500"></div>
-                    <span className="text-sm">User_Handle</span>
-                </div>
+const SITE = "https://mmeko.com";
+const PER_PAGE = 30;
 
-                {/* Video placeholder */}
-                <div className="w-full aspect-video bg-gray-200 flex items-center justify-center">
-                    <p className="text-gray-500 text-center px-4">
-                        Video player removed (Mux integration removed)
-                    </p>
-                </div>
+type Props = { searchParams: Promise<{ page?: string }> };
 
-                <div className="p-4">
-                    <p className="text-gray-700">This is a demo feed page. Video playback has been updated to use direct sources.</p>
-                </div>
-            </div>
+const pageNumber = async (searchParams: Props["searchParams"]) => {
+  const sp = await searchParams;
+  return Math.max(parseInt(sp?.page || "1") || 1, 1);
+};
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const page = await pageNumber(searchParams);
+  return {
+    title: page > 1 ? `Latest posts from Mmeko creators (page ${page})` : "Latest posts from Mmeko creators",
+    description:
+      "Read the latest public posts from verified creators on Mmeko. Follow creators, then book a Fan Call, Fan Meet or Fan Date.",
+    alternates: { canonical: page > 1 ? `${SITE}/feed?page=${page}` : `${SITE}/feed` },
+    robots: { index: true, follow: true },
+  };
+}
+
+const fmt = (iso: string) => {
+  try {
+    return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  } catch {
+    return "";
+  }
+};
+
+export default async function PublicFeedPage({ searchParams }: Props) {
+  const page = await pageNumber(searchParams);
+  const { posts, total } = await getPublicFeed(page, PER_PAGE);
+  const lastPage = Math.max(Math.ceil(total / PER_PAGE), 1);
+
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Latest posts from Mmeko creators",
+    itemListElement: posts.map((p, i) => ({
+      "@type": "ListItem",
+      position: (page - 1) * PER_PAGE + i + 1,
+      url: `${SITE}/post/${p.id}`,
+    })),
+  }).replace(/</g, "\\u003c");
+
+  return (
+    <main className="mx-auto w-full max-w-2xl px-4 py-8 text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <h1 className="text-2xl font-bold">Latest from Mmeko creators</h1>
+      <p className="mt-2 text-sm text-slate-400">
+        Public posts from verified creators. <Link href="/login" className="text-purple-400 underline">Sign in</Link> to
+        like, comment, follow and book.
+      </p>
+
+      <div className="mt-6 space-y-4">
+        {posts.length === 0 && <p className="text-sm text-slate-500">No public posts yet. Check back soon.</p>}
+        {posts.map((p) => (
+          <article key={p.id} className="rounded-3xl border border-white/[0.08] bg-[#0d1220] p-4">
+            <header className="flex items-center justify-between gap-3">
+              <Link href={`/portfolio/${p.username}`} className="text-sm font-semibold text-white hover:underline">
+                {p.name} <span className="font-normal text-slate-400">@{p.username}</span>
+              </Link>
+              <time dateTime={p.createdAt} className="text-xs text-slate-500">{fmt(p.createdAt)}</time>
+            </header>
+            <p className="mt-3 whitespace-pre-line break-words text-sm leading-relaxed text-slate-200">{p.content}</p>
+            <footer className="mt-3 flex items-center gap-4 text-xs text-slate-400">
+              <span>{p.likeCount} {p.likeCount === 1 ? "like" : "likes"}</span>
+              <span>{p.commentCount} {p.commentCount === 1 ? "comment" : "comments"}</span>
+              <Link href={`/post/${p.id}`} className="ml-auto font-semibold text-purple-400 hover:underline">
+                View post
+              </Link>
+            </footer>
+          </article>
+        ))}
+      </div>
+
+      {lastPage > 1 && (
+        <div role="navigation" aria-label="Feed pages" className="mt-8 flex items-center justify-between text-sm">
+          {page > 1 ? (
+            <Link href={page === 2 ? "/feed" : `/feed?page=${page - 1}`} className="text-purple-400 hover:underline">
+              ← Newer posts
+            </Link>
+          ) : <span />}
+          <span className="text-slate-500">Page {page} of {lastPage}</span>
+          {page < lastPage ? (
+            <Link href={`/feed?page=${page + 1}`} className="text-purple-400 hover:underline">
+              Older posts →
+            </Link>
+          ) : <span />}
         </div>
-    );
+      )}
+    </main>
+  );
 }

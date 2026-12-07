@@ -277,12 +277,12 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What if I lose access to my account?",
           answer:
-            "We cannot recover a lost account. If you lose access, create a new account and contact Support. After you verify that you are the owner of the previous account with government ID and selfie, any remaining Gold balance will be transferred to your new account. Purchased Gold cannot be withdrawn as cash.",
+            "We cannot recover access to a lost account. If you lose access, you must create a new account, complete fan verification using a valid government-issued ID and selfie, and contact Support. Once we verify to our satisfaction that you owned the previous account, we may transfer any eligible, undisputed Gold balance to your new account, subject to our verification checks and platform rules. Purchased Gold has no cash value and cannot be redeemed or withdrawn for cash. We may deny a request if ownership cannot be confirmed or if we suspect fraud or policy violations.",
         },
         {
           question: "Is there a time limit to get my Gold back?",
           answer:
-            "Yes. You have 6 months to create a new account, verify it, and contact Support to request transfer of any legitimate earnings or Gold from a previous account you can no longer access. After 6 months, transfer requests may be declined.",
+            "Yes. You must create a new account, complete fan verification using a valid government-issued ID and selfie, and contact Support within twelve (12) months of losing access to your previous account (or from your last recorded account activity, if the exact date cannot be determined) to request a transfer of any eligible, undisputed Gold balance to your new account. After twelve (12) months of inactivity, accounts are automatically and permanently deleted, and transfer requests can no longer be processed.",
         },
       ],
     },
@@ -342,7 +342,7 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What if I get sick or have an emergency and can't make a booking?",
           answer:
-            "You have up to 20 days to reschedule. The fan's payment stays secured during this time, so you don't lose the booking or feel pressured to rush back before you're ready.",
+            "You have up to 18 days to reschedule. The fan's payment stays secured during this time, so you don't lose the booking or feel pressured to rush back before you're ready.",
         },
         {
           question: "Can a fan cancel a request I already accepted?",
@@ -512,17 +512,17 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "Do I lose my earnings if my account is suspended or Banned?",
           answer:
-            "No. A suspension or ban does not cancel legitimate earnings already earned. Confirmed balances will be paid out to your connected wallet after review, in accordance with our normal payout process.",
+            "No. A suspension or ban does not automatically cancel eligible, undisputed earnings you have already earned. After a compliance and dispute review, any confirmed balance will be paid out to your connected wallet following our standard payout schedule and rules. However, we may withhold or forfeit earnings linked to fraud, or severe Terms violations.",
         },
         {
           question: "What if I lose access to my account?",
           answer:
-            "We cannot recover a lost account. If you lose access to your account (forgotten password or lost recovery phrase), create a new account and contact Support. After you verify that you are the owner of the previous account, any legitimate outstanding earnings from completed bookings will be transferred/paid out to you.",
+            "We cannot recover access to an account if you lose your password or recovery phrase. To claim unpaid earnings from an inaccessible account, you must create a new account, complete creator verification using a valid government-issued ID and selfie, and contact Support. Once we verify to our satisfaction that you owned the previous account, we may transfer or pay out eligible, undisputed earnings to your new account, subject to our standard payout rules and verification checks. We may deny a request if ownership cannot be confirmed or if we suspect fraud or policy violations.",
         },
         {
-          question: "Is there a time limit to claim my earnings from a lost account?",
+          question: "Is there a time limit to claim my earnings from a lost account?",   
           answer:
-            "Yes. You have 6 months to create a new account, verify it, and contact Support to request transfer of any legitimate earnings or Gold from a previous account you can no longer access. After 6 months, transfer requests may be declined.",
+            "Yes. You must create a new account, complete creator verification using a valid government-issued ID and selfie, and contact Support within twelve (12) months of losing access to your previous account (or from your last recorded account activity, if the exact date cannot be determined) to request a transfer of any eligible, undisputed earnings to your new account. After twelve (12) months of inactivity, accounts are automatically and permanently deleted, and transfer requests can no longer be processed.",
         },
       ],
     },
@@ -696,7 +696,7 @@ Timestamp: ${new Date().toLocaleString()}`;
                 </div>
                 <div className="flex items-center gap-3 text-sm text-gray-300">
                   <FaClock className="w-4 h-4 text-gray-500" />
-                  24/7 Support · replies within 1h
+                  24/7 Support · replies within an hour
                 </div>
               </div>
             </div>
