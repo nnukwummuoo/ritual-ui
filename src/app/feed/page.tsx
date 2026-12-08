@@ -14,12 +14,26 @@ const pageNumber = async (searchParams: Props["searchParams"]) => {
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const page = await pageNumber(searchParams);
+  const { posts } = await getPublicFeed(page, PER_PAGE);
+  const image = posts.find((p) => p.image)?.image || null;
+  const title = page > 1 ? `Latest posts from Mmeko creators (page ${page})` : "Latest posts from Mmeko creators";
+  const description =
+    "Read the latest public posts from verified creators on Mmeko. Follow creators, then book a Fan Call, Fan Meet or Fan Date.";
+  const url = page > 1 ? `${SITE}/feed?page=${page}` : `${SITE}/feed`;
   return {
-    title: page > 1 ? `Latest posts from Mmeko creators (page ${page})` : "Latest posts from Mmeko creators",
-    description:
-      "Read the latest public posts from verified creators on Mmeko. Follow creators, then book a Fan Call, Fan Meet or Fan Date.",
-    alternates: { canonical: page > 1 ? `${SITE}/feed?page=${page}` : `${SITE}/feed` },
+    title,
+    description,
+    alternates: { canonical: url },
     robots: { index: true, follow: true },
+    openGraph: {
+      title, description, url, type: "website", siteName: "Mmeko",
+      ...(image ? { images: [{ url: image }] } : {}),
+    },
+    twitter: {
+      card: image ? "summary_large_image" : "summary",
+      title, description,
+      ...(image ? { images: [image] } : {}),
+    },
   };
 }
 

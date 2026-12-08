@@ -8,6 +8,7 @@ export type PublicPost = {
   name: string;
   likeCount: number;
   commentCount: number;
+  image?: string | null;
   comments?: PublicComment[];
 };
 
@@ -64,5 +65,67 @@ export async function getUserPublicPosts(
     return { posts: Array.isArray(data?.posts) ? data.posts : [], total: Number(data?.total) || 0 };
   } catch {
     return { posts: [], total: 0 };
+  }
+}
+
+export type PublicRitual = {
+  id: string;
+  title: string;
+  cover?: string | null;
+  subtitles: string[];
+  createdAt: string;
+  isExpired: boolean;
+  likeCount: number;
+  commentCount: number;
+  views: number;
+  username: string;
+  name: string;
+  comments?: PublicComment[];
+};
+
+const apiBase = () => process.env.NEXT_PUBLIC_API || "";
+
+export async function getPublicRituals(page = 1, limit = 30): Promise<{ rituals: PublicRitual[]; total: number }> {
+  if (!apiBase()) return { rituals: [], total: 0 };
+  try {
+    const res = await fetch(`${apiBase()}/public-feed/rituals?page=${page}&limit=${limit}`, { next: { revalidate: 300 } });
+    if (!res.ok) return { rituals: [], total: 0 };
+    const data = await res.json();
+    return { rituals: Array.isArray(data?.rituals) ? data.rituals : [], total: Number(data?.total) || 0 };
+  } catch {
+    return { rituals: [], total: 0 };
+  }
+}
+
+export async function getUserPublicRituals(
+  username: string,
+  page = 1,
+  limit = 20
+): Promise<{ rituals: PublicRitual[]; total: number }> {
+  const clean = String(username || "").replace(/^@/, "");
+  if (!apiBase() || !/^[A-Za-z0-9._-]+$/.test(clean)) return { rituals: [], total: 0 };
+  try {
+    const res = await fetch(
+      `${apiBase()}/public-feed/rituals/user/${encodeURIComponent(clean)}?page=${page}&limit=${limit}`,
+      { next: { revalidate: 300 } }
+    );
+    if (!res.ok) return { rituals: [], total: 0 };
+    const data = await res.json();
+    return { rituals: Array.isArray(data?.rituals) ? data.rituals : [], total: Number(data?.total) || 0 };
+  } catch {
+    return { rituals: [], total: 0 };
+  }
+}
+
+export async function getPublicRitual(id: string): Promise<PublicRitual | null> {
+  const clean = cleanPostId(id);
+  if (!apiBase() || !/^[a-f\d]{24}$/i.test(clean)) return null;
+  try {
+    const res = await fetch(`${apiBase()}/public-feed/ritual/${clean}`, { next: { revalidate: 300 } });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.ritual || null;
+  } catch {
+    return null;
   }
 }

@@ -6,7 +6,7 @@ import ProfileSummary from '../_components/ProfileSummary'
 import { cookies } from 'next/headers'
 import LoginPromptBanner from '@/components/LoginPromptBanner'
 import { getCreatorSeo, creatorMetadata, creatorJsonLd } from '@/lib/creatorSeo'
-import { getUserPublicPosts } from '@/lib/publicFeed'
+import { getUserPublicPosts, getUserPublicRituals } from '@/lib/publicFeed'
 
 export const dynamic = 'force-dynamic';
 
@@ -15,23 +15,28 @@ const PER_PAGE = 20;
 
 type Props = {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ page?: string }>;
+  searchParams: Promise<{ page?: string; rpage?: string }>;
 };
 
 const cleanName = (raw: string) => decodeURIComponent(raw || "").split(",")[0];
-const pageOf = async (sp: Props["searchParams"]) => Math.max(parseInt((await sp)?.page || "1") || 1, 1);
+const num = (v?: string) => Math.max(parseInt(v || "1") || 1, 1);
 
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const page = await pageOf(searchParams);
+  const sp = await searchParams;
+  const page = num(sp?.page);
+  const rpage = num(sp?.rpage);
   const name = cleanName(slug);
   const seo = await getCreatorSeo(name);
   const md = creatorMetadata(seo, name, "profile");
-  if (seo && page > 1) {
+  if (seo && (page > 1 || rpage > 1)) {
+    const q: string[] = [];
+    if (page > 1) q.push(`page=${page}`);
+    if (rpage > 1) q.push(`rpage=${rpage}`);
     return {
       ...md,
-      title: `${String(md.title)} – page ${page}`,
-      alternates: { canonical: `${SITE}/${seo.username}?page=${page}` },
+      title: `${String(md.title)} – page ${Math.max(page, rpage)}`,
+      alternates: { canonical: `${SITE}/${seo.username}?${q.join("&")}` },
     };
   }
   return md;
@@ -39,10 +44,16 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
 
 export default async function Page({ params, searchParams }: Props) {
   const { slug } = await params;
-  const page = await pageOf(searchParams);
+  const sp = await searchParams;
+  const page = num(sp?.page);
+  const rpage = num(sp?.rpage);
   const name = cleanName(slug);
   const seo = await getCreatorSeo(name);
-  const { posts, total } = seo ? await getUserPublicPosts(name, page, PER_PAGE) : { posts: [], total: 0 };
+
+  const [postData, ritualData] = seo
+    ? await Promise.all([getUserPublicPosts(name, page, PER_PAGE), getUserPublicRituals(name, rpage, PER_PAGE)])
+    : [{ posts: [], total: 0 }, { rituals: [], total: 0 }];
+
   const cookieStore = await cookies();
   const isAuthenticated = !!cookieStore.get('session')?.value;
 
@@ -56,7 +67,18 @@ export default async function Page({ params, searchParams }: Props) {
       )}
       <Profile
         fallback={
-          seo ? <ProfileSummary seo={seo} posts={posts} total={total} page={page} perPage={PER_PAGE} /> : undefined
+          seo ? (
+            <ProfileSummary
+              seo={seo}
+              posts={postData.posts}
+              total={postData.total}
+              page={page}
+              perPage={PER_PAGE}
+              rituals={ritualData.rituals}
+              ritualTotal={ritualData.total}
+              ritualPage={rpage}
+            />
+          ) : undefined
         }
       />
       {!isAuthenticated && <LoginPromptBanner />}

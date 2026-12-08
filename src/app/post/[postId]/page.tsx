@@ -23,8 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     alternates: { canonical: url },
     robots: { index: true, follow: true },
-    openGraph: { title, description, url, type: "article", siteName: "Mmeko" },
-    twitter: { card: "summary", title, description },
+   openGraph: {
+      title, description, url, type: "article", siteName: "Mmeko",
+      ...(post.image ? { images: [{ url: post.image }] } : {}),
+    },
+    twitter: {
+      card: post.image ? "summary_large_image" : "summary",
+      title, description,
+      ...(post.image ? { images: [post.image] } : {}),
+    },
   };
 }
 
@@ -39,6 +46,7 @@ export default async function Page({ params }: Props) {
         url: `${SITE}/post/${post.id}`,
         headline: post.content.replace(/\s+/g, " ").trim().slice(0, 110),
         articleBody: post.content,
+        ...(post.image ? { image: post.image } : {}),
         datePublished: post.createdAt,
         interactionStatistic: [
           {

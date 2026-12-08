@@ -27,6 +27,7 @@ const publicRoutes = [
   '/banned',
  '/discover',
   '/feed',
+  '/ritual',
   '/search',
   '/learn-more',
   '/be-a-creator',

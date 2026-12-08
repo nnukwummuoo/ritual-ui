@@ -31,6 +31,28 @@ async function fetchPostIds(): Promise<{ id: string; createdAt?: string }[]> {
   }
 }
 
+async function fetchRitualIds(): Promise<{ id: string; createdAt?: string }[]> {
+  const api = process.env.NEXT_PUBLIC_API;
+  if (!api) return [];
+  const BATCH = 5000;
+  const all: { id: string; createdAt?: string }[] = [];
+  try {
+    for (let page = 1; ; page++) {
+      const res = await fetch(`${api}/public-feed/rituals?ids=1&page=${page}&limit=${BATCH}`, {
+        next: { revalidate: 3600 },
+      });
+      if (!res.ok) break;
+      const data = await res.json();
+      const batch = Array.isArray(data?.rituals) ? data.rituals : [];
+      all.push(...batch);
+      if (batch.length < BATCH || all.length >= (Number(data?.total) || 0)) break;
+    }
+  } catch {
+    // return whatever was collected
+  }
+  return all;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const pages: { path: string; priority: number; freq: "daily" | "weekly" | "monthly" }[] = [
@@ -38,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/creators", priority: 0.9, freq: "daily" },
     { path: "/discover", priority: 0.7, freq: "daily" },
     { path: "/feed", priority: 0.7, freq: "daily" },
+    { path: "/ritual", priority: 0.6, freq: "daily" },
     { path: "/be-a-creator", priority: 0.8, freq: "monthly" },
     { path: "/learn-more", priority: 0.7, freq: "monthly" },
     { path: "/vip", priority: 0.6, freq: "monthly" },
@@ -72,7 +95,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
       { url: `${SITE}/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.7 },
       { url: `${SITE}/portfolio/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.8 },
-      { url: `${SITE}/feed`, lastModified: now, changeFrequency: "hourly" as const, priority: 0.8 },
+    
     ];
   });
 
@@ -84,5 +107,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  return [...staticEntries, ...blogEntries, ...creatorEntries, ...postEntries];
+  const rituals = await fetchRitualIds();
+  const ritualEntries = rituals.map((r) => ({
+    url: `${SITE}/ritual/${r.id}?type=creator`,
+    lastModified: r.createdAt ? new Date(r.createdAt) : now,
+    changeFrequency: "weekly" as const,
+    priority: 0.5,
+  }));
+
+  return [...staticEntries, ...blogEntries, ...creatorEntries, ...postEntries, ...ritualEntries].slice(0, 50000);
 }

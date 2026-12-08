@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { CreatorSeo } from "@/lib/creatorSeo";
-import type { PublicPost } from "@/lib/publicFeed";
+import type { PublicPost, PublicRitual } from "@/lib/publicFeed";
+import RitualList from "@/components/seo/RitualList";
+import Pager from "@/components/seo/Pager";
 
 const fmt = (iso: string) => {
   try {
@@ -10,12 +12,27 @@ const fmt = (iso: string) => {
   }
 };
 
-type Props = { seo: CreatorSeo; posts: PublicPost[]; total: number; page: number; perPage: number };
+type Props = {
+  seo: CreatorSeo;
+  posts: PublicPost[];
+  total: number;
+  page: number;
+  perPage: number;
+  rituals: PublicRitual[];
+  ritualTotal: number;
+  ritualPage: number;
+};
 
-export default function ProfileSummary({ seo, posts, total, page, perPage }: Props) {
+export default function ProfileSummary({ seo, posts, total, page, perPage, rituals, ritualTotal, ritualPage }: Props) {
   const lastPage = Math.max(Math.ceil(total / perPage), 1);
+  const ritualLast = Math.max(Math.ceil(ritualTotal / perPage), 1);
   const base = `/${seo.username}`;
-  const pageHref = (p: number) => (p <= 1 ? base : `${base}?page=${p}`);
+  const href = (p: number, rp: number) => {
+    const q: string[] = [];
+    if (p > 1) q.push(`page=${p}`);
+    if (rp > 1) q.push(`rpage=${rp}`);
+    return q.length ? `${base}?${q.join("&")}` : base;
+  };
 
   return (
     <section className="mx-auto w-full max-w-2xl px-4 py-6 text-white">
@@ -34,9 +51,7 @@ export default function ProfileSummary({ seo, posts, total, page, perPage }: Pro
           {seo.hosttype ? `${seo.hosttype}` : "Bookings"}
           {seo.price ? ` · ${seo.price} Gold / ${/call/i.test(seo.hosttype || "") ? "min" : /date/i.test(seo.hosttype || "") ? "date" : "meet"}` : ""}
           {" · "}
-          <Link href={`/portfolio/${seo.username}`} className="text-purple-400 underline">
-            View booking portfolio
-          </Link>
+          <Link href={`/portfolio/${seo.username}`} className="text-purple-400 underline">View booking portfolio</Link>
         </p>
       </header>
 
@@ -50,25 +65,28 @@ export default function ProfileSummary({ seo, posts, total, page, perPage }: Pro
             <footer className="mt-3 flex items-center gap-4 text-xs text-slate-400">
               <span>{p.likeCount} {p.likeCount === 1 ? "like" : "likes"}</span>
               <span>{p.commentCount} {p.commentCount === 1 ? "comment" : "comments"}</span>
-              <Link href={`/post/${p.id}`} className="ml-auto font-semibold text-purple-400 hover:underline">
-                View post
-              </Link>
+              <Link href={`/post/${p.id}`} className="ml-auto font-semibold text-purple-400 hover:underline">View post</Link>
             </footer>
           </article>
         ))}
       </div>
+      <Pager
+        page={page}
+        lastPage={lastPage}
+        label="Post pages"
+        prevHref={href(page - 1, ritualPage)}
+        nextHref={href(page + 1, ritualPage)}
+      />
 
-      {lastPage > 1 && (
-        <div role="navigation" aria-label="Post pages" className="mt-6 flex items-center justify-between text-sm">
-          {page > 1 ? (
-            <Link href={pageHref(page - 1)} className="text-purple-400 hover:underline">← Newer posts</Link>
-          ) : <span />}
-          <span className="text-slate-500">Page {page} of {lastPage}</span>
-          {page < lastPage ? (
-            <Link href={pageHref(page + 1)} className="text-purple-400 hover:underline">Older posts →</Link>
-          ) : <span />}
-        </div>
-      )}
+      <h2 className="mt-10 text-lg font-semibold">Rituals by {seo.name}</h2>
+      <RitualList rituals={rituals} showAuthor={false} empty="No public rituals yet." />
+      <Pager
+        page={ritualPage}
+        lastPage={ritualLast}
+        label="Ritual pages"
+        prevHref={href(page, ritualPage - 1)}
+        nextHref={href(page, ritualPage + 1)}
+      />
     </section>
   );
 }
