@@ -336,7 +336,7 @@ const formatRelativeTime = (timestamp: string | number | Date): string => {
 
 
 
-export const Profile = () => {
+export const Profile = ({ fallback }: { fallback?: React.ReactNode }) => {
 
   const params = useParams();
 
@@ -355,6 +355,15 @@ export const Profile = () => {
   const [userPosts, setUserPosts] = useState<any[]>([]);
 
   const [isLoadingPosts, setIsLoadingPosts] = useState(false);
+  const [isLoadingMorePosts, setIsLoadingMorePosts] = useState(false);
+  const [postsPage, setPostsPage] = useState(1);
+  const [postsHasMore, setPostsHasMore] = useState(false);
+  const [postsTotal, setPostsTotal] = useState(0);
+  const [isLoadingMoreExclusive, setIsLoadingMoreExclusive] = useState(false);
+  const [exclusivePage, setExclusivePage] = useState(1);
+  const [exclusiveHasMore, setExclusiveHasMore] = useState(false);
+  const [exclusiveTotal, setExclusiveTotal] = useState(0);
+  const [reviewsShown, setReviewsShown] = useState(20);
   const [ritualCount, setRitualCount] = useState(0);
 
 
@@ -1205,7 +1214,7 @@ const isFanPending = isViewingOwnProfile
 
   // Fetch user posts - wrapped in useCallback to avoid dependency cycle
 
-  const fetchUserPosts = React.useCallback(async (userId: string) => {
+  const fetchUserPosts = React.useCallback(async (userId: string, page: number = 1) => {
 
     if (!userId) { // Removed token check to allow guest access
 
@@ -1215,7 +1224,7 @@ const isFanPending = isViewingOwnProfile
 
 
 
-    setIsLoadingPosts(true);
+    if (page === 1) setIsLoadingPosts(true); else setIsLoadingMorePosts(true);
 
 
 
@@ -1240,7 +1249,9 @@ const isFanPending = isViewingOwnProfile
 
           userid: userId,
 
-          sort: 'newest' // Request posts sorted by newest first
+          sort: 'newest', // Request posts sorted by newest first
+          page,
+          limit: 20
 
         },
 
@@ -1442,7 +1453,10 @@ const isFanPending = isViewingOwnProfile
 
 
 
-      setUserPosts(filteredPosts);
+      setUserPosts((prev: any[]) => (page > 1 ? [...prev, ...filteredPosts] : filteredPosts));
+      setPostsPage(page);
+      setPostsHasMore(!!response.data?.hasMore);
+      setPostsTotal(Number(response.data?.total) || 0);
 
 
 
@@ -1466,6 +1480,7 @@ const isFanPending = isViewingOwnProfile
     } finally {
 
       setIsLoadingPosts(false);
+      setIsLoadingMorePosts(false);
 
     }
 
@@ -1612,7 +1627,7 @@ const isFanPending = isViewingOwnProfile
   }, [loggedInUserId, token, fetchUserBalance]);
 
 
-  const fetchExclusivePosts = React.useCallback(async (userId: string) => {
+  const fetchExclusivePosts = React.useCallback(async (userId: string, page: number = 1) => {
 
     if (!userId) {
 
@@ -1626,7 +1641,7 @@ const isFanPending = isViewingOwnProfile
 
     console.log('[fetchExclusivePosts] Fetching exclusive posts for userId:', userId);
 
-    setIsLoadingExclusivePosts(true);
+    if (page === 1) setIsLoadingExclusivePosts(true); else setIsLoadingMoreExclusive(true);
 
 
 
@@ -1642,7 +1657,7 @@ const isFanPending = isViewingOwnProfile
 
       const response = await axios.post(`${API_URL}/getallExclusivePosts`,
 
-        { userid: userId },
+        { userid: userId, page, limit: 20 },
 
         {
 
@@ -1698,7 +1713,10 @@ const isFanPending = isViewingOwnProfile
 
       console.log('[fetchExclusivePosts] Filtered posts:', filteredPosts.length);
 
-      setExclusivePosts(filteredPosts);
+      setExclusivePosts((prev: any[]) => (page > 1 ? [...prev, ...filteredPosts] : filteredPosts));
+      setExclusivePage(page);
+      setExclusiveHasMore(!!response.data?.hasMore);
+      setExclusiveTotal(Number(response.data?.total) || 0);
 
 
       // Check purchased status for all posts if user is logged in and not viewing own profile
@@ -1760,6 +1778,7 @@ const isFanPending = isViewingOwnProfile
     } finally {
 
       setIsLoadingExclusivePosts(false);
+      setIsLoadingMoreExclusive(false);
 
     }
 
@@ -1989,11 +2008,11 @@ const isFanPending = isViewingOwnProfile
         // However, we want to show the LOCKED posts.
         fetchExclusivePosts(String(targetUserId));
 
-        axios.get(`/api/proxy/api/creator-rituals/user/${targetUserId}`)
+        axios.get(`/api/proxy/api/creator-rituals/user/${targetUserId}?page=1&limit=1`)
   .then(res => {
     const rituals = res.data.rituals || [];
-    setRitualCount(rituals.length);
-    const totalRitualLikes = rituals.reduce((sum: number, r: any) => sum + (r.likes || 0), 0);
+    setRitualCount(Number(res.data.total) || rituals.length);
+    const totalRitualLikes = Number(res.data.totalLikes) || 0;
     setRitualTotalLikes(totalRitualLikes);
   })
   .catch(() => {
@@ -5849,7 +5868,9 @@ const isFanPending = isViewingOwnProfile
       <div className="w-full mx-auto text-white md:mr-auto md:ml-0">
         <div className="pb-6">
 
-          {(status === "loading" || status === "idle") && (
+          {(status === "loading" || status === "idle") && fallback}
+
+          {(status === "loading" || status === "idle") && !fallback && (
             <SkeletonTheme baseColor="#111624" highlightColor="#1c2338">
               <div className="flex flex-col gap-6 px-2">
                 {/* Profile header skeleton */}
@@ -6255,11 +6276,11 @@ const isFanPending = isViewingOwnProfile
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
               ),
-              count: userPosts.length,
+              count: postsTotal || userPosts.length,
               content: (
                 <div>
                   {/* 🔒 SAFETY: Only show posts belonging to the specific user being viewed */}
-                  {isLoadingPosts ? (
+                  {isLoadingPosts || (fallback && status !== "succeeded") ? (
                     <div className="grid grid-cols-3 gap-1.5 md:gap-2">
                       {Array.from({ length: 9 }).map((_, index) => (
                         <div key={index} className="aspect-square bg-[#111624] rounded-lg animate-pulse">
@@ -6410,6 +6431,17 @@ const isFanPending = isViewingOwnProfile
                           </div>
                         );
                       })}
+                 </div>
+                  )}
+                  {postsHasMore && !isLoadingPosts && (
+                    <div className="flex justify-center py-6">
+                      <button
+                        onClick={() => fetchUserPosts(String(targetUserId), postsPage + 1)}
+                        disabled={isLoadingMorePosts}
+                        className="px-6 py-2.5 text-sm font-semibold rounded-xl bg-white/[0.06] border border-white/[0.1] text-white hover:bg-white/[0.1] transition disabled:opacity-60"
+                      >
+                        {isLoadingMorePosts ? "Loading..." : "Load more posts"}
+                      </button>
                     </div>
                   )}
                 </div>
@@ -6422,7 +6454,7 @@ const isFanPending = isViewingOwnProfile
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
               ),
-              count: exclusivePosts.length,
+              count: exclusiveTotal || exclusivePosts.length,
               content: (
                 <div>
                   {isLoadingExclusivePosts ? (
@@ -6584,6 +6616,17 @@ const isFanPending = isViewingOwnProfile
                       )}
                     </div>
                   )}
+                  {exclusiveHasMore && !isLoadingExclusivePosts && (
+                    <div className="flex justify-center py-6">
+                      <button
+                        onClick={() => fetchExclusivePosts(String(targetUserId), exclusivePage + 1)}
+                        disabled={isLoadingMoreExclusive}
+                        className="px-6 py-2.5 text-sm font-semibold rounded-xl bg-white/[0.06] border border-white/[0.1] text-white hover:bg-white/[0.1] transition disabled:opacity-60"
+                      >
+                        {isLoadingMoreExclusive ? "Loading..." : "Load more exclusive content"}
+                      </button>
+                    </div>
+                  )}
                 </div>
               ),
             },
@@ -6674,7 +6717,7 @@ const isFanPending = isViewingOwnProfile
                   ) : (
                     <div className="space-y-4">
                       {/* Fan-to-Creator Ratings */}
-                      {ratings.map((review) => (
+                      {ratings.slice(0, reviewsShown).map((review) => (
                         <div key={`fan-to-creator-${review._id || review.requestId}`} className="bg-[#111624] border border-white/[0.06] rounded-2xl p-4 flex flex-col relative">
                           {/* VIP Badge for fan reviewer - on main container */}
                           {review.fanIsVip && (
@@ -6742,7 +6785,7 @@ const isFanPending = isViewingOwnProfile
                       ))}
 
                       {/* Creator-to-Fan Ratings */}
-                      {fanRatings.map((rating) => (
+                      {fanRatings.slice(0, reviewsShown).map((rating) => (
                         <div key={`creator-to-fan-${rating._id || rating.requestId}`} className="bg-[#111624] border border-white/[0.06] rounded-2xl p-4 flex flex-col relative">
                           {/* VIP Badge for creator reviewer - on main container */}
                           {rating.creatorIsVip && (
@@ -6808,6 +6851,18 @@ const isFanPending = isViewingOwnProfile
                           <p className="text-gray-300 leading-relaxed text-sm">{rating.feedback}</p>
                         </div>
                       ))}
+
+                     {(ratings.length > reviewsShown || fanRatings.length > reviewsShown) && (
+                        <div className="flex justify-center pt-2">
+                          <button
+                            onClick={() => setReviewsShown((n) => n + 20)}
+                            className="px-6 py-2.5 text-sm font-semibold rounded-xl bg-white/[0.06] border border-white/[0.1] text-white hover:bg-white/[0.1] transition"
+                          >
+                            Show more reviews
+                          </button>
+                        </div>
+                      )}
+
                     </div>
                   )}
                 </div>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PortfolioClient from "./PortfolioClient";
+import PortfolioSummary from "./PortfolioSummary";
 import { getCreatorSeo, creatorMetadata, creatorJsonLd } from "@/lib/creatorSeo";
 
 type Props = { params: Promise<{ username: string }> };
@@ -23,7 +24,7 @@ export default async function Page({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: creatorJsonLd(seo, "portfolio") }}
         />
       )}
-      <PortfolioClient />
+      <PortfolioClient fallback={seo ? <PortfolioSummary seo={seo} /> : undefined} />
     </>
   );
 }

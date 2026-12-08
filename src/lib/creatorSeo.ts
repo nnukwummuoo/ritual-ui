@@ -6,8 +6,16 @@ export type CreatorSeo = {
   username: string;
   name: string;
   description: string;
-  location: string;
+ location: string;
   photo: string | null;
+  hosttype?: string;
+  price?: string;
+  bio?: string;
+  followerCount?: number;
+  followingCount?: number;
+  days?: string[];
+  hours?: string[];
+  tours?: { city: string; state: string; startDate: string; endDate: string }[];
 };
 
 export async function getCreatorSeo(username: string): Promise<CreatorSeo | null> {
@@ -38,7 +46,7 @@ export function creatorMetadata(seo: CreatorSeo | null, username: string, kind: 
       ? `${seo.name} (@${seo.username}) | Book on Mmeko`
       : `${seo.name} (@${seo.username}) | Mmeko`;
   const description =
-    seo.description ||
+    ((kind === "profile" && seo.bio) || seo.description || "").replace(/\s+/g, " ").trim().slice(0, 300) ||
     `${seo.name} is a verified creator on Mmeko${seo.location ? ` in ${seo.location}` : ""}. View the portfolio and book a Fan Call, Fan Meet or Fan Date.`;
 
   return {

@@ -32,6 +32,9 @@ interface ProfileRitualsTabProps {
 const ProfileRitualsTab: React.FC<ProfileRitualsTabProps> = ({ userId }) => {
   const router = useRouter();
   const [rituals, setRituals] = useState<Ritual[]>([]);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
 const [loading, setLoading] = useState(true);
 const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
 const [likeCounts, setLikeCounts] = useState<Record<string, number>>({});
@@ -41,19 +44,24 @@ const [likeCounts, setLikeCounts] = useState<Record<string, number>>({});
     fetchRituals();
   }, [userId]);
 
-  const fetchRituals = async () => {
+  const fetchRituals = async (pageNum = 1) => {
     try {
-      setLoading(true);
-      // Fetch ALL rituals for this user (active + expired — permanent)
-      const res = await axios.get(`/api/proxy/api/creator-rituals/user/${userId}`);
-      setRituals(res.data.rituals || []);
-      const counts: Record<string, number> = {};
-(res.data.rituals || []).forEach((r: Ritual) => { counts[r._id] = r.likes || 0; });
-setLikeCounts(counts);
+      if (pageNum === 1) setLoading(true); else setLoadingMore(true);
+      const res = await axios.get(`/api/proxy/api/creator-rituals/user/${userId}?page=${pageNum}&limit=20`);
+      const incoming: Ritual[] = res.data.rituals || [];
+      setRituals((prev) => (pageNum > 1 ? [...prev, ...incoming] : incoming));
+      setLikeCounts((prev) => {
+        const next: Record<string, number> = pageNum > 1 ? { ...prev } : {};
+        incoming.forEach((r) => { next[r._id] = r.likes || 0; });
+        return next;
+      });
+      setPage(pageNum);
+      setHasMore(!!res.data.hasMore);
     } catch {
-      setRituals([]);
+      if (pageNum === 1) setRituals([]);
     } finally {
       setLoading(false);
+      setLoadingMore(false);
     }
   };
 
@@ -138,6 +146,7 @@ setLikeCounts(counts);
 
   // ── Grid ─────────────────────────────────────────────────────────────────
   return (
+   <>
     <div className="grid grid-cols-3 gap-1.5 md:gap-2">
       {rituals.map((ritual) => {
         const cover = ritual.coverImage
@@ -207,9 +216,21 @@ setLikeCounts(counts);
             {/* Hover tint */}
             <div className="absolute inset-0 bg-[#6c63ff]/0 group-hover:bg-[#6c63ff]/10 transition-colors duration-300" />
           </div>
-        );
+       );
       })}
     </div>
+    {hasMore && (
+      <div className="flex justify-center py-6">
+        <button
+          onClick={() => fetchRituals(page + 1)}
+          disabled={loadingMore}
+          className="px-6 py-2.5 text-sm font-semibold rounded-xl bg-white/[0.06] border border-white/[0.1] text-white hover:bg-white/[0.1] transition disabled:opacity-60"
+        >
+          {loadingMore ? "Loading..." : "Load more rituals"}
+        </button>
+      </div>
+    )}
+    </>
   );
 };
 

@@ -46,3 +46,23 @@ export async function getPublicPost(id: string): Promise<PublicPost | null> {
     return null;
   }
 }
+
+export async function getUserPublicPosts(
+  username: string,
+  page = 1,
+  limit = 20
+): Promise<{ posts: PublicPost[]; total: number }> {
+  const api = process.env.NEXT_PUBLIC_API;
+  const clean = String(username || "").replace(/^@/, "");
+  if (!api || !/^[A-Za-z0-9._-]+$/.test(clean)) return { posts: [], total: 0 };
+  try {
+    const res = await fetch(`${api}/public-feed/user/${encodeURIComponent(clean)}?page=${page}&limit=${limit}`, {
+      next: { revalidate: 300 },
+    });
+    if (!res.ok) return { posts: [], total: 0 };
+    const data = await res.json();
+    return { posts: Array.isArray(data?.posts) ? data.posts : [], total: Number(data?.total) || 0 };
+  } catch {
+    return { posts: [], total: 0 };
+  }
+}
