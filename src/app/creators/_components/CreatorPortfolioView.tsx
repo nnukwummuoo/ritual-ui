@@ -76,6 +76,7 @@ interface RootState {
       isVip?: boolean; vipEndDate?: string;
       userPhotolink?: string | null;
       preferredLocation?: string;
+       locationFixed?: boolean;
        state?: string;
        city?: string;
           exclusiveContentEnabled?: boolean;
@@ -956,9 +957,31 @@ const [urlCopied, setUrlCopied] = useState(false);
             <div className="mcp-di full">
               <div className="mcp-dv">📍 {creator.preferredLocation.trim()}</div>
             </div>
-            <div style={{ fontSize: 11.5, color: "var(--mcp-text2)", marginTop: 8, lineHeight: 1.5 }}>
-              You can pick a different location when you send your request.
-            </div>
+          {creator.locationFixed ? (
+              <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, marginTop: 10 }}>
+                <span
+                  style={{
+                    display: "inline-flex", alignItems: "center", gap: 5, flexShrink: 0,
+                    padding: "4px 10px 4px 8px", borderRadius: 999,
+                    background: "linear-gradient(135deg, rgba(108,99,255,.22), rgba(155,89,245,.16))",
+                    border: "1px solid rgba(155,140,255,.4)",
+                    boxShadow: "0 0 12px rgba(108,99,255,.18)",
+                    fontSize: 10, fontWeight: 800, letterSpacing: ".08em",
+                    textTransform: "uppercase", color: "#c4b5fd", lineHeight: 1,
+                  }}
+                >
+                  <span style={{ fontSize: 11, lineHeight: 1 }}>🔒</span>
+                  Fixed Location
+                </span>
+                <span style={{ fontSize: 11.5, color: "var(--mcp-text2)", lineHeight: 1.5 }}>
+                  {creator.name?.split(" ")[0] || "The creator"} only accepts meetups at this location.
+                </span>
+              </div>
+            ) : (
+              <div style={{ fontSize: 11.5, color: "var(--mcp-text2)", marginTop: 8, lineHeight: 1.5 }}>
+                You can pick a different location when you send your request.
+              </div>
+            )}
           </div>
         )}
 
@@ -1112,7 +1135,7 @@ const [urlCopied, setUrlCopied] = useState(false);
         )}
 
         {showRequestDetails && (
-          <RequestDetailsForm onDone={handleRequestDetailsSubmit} onCancel={() => setShowRequestDetails(false)} creatorName={creator.name} creatorType={creator.hosttype} price={parseFloat(creator.price) || 0} creatorPhoto={creator.userPhotolink || ""} creatorActive={creator.active || false} userBalance={parseFloat(profile.balance) || 0} isFanVerified={isFanVerified} preferredLocation={creator.preferredLocation || ""} />
+          <RequestDetailsForm onDone={handleRequestDetailsSubmit} onCancel={() => setShowRequestDetails(false)} creatorName={creator.name} creatorType={creator.hosttype} price={parseFloat(creator.price) || 0} creatorPhoto={creator.userPhotolink || ""} creatorActive={creator.active || false} userBalance={parseFloat(profile.balance) || 0} isFanVerified={isFanVerified} preferredLocation={creator.preferredLocation || ""} locationFixed={creator.locationFixed === true} />
         )}
 
         {showSharePopup && (

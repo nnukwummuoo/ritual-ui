@@ -18,6 +18,7 @@ interface RequestDetailsFormProps {
  userBalance?: number;
   isFanVerified?: boolean;
   preferredLocation?: string;
+   locationFixed?: boolean;
 }
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -35,10 +36,13 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
  userBalance = 0,
   isFanVerified = false,
   preferredLocation = "",
+   locationFixed = false,
 }) => {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const creatorPlace = preferredLocation.trim();
+  const isLocked = locationFixed && !!creatorPlace;
+  const creatorFirstName = (creatorName || "").trim().split(" ")[0] || "The creator";
   const [venue, setVenue] = useState(creatorPlace);
   const [changingVenue, setChangingVenue] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -123,7 +127,7 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
     }
     setLoading(true);
     try {
-      await onDone({ date, time, venue: isFanCall ? "" : venue });
+      await onDone({ date, time, venue: isFanCall ? "" : (isLocked ? creatorPlace : venue) });
     } catch (error) {
       console.error('Error submitting request details:', error);
       toast.error("Failed to submit request. Please try again.", { autoClose: 2000 });
@@ -394,20 +398,42 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
                     <span style={{ flexShrink:0 }}>📍</span>
                     <span>{creatorPlace}</span>
                   </div>
-                  <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, flexWrap:"wrap", marginTop:10 }}>
-                    <span style={{ fontSize:12, color:"#94a3b8" }}>Don&apos;t like the creator preferred location??</span>
-                    <button
-                      type="button"
-                      onClick={() => { setChangingVenue(true); setVenue(""); }}
-                      style={{
-                        fontSize:12, fontWeight:700, color:"#c4b5fd", cursor:"pointer",
-                        background:"rgba(108,99,255,.12)", border:"1px solid rgba(108,99,255,.35)",
-                        borderRadius:999, padding:"6px 14px",
-                      }}
-                    >
-                      Change location
-                    </button>
-                  </div>
+                 {isLocked ? (
+                   <div style={{ display:"flex", alignItems:"center", flexWrap:"wrap", gap:8, marginTop:10 }}>
+                      <span
+                        style={{
+                          display:"inline-flex", alignItems:"center", gap:5, flexShrink:0,
+                          padding:"4px 10px 4px 8px", borderRadius:999,
+                          background:"linear-gradient(135deg, rgba(108,99,255,.22), rgba(155,89,245,.16))",
+                          border:"1px solid rgba(155,140,255,.4)",
+                          boxShadow:"0 0 12px rgba(108,99,255,.18)",
+                          fontSize:10, fontWeight:800, letterSpacing:".08em",
+                          textTransform:"uppercase", color:"#c4b5fd", lineHeight:1,
+                        }}
+                      >
+                        <span style={{ fontSize:11, lineHeight:1 }}>🔒</span>
+                        Fixed Location
+                      </span>
+                      <span style={{ fontSize:12, color:"#94a3b8", lineHeight:1.5 }}>
+                        {creatorFirstName} only accepts meetups at this location.
+                      </span>
+                    </div>
+                  ) : (
+                    <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, flexWrap:"wrap", marginTop:10 }}>
+                      <span style={{ fontSize:12, color:"#94a3b8" }}>Don&apos;t like the creator preferred location??</span>
+                      <button
+                        type="button"
+                        onClick={() => { setChangingVenue(true); setVenue(""); }}
+                        style={{
+                          fontSize:12, fontWeight:700, color:"#c4b5fd", cursor:"pointer",
+                          background:"rgba(108,99,255,.12)", border:"1px solid rgba(108,99,255,.35)",
+                          borderRadius:999, padding:"6px 14px",
+                        }}
+                      >
+                        Change location
+                      </button>
+                    </div>
+                  )}
                 </>
               ) : (
                 <>

@@ -119,6 +119,7 @@ export default function CreateCreatorPortfolio({
   const [disablebut, setdisablebut] = useState(false);
   const [hosttype, sethosttype] = useState(() => readDraft().hosttype ?? "Fan date");
   const [preferredLocation, setPreferredLocation] = useState(() => readDraft().preferredLocation ?? "");
+   const [locationFixed, setLocationFixed] = useState<boolean>(() => readDraft().locationFixed ?? false);
   const [imglist, setimglist] = useState<string[]>([]);
   const [photolink, setphotolink] = useState<File[]>([]);
   // ── CHANGED: popover instead of modal ──
@@ -214,6 +215,7 @@ useEffect(() => {
        exclusiveEnabled,
         hosttype,
         preferredLocation,
+        locationFixed,
         selectedTimes,
         selectedDays,
         selectedCountryCode,
@@ -228,7 +230,7 @@ useEffect(() => {
   } catch {}
 }, [
   name, location, countryQuery, gender, duration, price, priceValue,
-  discription, exclusiveEnabled, hosttype, preferredLocation, selectedTimes, selectedDays,
+  discription, exclusiveEnabled, hosttype, preferredLocation, locationFixed, selectedTimes, selectedDays,
   selectedCountryCode, stateQuery, selectedState, selectedStateCode,
   cityQuery, selectedCity, tours,
 ]);
@@ -426,6 +428,7 @@ const removeTour = (index: number) => {
         daysava: selectedDays,
          hosttype: hosttypeNormalized,
         preferredLocation: hosttypeNormalized === "Fan call" ? "" : preferredLocation.trim(),
+        locationFixed: hosttypeNormalized !== "Fan call" && preferredLocation.trim() !== "" && locationFixed,
         exclusiveContentEnabled: String(exclusiveEnabled),
       };
 
@@ -967,13 +970,47 @@ setStateQuery("");
               <input
                 type="text"
                 value={preferredLocation}
-                onChange={(e) => setPreferredLocation(e.target.value)}
+                onChange={(e) => {
+                  setPreferredLocation(e.target.value);
+                  if (!e.target.value.trim()) setLocationFixed(false);
+                }}
                 placeholder="e.g. Starbucks, Times Square, NYC"
                 className="w-full rounded-[10px] border border-white/7 bg-[#111624] px-[14px] py-[13px] text-[13.5px] text-slate-100 outline-none focus:border-[#6c63ff]/40"
               />
-              <p className="mt-2 text-[11.5px] leading-[1.5] text-slate-500">
-                Fans can change your preferred location to their own preferred location when sending a booking request.
+             <p className="mt-2 text-[11.5px] leading-[1.5] text-slate-500">
+                {locationFixed
+                  ? "Fans can't change this location. They can only send a booking request for this exact spot."
+                  : "Fans can change your preferred location to their own preferred location when sending a booking request."}
               </p>
+
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-[10px] border border-white/7 bg-[#111624] px-[14px] py-3">
+                <div>
+                  <div className="text-[13px] font-semibold text-slate-100">Fixed location</div>
+                  <div className="text-[11.5px] text-slate-500">Only accept meetups at this location</div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={locationFixed}
+                  onClick={() => {
+                    if (!locationFixed && !preferredLocation.trim()) {
+                      toast.error("Enter a location first");
+                      return;
+                    }
+                    setLocationFixed((v) => !v);
+                  }}
+                  style={{
+                    width: 44, height: 24, borderRadius: 999, flexShrink: 0, position: "relative", cursor: "pointer",
+                    border: "none", transition: "background .2s",
+                    background: locationFixed ? "#6c63ff" : "rgba(255,255,255,.15)",
+                  }}
+                >
+                  <span style={{
+                    position: "absolute", top: 3, left: locationFixed ? 23 : 3, width: 18, height: 18,
+                    borderRadius: "50%", background: "#fff", transition: "left .2s",
+                  }} />
+                </button>
+              </div>
             </div>
           </>
         )}

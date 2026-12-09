@@ -115,6 +115,7 @@ export default function Editcreator({
   const [disablebut, setdisablebut] = useState(false);
   const [hosttype, sethosttype] = useState("Fan date");
   const [preferredLocation, setPreferredLocation] = useState("");
+  const [locationFixed, setLocationFixed] = useState(false);
   const [showPriceGuide, setShowPriceGuide] = useState(false);
   const [newImages, setNewImages] = useState<any[]>([]);
   const [existingImages, setExistingImages] = useState<string[]>([]);
@@ -351,6 +352,7 @@ const tourAvailableCities = useMemo(() => {
    if (creator.hosttype && !hosttypeInitialized.current) {
       sethosttype(creator.hosttype);
       setPreferredLocation(creator.preferredLocation || "");
+      setLocationFixed(creator.locationFixed === true);
       hosttypeInitialized.current = true;
     }
 
@@ -494,6 +496,7 @@ if (matched?.isoCode && creator.state) {
         daysava: hours.length > 0 ? hours : creator?.daysava || [],
         hosttype,
         preferredLocation: hosttype.toLowerCase() === "fan call" ? "" : preferredLocation.trim(),
+        locationFixed: hosttype.toLowerCase() !== "fan call" && preferredLocation.trim() !== "" && locationFixed,
         hostid: userid,
         exclusiveContentEnabled: String(exclusiveEnabled),
         existingImages: preservedExistingImages,
@@ -1005,11 +1008,45 @@ if (matched?.isoCode && creator.state) {
                 type="text"
                 className="fi"
                 value={preferredLocation}
-                onChange={(e) => setPreferredLocation(e.target.value)}
+               onChange={(e) => {
+                  setPreferredLocation(e.target.value);
+                  if (!e.target.value.trim()) setLocationFixed(false);
+                }}
                 placeholder="e.g. Starbucks, Times Square, NYC"
               />
               <div style={{ fontSize: 11.5, color: "#64748b", lineHeight: 1.5, marginTop: 8 }}>
-                Fans can change your preferred location to their own preferred location when sending a booking request.
+                {locationFixed
+                  ? "Fans can't change this location. They can only send a booking request for this exact spot."
+                  : "Fans can change your preferred location to their own preferred location when sending a booking request."}
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 12, padding: "12px 14px", borderRadius: 10, border: "1px solid rgba(255,255,255,.07)", background: "var(--card)" }}>
+                <div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: "#f1f5f9" }}>Fixed location</div>
+                  <div style={{ fontSize: 11.5, color: "#64748b" }}>Only accept meetups at this location</div>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={locationFixed}
+                  onClick={() => {
+                    if (!locationFixed && !preferredLocation.trim()) {
+                      toast.error("Enter a location first", { autoClose: 2000 });
+                      return;
+                    }
+                    setLocationFixed((v) => !v);
+                  }}
+                  style={{
+                    width: 44, height: 24, borderRadius: 999, flexShrink: 0, position: "relative", cursor: "pointer",
+                    border: "none", transition: "background .2s",
+                    background: locationFixed ? "#6c63ff" : "rgba(255,255,255,.15)",
+                  }}
+                >
+                  <span style={{
+                    position: "absolute", top: 3, left: locationFixed ? 23 : 3, width: 18, height: 18,
+                    borderRadius: "50%", background: "#fff", transition: "left .2s",
+                  }} />
+                </button>
               </div>
             </div>
           </>
