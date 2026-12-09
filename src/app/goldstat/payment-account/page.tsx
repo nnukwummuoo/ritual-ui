@@ -267,7 +267,7 @@ function PaymentAccountPageInner() {
       await fetchAccount();
 
       if (returnToWithdrawal) {
-        router.push('/goldstat/history');
+        router.push('/goldstat/earnings');
       }
     } catch (err) {
       console.error("❌ [PaymentAccount] Submit error:", err);

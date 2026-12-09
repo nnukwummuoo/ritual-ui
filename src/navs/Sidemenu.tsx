@@ -317,11 +317,13 @@ const Sidemenu = () => {
               <div><div className="si-label">Collections</div><div className="si-sub">Your saved content</div></div>
               <div className="si-arr">›</div>
             </div>
-            <div className="sb-item" onClick={() => { router.push("/goldstat/history"); handleMenubar(); }}>
-              <div className="si-icon ic-g">💸</div>
-              <div><div className="si-label">My Earnings</div><div className="si-sub">Payouts and transactions</div></div>
-              <div className="si-arr">›</div>
-            </div>
+           {verified && (
+              <div className="sb-item" onClick={() => { router.push("/goldstat/earnings"); handleMenubar(); }}>
+                <div className="si-icon ic-g">💸</div>
+                <div><div className="si-label">My Earnings</div><div className="si-sub">Payouts and transactions</div></div>
+                <div className="si-arr">›</div>
+              </div>
+            )}
           </div>
 
           <div className="sb-div" />
