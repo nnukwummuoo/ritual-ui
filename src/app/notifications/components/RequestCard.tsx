@@ -212,6 +212,8 @@ interface FanMeetDetails {
   date: string;
   time: string;
   venue: string;
+  creatorPlace?: string;
+  placeChanged?: boolean;
   duration?: string;
 }
 
@@ -2000,13 +2002,28 @@ const formatTimer = (seconds: number) => {
             </InfoTile>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <InfoTile icon={<IoLocationOutline />} label="Venue">
+              <InfoTile icon={<IoLocationOutline />} label="Location">
                 {details.venue}
               </InfoTile>
-              <InfoTile icon={<IoTimeOutline />} label="Duration">
+             <InfoTile icon={<IoTimeOutline />} label="Duration">
                 {details.duration || (isDate ? "1 hour per session" : "30 minutes per session")}
               </InfoTile>
             </div>
+
+          {details.placeChanged && (
+              <div className="rounded-2xl border border-amber-500/25 bg-amber-500/[0.07] p-3.5">
+                <p className="text-[12px] leading-[1.55] text-amber-200">
+                  📍 {type === "creator"
+                    ? "Fan changed your preferred location to their preferred location."
+                    : "You changed the creator's preferred location to your preferred location."}
+                  {details.creatorPlace ? (
+                    <span className="block mt-1 text-[11.5px] text-amber-200/70">
+                      {type === "creator" ? "Your preferred location" : "Creator's preferred location"}: {details.creatorPlace}
+                    </span>
+                  ) : null}
+                </p>
+              </div>
+            )}
 
             {currentStatus === "accepted" && (
               <div className="rounded-2xl border border-sky-500/20 bg-sky-500/[0.07] p-4">

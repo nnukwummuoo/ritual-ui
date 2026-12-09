@@ -114,6 +114,7 @@ export default function Editcreator({
   const [exclusiveEnabled, setExclusiveEnabled] = useState(true);
   const [disablebut, setdisablebut] = useState(false);
   const [hosttype, sethosttype] = useState("Fan date");
+  const [preferredLocation, setPreferredLocation] = useState("");
   const [showPriceGuide, setShowPriceGuide] = useState(false);
   const [newImages, setNewImages] = useState<any[]>([]);
   const [existingImages, setExistingImages] = useState<string[]>([]);
@@ -347,8 +348,9 @@ const tourAvailableCities = useMemo(() => {
       setExclusiveEnabled(Boolean(creator.exclusiveContentEnabled));
     }
 
-    if (creator.hosttype && !hosttypeInitialized.current) {
+   if (creator.hosttype && !hosttypeInitialized.current) {
       sethosttype(creator.hosttype);
+      setPreferredLocation(creator.preferredLocation || "");
       hosttypeInitialized.current = true;
     }
 
@@ -490,7 +492,8 @@ if (matched?.isoCode && creator.state) {
         gender,
         timeava: times.length > 0 ? times : creator?.timeava || [],
         daysava: hours.length > 0 ? hours : creator?.daysava || [],
-          hosttype,
+        hosttype,
+        preferredLocation: hosttype.toLowerCase() === "fan call" ? "" : preferredLocation.trim(),
         hostid: userid,
         exclusiveContentEnabled: String(exclusiveEnabled),
         existingImages: preservedExistingImages,
@@ -986,6 +989,31 @@ if (matched?.isoCode && creator.state) {
             );
           })}
         </div>
+
+       {/* PREFERRED MEET-UP LOCATION (not for Fan call) */}
+        {hosttype !== "Fan call" && (
+          <>
+            <div className="sec-label">Preferred Meet-up Location</div>
+            <div className="fg" style={{ marginBottom: 24 }}>
+              <label className="fl" style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                Enter your preferred meet up location
+                <span style={{ fontSize: 10.5, fontWeight: 600, color: "#94a3b8", border: "1px solid rgba(255,255,255,.1)", background: "rgba(255,255,255,.04)", borderRadius: 999, padding: "2px 8px" }}>
+                  Optional
+                </span>
+              </label>
+              <input
+                type="text"
+                className="fi"
+                value={preferredLocation}
+                onChange={(e) => setPreferredLocation(e.target.value)}
+                placeholder="e.g. Starbucks, Times Square, NYC"
+              />
+              <div style={{ fontSize: 11.5, color: "#64748b", lineHeight: 1.5, marginTop: 8 }}>
+                Fans can change your preferred location to their own preferred location when sending a booking request.
+              </div>
+            </div>
+          </>
+        )}
 
         {/* PRICE */}
         <div className="sec-label">Your Rate</div>

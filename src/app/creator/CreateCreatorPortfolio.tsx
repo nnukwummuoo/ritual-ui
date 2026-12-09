@@ -118,6 +118,7 @@ export default function CreateCreatorPortfolio({
   const [exclusiveEnabled, setExclusiveEnabled] = useState(() => readDraft().exclusiveEnabled ?? true);
   const [disablebut, setdisablebut] = useState(false);
   const [hosttype, sethosttype] = useState(() => readDraft().hosttype ?? "Fan date");
+  const [preferredLocation, setPreferredLocation] = useState(() => readDraft().preferredLocation ?? "");
   const [imglist, setimglist] = useState<string[]>([]);
   const [photolink, setphotolink] = useState<File[]>([]);
   // ── CHANGED: popover instead of modal ──
@@ -210,8 +211,9 @@ useEffect(() => {
         price,
         priceValue,
         discription,
-        exclusiveEnabled,
+       exclusiveEnabled,
         hosttype,
+        preferredLocation,
         selectedTimes,
         selectedDays,
         selectedCountryCode,
@@ -226,7 +228,7 @@ useEffect(() => {
   } catch {}
 }, [
   name, location, countryQuery, gender, duration, price, priceValue,
-  discription, exclusiveEnabled, hosttype, selectedTimes, selectedDays,
+  discription, exclusiveEnabled, hosttype, preferredLocation, selectedTimes, selectedDays,
   selectedCountryCode, stateQuery, selectedState, selectedStateCode,
   cityQuery, selectedCity, tours,
 ]);
@@ -422,7 +424,8 @@ const removeTour = (index: number) => {
         gender,
         timeava: selectedTimes,
         daysava: selectedDays,
-           hosttype: hosttypeNormalized,
+         hosttype: hosttypeNormalized,
+        preferredLocation: hosttypeNormalized === "Fan call" ? "" : preferredLocation.trim(),
         exclusiveContentEnabled: String(exclusiveEnabled),
       };
 
@@ -949,6 +952,31 @@ setStateQuery("");
             );
           })}
         </div>
+
+       {/* ── PREFERRED MEET-UP LOCATION (not for Fan call) ── */}
+        {hosttype !== "Fan call" && (
+          <>
+            <SectionLabel>Preferred Meet-up Location</SectionLabel>
+            <div className="mb-6">
+              <label className="mb-1.5 flex items-center gap-2 text-[12.5px] font-semibold text-slate-400">
+                Enter your preferred meet up location
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2 py-0.5 text-[10.5px] font-semibold text-slate-400">
+                  Optional
+                </span>
+              </label>
+              <input
+                type="text"
+                value={preferredLocation}
+                onChange={(e) => setPreferredLocation(e.target.value)}
+                placeholder="e.g. Starbucks, Times Square, NYC"
+                className="w-full rounded-[10px] border border-white/7 bg-[#111624] px-[14px] py-[13px] text-[13.5px] text-slate-100 outline-none focus:border-[#6c63ff]/40"
+              />
+              <p className="mt-2 text-[11.5px] leading-[1.5] text-slate-500">
+                Fans can change your preferred location to their own preferred location when sending a booking request.
+              </p>
+            </div>
+          </>
+        )}
 
         {/* ── YOUR RATE ── */}
         <SectionLabel>Your Rate</SectionLabel>

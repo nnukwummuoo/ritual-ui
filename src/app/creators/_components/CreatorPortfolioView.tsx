@@ -75,6 +75,7 @@ interface RootState {
       active: boolean; add: boolean; followingUser: boolean;
       isVip?: boolean; vipEndDate?: string;
       userPhotolink?: string | null;
+      preferredLocation?: string;
        state?: string;
        city?: string;
           exclusiveContentEnabled?: boolean;
@@ -948,6 +949,19 @@ const [urlCopied, setUrlCopied] = useState(false);
   </div>
 )}
 
+       {/* ── PREFERRED MEET-UP LOCATION (only if the creator added one) ── */}
+        {!isFanCallCreator && creator.preferredLocation?.trim() && (
+          <div className="mcp-section">
+            <div className="mcp-sec-title">Preferred Meet-up Location</div>
+            <div className="mcp-di full">
+              <div className="mcp-dv">📍 {creator.preferredLocation.trim()}</div>
+            </div>
+            <div style={{ fontSize: 11.5, color: "var(--mcp-text2)", marginTop: 8, lineHeight: 1.5 }}>
+              You can pick a different location when you send your request.
+            </div>
+          </div>
+        )}
+
         {/* ── EXCLUSIVE CONTENT ── */}
         {creator.exclusiveContentEnabled !== false && (
           <PublicExclusiveGrid
@@ -1098,7 +1112,7 @@ const [urlCopied, setUrlCopied] = useState(false);
         )}
 
         {showRequestDetails && (
-          <RequestDetailsForm onDone={handleRequestDetailsSubmit} onCancel={() => setShowRequestDetails(false)} creatorName={creator.name} creatorType={creator.hosttype} price={parseFloat(creator.price) || 0} creatorPhoto={creator.userPhotolink || ""} creatorActive={creator.active || false} userBalance={parseFloat(profile.balance) || 0} isFanVerified={isFanVerified} />
+          <RequestDetailsForm onDone={handleRequestDetailsSubmit} onCancel={() => setShowRequestDetails(false)} creatorName={creator.name} creatorType={creator.hosttype} price={parseFloat(creator.price) || 0} creatorPhoto={creator.userPhotolink || ""} creatorActive={creator.active || false} userBalance={parseFloat(profile.balance) || 0} isFanVerified={isFanVerified} preferredLocation={creator.preferredLocation || ""} />
         )}
 
         {showSharePopup && (

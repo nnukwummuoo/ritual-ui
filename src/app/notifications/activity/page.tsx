@@ -35,7 +35,9 @@ interface Request {
   createdAt: string;
   date?: string;
   time?: string;
-  venue?: string;
+ venue?: string;
+  creatorPlace?: string;
+  placeChanged?: boolean;
   userid?: string;
   creator_portfolio_id?: string;
   targetUserId?: string; // Add target user ID for profile navigation
@@ -167,7 +169,9 @@ export default function Activity() {
               createdAt: req.createdAt,
               date: req.date,
               time: req.time,
-              venue: req.place,
+             venue: req.place,
+              creatorPlace: req.creatorPlace || "",
+              placeChanged: req.placeChanged === true,
               userid: req.userid,
               creator_portfolio_id: req.creator_portfolio_id,
               targetUserId: req.targetUserId,
@@ -310,7 +314,9 @@ export default function Activity() {
                 request.date && request.time ? {
                   date: request.date,
                   time: request.time,
-                  venue: request.venue || "" // Empty venue for Fan Call
+                  venue: request.venue || "", // Empty venue for Fan Call
+                  creatorPlace: request.creatorPlace || "",
+                  placeChanged: request.placeChanged === true,
                 } : undefined
               }
               userid={request.userid}

@@ -15,8 +15,9 @@ interface RequestDetailsFormProps {
   price: number;
   creatorPhoto?: string;
   creatorActive?: boolean;
-  userBalance?: number;
+ userBalance?: number;
   isFanVerified?: boolean;
+  preferredLocation?: string;
 }
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -31,12 +32,15 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
   price,
   creatorPhoto,
   creatorActive = false,
-  userBalance = 0,
+ userBalance = 0,
   isFanVerified = false,
+  preferredLocation = "",
 }) => {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
-  const [venue, setVenue] = useState("");
+  const creatorPlace = preferredLocation.trim();
+  const [venue, setVenue] = useState(creatorPlace);
+  const [changingVenue, setChangingVenue] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [loading, setLoading] = useState(false);
   const [curTimeTab, setCurTimeTab] = useState<'AM' | 'PM'>('AM');
@@ -372,24 +376,67 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
             </div>
           </div>
 
-          {/* VENUE */}
+        {/* VENUE */}
           {!isFanCall && (
             <div className="rdf-fg">
-              <label className="rdf-fl">Venue <span style={{ color:"#ef4444", fontSize:11 }}>*</span></label>
-              <input
-                type="text"
-                className="rdf-fi"
-                placeholder="e.g. Starbucks, Times Square, NYC..."
-                value={venue}
-                onChange={e => setVenue(e.target.value)}
-              />
+              <label className="rdf-fl">Location <span style={{ color:"#ef4444", fontSize:11 }}>*</span></label>
+
+              {creatorPlace && !changingVenue ? (
+                <>
+                  <div
+                    style={{
+                      display:"flex", alignItems:"flex-start", gap:10, padding:"13px 14px",
+                      borderRadius:10, border:"1px solid rgba(255,255,255,.1)",
+                      background:"rgba(108,99,255,.06)", fontSize:13.5, color:"#f1f5f9",
+                      lineHeight:1.5, wordBreak:"break-word", overflowWrap:"anywhere",
+                    }}
+                  >
+                    <span style={{ flexShrink:0 }}>📍</span>
+                    <span>{creatorPlace}</span>
+                  </div>
+                  <div style={{ display:"flex", alignItems:"center", justifyContent:"space-between", gap:10, flexWrap:"wrap", marginTop:10 }}>
+                    <span style={{ fontSize:12, color:"#94a3b8" }}>Don&apos;t like the creator preferred location??</span>
+                    <button
+                      type="button"
+                      onClick={() => { setChangingVenue(true); setVenue(""); }}
+                      style={{
+                        fontSize:12, fontWeight:700, color:"#c4b5fd", cursor:"pointer",
+                        background:"rgba(108,99,255,.12)", border:"1px solid rgba(108,99,255,.35)",
+                        borderRadius:999, padding:"6px 14px",
+                      }}
+                    >
+                      Change location
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <input
+                    type="text"
+                    className="rdf-fi"
+                    placeholder="e.g. Starbucks, Times Square, NYC..."
+                    value={venue}
+                    autoFocus={changingVenue}
+                    onChange={e => setVenue(e.target.value)}
+                  />
+                  {creatorPlace && (
+                    <button
+                      type="button"
+                      onClick={() => { setChangingVenue(false); setVenue(creatorPlace); }}
+                      style={{ marginTop:8, fontSize:12, color:"#94a3b8", textDecoration:"underline", cursor:"pointer", background:"none", border:"none", padding:0 }}
+                    >
+                      Use creator&apos;s preferred location instead
+                    </button>
+                  )}
+                </>
+              )}
+
               <div className="rdf-venue-note">
                 <div style={{ fontSize:13, flexShrink:0, marginTop:1 }}>📍</div>
                 Must be a public place — café, restaurant, hotel lobby, park, or similar. Private venues are not permitted.
               </div>
             </div>
           )}
-
           {/* SAFETY */}
           <div className="rdf-safety">
             <div className="rdf-sm-title">⚠️ Before you send</div>
