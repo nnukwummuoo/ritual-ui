@@ -184,7 +184,12 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "Do I get a refund if I cancel?",
           answer:
-            "✅ Yes, if you cancel before the creator accepts your request → full refund.\n⚠ No, you can't cancel after the creator accepts your request → payment is non-refundable.",
+          "✅ Yes, if you cancel before the creator accepts your request → full refund.\n⚠ No, you can't cancel after the creator accepts your request → payment is non-refundable.",
+        },
+        {
+          question: "Can I choose where we meet?",
+          answer:
+            "📍 Some creators add a preferred meet-up location to their portfolio. In most cases you can keep it or use the \"Change location\" button to suggest your own public place when you send your request.\n\n🔒 If a creator marks their location as Fixed, you'll see a \"Fixed Location\" badge and can only book at that spot. Either way, the venue must be a public place.",
         },
         {
           question: "Is this safe?",
@@ -369,7 +374,12 @@ const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         },
          {
           question: "How do both sides stay protected?",
-          answer: "🛡 The platform tracks confirmations, time logs, booking history and chat history.\nWe recommend both sides keep all communication and arrangements within the Mmeko platform. This ensures a clear paper trail, protects creators and fans, and makes dispute resolution simple and transparent.",
+         answer: "🛡 The platform tracks confirmations, time logs, booking history and chat history.\nWe recommend both sides keep all communication and arrangements within the Mmeko platform. This ensures a clear paper trail, protects creators and fans, and makes dispute resolution simple and transparent.",
+        },
+        {
+          question: "Can I set a fixed meet-up location?",
+          answer:
+            "📍 Yes. When you create or edit your portfolio (Fan Meet and Fan Date only), add a preferred meet-up location. It's optional.\n\n🔒 Turn on \"Fixed location\" if you only accept meetups there. Fans will see a \"Fixed Location\" badge and can't change it when they send a request. If it's off, fans can suggest their own public place, and you'll see a note on the request when they do. Fixed or not, the location must be a public place such as a café, restaurant or mall.",
         },
         {
           question: "Is this safe?",

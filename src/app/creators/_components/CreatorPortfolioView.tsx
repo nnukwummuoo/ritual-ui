@@ -385,8 +385,22 @@ const [urlCopied, setUrlCopied] = useState(false);
   const creatorPriceValue = formatCreatorPrices(creator?.price || "") || "0";
   const creatorRateSuffix = isFanCallCreator ? "/min" : isFanDateCreator ? "/date" : "/meet";
   const creatorDurationText = isFanCallCreator ? "Billed per minute" : isFanDateCreator ? "1 hour" : "30 minutes";
-  const availabilityDays = String(creator?.daysava || "").split(/[\s,]+/).map((d) => d.trim()).filter(Boolean);
-  const availabilityHours = String(creator?.timeava || "").split(/[\s,]+/).map((t) => t.trim().replace(/(AM|PM)$/i, " $1").toUpperCase()).filter(Boolean);
+ const DAY_ORDER = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+  const dayRank = (d: string) => {
+    const i = DAY_ORDER.indexOf(d.slice(0, 3).toLowerCase());
+    return i === -1 ? 99 : i;
+  };
+  const timeRank = (t: string) => {
+    const m = t.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
+    if (!m) return 99999;
+    let h = parseInt(m[1], 10) % 12;
+    if (m[3].toUpperCase() === "PM") h += 12;
+    return h * 60 + (m[2] ? parseInt(m[2], 10) : 0);
+  };
+  const availabilityDays = String(creator?.daysava || "").split(/[\s,]+/).map((d) => d.trim()).filter(Boolean)
+    .sort((a, b) => dayRank(a) - dayRank(b));
+  const availabilityHours = String(creator?.timeava || "").split(/[\s,]+/).map((t) => t.trim().replace(/(AM|PM)$/i, " $1").toUpperCase()).filter(Boolean)
+    .sort((a, b) => timeRank(a) - timeRank(b));
 
   const openModal = (imageSrc: string) => { setSelectedImage(imageSrc); setIsModalOpen(true); document.body.style.overflow = "hidden"; };
   const closeModal = () => { setIsModalOpen(false); setSelectedImage(""); document.body.style.overflow = "unset"; };
@@ -537,10 +551,8 @@ const [urlCopied, setUrlCopied] = useState(false);
 
   // ─── AVATAR initials ──────────────────────────────────────────────────────
   const avatarInitials = (() => {
-    const source = String(creator.name || creator.username || "M").trim();
-    const parts = source.split(/\s+/).filter(Boolean);
-    if (parts.length >= 2) return `${parts[0].charAt(0)}${parts[1].charAt(0)}`.toUpperCase();
-    return source.charAt(0).toUpperCase();
+   const source = String(creator.name || creator.username || "M").trim().replace(/^@/, "");
+    return (source.split(/\s+/).filter(Boolean)[0] || "M").charAt(0).toUpperCase();
   })();
 
   return (
@@ -571,8 +583,9 @@ const [urlCopied, setUrlCopied] = useState(false);
         .mcp-nav-share{background:rgba(255,255,255,.06);border:1px solid var(--mcp-border);color:var(--mcp-text2);font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;transition:all .2s;}
         .mcp-nav-share:hover{color:var(--mcp-text);}
         .mcp-carousel-wrap{position:relative;width:100%;height:340px;background:var(--mcp-bg3);overflow:hidden;}
-        .mcp-carousel-track{display:flex;height:100%;transition:transform .4s cubic-bezier(.25,.8,.25,1);}
-        .mcp-carousel-slide{min-width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;overflow:hidden;}
+       .mcp-carousel-track{display:flex;width:100%;height:100%;transition:transform .4s cubic-bezier(.25,.8,.25,1);}
+        .mcp-carousel-slide{flex:0 0 100%;width:100%;min-width:100%;max-width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+        .mcp-carousel-slide img{max-width:100%;}
         .mcp-carousel-wrap::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(8,11,20,.35) 0%,transparent 25%,transparent 55%,rgba(8,11,20,.97) 100%);}
         .mcp-c-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);color:white;display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:all .2s;user-select:none;line-height:1;}
         .mcp-c-arrow:hover{background:rgba(108,99,255,.5);border-color:rgba(108,99,255,.6);}

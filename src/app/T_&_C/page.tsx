@@ -218,8 +218,15 @@ const TermsAndConditions = () => {
         <p className="mb-6">2. Location of Meetings</p>
         <p className="mb-6">
           All meetings must take place in public locations (cafes, malls, restaurants, etc.).
-          Private residences, hotel rooms, or other non-public spaces are strictly prohibited
+         Private residences, hotel rooms, or other non-public spaces are strictly prohibited
           for meetings arranged through the platform.
+        </p>
+        <p className="mb-6">
+          Creators offering Fan Meet or Fan Date may add a preferred meeting location to their
+          portfolio and may mark it as fixed. Where a location is fixed, fans may only book at that
+          location and cannot change it when sending a request. Where it is not fixed, fans may
+          propose a different public location, which the creator is free to accept or decline. A
+          fixed or preferred location must still be a public place in accordance with this section.
         </p>
 
         <p className="mb-6">3. Independent Activity Disclaimer</p>
