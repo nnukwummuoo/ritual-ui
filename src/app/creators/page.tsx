@@ -11,12 +11,22 @@ type SP = Promise<{ page?: string }>;
 export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
   const { page } = await searchParams;
   const p = Math.max(1, parseInt(page || "1", 10) || 1);
+  const title = p > 1 ? `Browse Verified Creators – Page ${p} | Mmeko` : "Browse Verified Creators | Mmeko";
+  const description =
+    "Browse verified creators on Mmeko and book a Fan Call, Fan Meet or Fan Date. View portfolios, rates and availability.";
+  const url = p > 1 ? `${SITE}/creators?page=${p}` : `${SITE}/creators`;
+
+  // Same cached fetch the page uses, so this adds no extra request.
+  const { creators } = await getPublicCreators(p, PAGE_SIZE);
+  const image = creators.find((c) => c.photo)?.photo || `${SITE}/postfall.jpg`;
+
   return {
-    title: p > 1 ? `Browse Verified Creators – Page ${p} | Mmeko` : "Browse Verified Creators | Mmeko",
-    description:
-      "Browse verified creators on Mmeko and book a Fan Call, Fan Meet or Fan Date. View portfolios, rates and availability.",
-    alternates: { canonical: p > 1 ? `${SITE}/creators?page=${p}` : `${SITE}/creators` },
+    title,
+    description,
+    alternates: { canonical: url },
     robots: { index: true, follow: true },
+    openGraph: { title, description, url, type: "website", siteName: "Mmeko", images: [{ url: image }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
