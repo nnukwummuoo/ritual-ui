@@ -66,6 +66,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/vip", priority: 0.6, freq: "monthly" },
     { path: "/about", priority: 0.6, freq: "monthly" },
     { path: "/support", priority: 0.6, freq: "weekly" },
+    { path: "/support/general", priority: 0.5, freq: "weekly" },
+    { path: "/support/fans", priority: 0.5, freq: "weekly" },
+    { path: "/support/creators", priority: 0.5, freq: "weekly" },
     { path: "/guidelines", priority: 0.5, freq: "monthly" },
     { path: "/T_%26_C", priority: 0.5, freq: "monthly" },
     { path: "/privacy-policy", priority: 0.5, freq: "monthly" },
@@ -95,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
       { url: `${SITE}/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.7 },
       { url: `${SITE}/portfolio/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.8 },
-    
+      
     ];
   });
 

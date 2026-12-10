@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect } from "react";
 import { FaAngleRight } from "react-icons/fa";
-import { FiUser, FiInfo } from "react-icons/fi";
+import { FiUser, FiInfo, FiCreditCard } from "react-icons/fi";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { AiOutlineSafetyCertificate } from "react-icons/ai";
 import { IoMdInformationCircleOutline } from "react-icons/io";
@@ -41,7 +41,12 @@ useEffect(() => {
     {
       name: "Account",
       icon: <FiUser color="white" size={20} />,
-      linktitle: "account",
+     linktitle: "account",
+    },
+    {
+      name: "My Transaction",
+      icon: <FiCreditCard color="white" size={20} />,
+      linktitle: "/goldstat/history",
     },
 
     // {
