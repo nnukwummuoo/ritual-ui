@@ -39,7 +39,7 @@ const Community = () => {
     <li>No visible nipples or genitals on the homepage, ritual page, or portfolio photos.</li>
     <li>No simulated sexual acts or sex toys in a sexual context in public areas.</li>
     <li>Cleavage, bikinis, and non-sexual skin exposure are allowed. Content may be suggestive, but not explicit.</li>
-    <li>Explicit content is only permitted in Exclusive content sections and PPVs.</li>
+    <li>Explicit content is only permitted in Exclusive content sections, direct messages, and PPVs.</li>
     <li>Posting explicit content in public areas will result in a permanent ban with no second chances.</li>
   </ul>
 </section>

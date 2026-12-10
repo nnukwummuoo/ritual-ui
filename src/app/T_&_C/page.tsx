@@ -28,7 +28,7 @@ const TermsAndConditions = () => {
 <ul className="mb-6 ml-6 space-y-2 list-disc">
   <li>Upload or share violent content.</li>
   <li>Display explicit exposure (such as visible nipples or genitals) on public areas of the platform, including the homepage, ritual page, and portfolio photos.</li>
-  <li>Explicit content is only allowed inside Exclusive content sections and PPV (Pay-Per-View) content.</li>
+  <li>Explicit content is only allowed inside Exclusive content sections, direct messages, and PPV (Pay-Per-View) content.</li>
   <li>Use the platform for illegal activities or to facilitate prostitution. Mmeko is a booking and payment tool for meetups, dates, calls, and content. What happens privately between consenting adults after they meet is outside the platform’s involvement.</li>
   <li>Misrepresent your identity or the services you offer.</li>
 </ul>
@@ -256,7 +256,7 @@ const TermsAndConditions = () => {
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">14. Safety & Conduct</h3>
         <p className="mb-6">Creators must keep interactions respectful, safe, and legal.</p>
-        <p className="mb-6">Harassment, illegal activity, or explicit exposure such as visible nipples or genitals in public areas is strictly prohibited. Explicit content is only permitted in Exclusive content sections and PPV content. Cleavage, bikinis, and non‑sexual skin exposure are welcome.</p>
+        <p className="mb-6">Harassment, illegal activity, or explicit exposure such as visible nipples or genitals in public areas is strictly prohibited. Explicit content is only permitted in Exclusive content sections, direct messages, and PPV content. Cleavage, bikinis, and non‑sexual skin exposure are welcome.</p>
         <p className="mb-6">Creators should not share personal contact info outside the platform.</p>
         <p className="mb-6">The platform is not responsible for off-platform activities once a meet or date occurs.</p>
 
