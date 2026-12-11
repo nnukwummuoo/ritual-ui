@@ -98,8 +98,9 @@ export default function SendGoldModal({ open, onClose, toid, toName, onSent }: P
   };
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+   <div
+      className="fixed inset-0 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+      style={{ zIndex: 10050 }}
       onClick={onClose}
     >
       <style>{`@keyframes goldPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}`}</style>
