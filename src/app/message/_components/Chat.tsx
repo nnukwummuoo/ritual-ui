@@ -7,6 +7,8 @@ import "@/styles/Navs.css";
 import "@/styles/Chat.css";
 import { useParams, useRouter } from "next/navigation";
 import DropdownMenu from "./DropdownMenu";
+import SendGoldModal from "./SendGoldModal";
+import GoldCoin from "./GoldCoin";
 
 // Removed Redux import - using direct API calls instead
 import { getViewingProfile } from "@/store/viewingProfile";
@@ -402,6 +404,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
   const [ppvPrice, setPpvPrice] = useState(0);
   const [ppvEnabled, setPpvEnabled] = useState(false);
   const [unlockingMessageId, setUnlockingMessageId] = useState<string | null>(null);
+  const [showGold, setShowGold] = useState(false);
 
  // Load PPV settings: use the cached value instantly, then confirm with the server
   useEffect(() => {
@@ -1098,26 +1101,33 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
               );
             }
 
-            if (value.coin) {
+           if (value.coin) {
+              const goldAmount = Number(value.content) || 0;
               return (
                 <div key={index} className={`flex ${isUser ? 'justify-end' : 'justify-start'} mb-4 w-full`}>
-                  <div className={`max-w-[75%] w-fit px-4 py-3 rounded-2xl ${isUser
-                    ? ' bg-[#111624] text-white rounded-br-md'
-                    : ' bg-[#111624]/50 text-white rounded-bl-md border border-blue-700/30'
-                    }`}>
-                    <div className="flex items-center gap-2">
-                      <svg className="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                      </svg>
-                      <span className="font-semibold">{isUser ? 'You sent' : `${value.name} sent`}</span>
-                      {/* VIP Badge for message sender */}
-                      {!isUser && value.isVip && (
-                        <VIPBadge size="md" isVip={value.isVip} vipEndDate={value.vipEndDate} />
-                      )}
-
+                  <div className="relative w-[270px] max-w-[82%] overflow-hidden rounded-2xl border border-amber-400/40 bg-gradient-to-br from-[#33230a] via-[#1c1507] to-[#0d1220] p-4 shadow-[0_10px_30px_rgba(245,158,11,0.18)]">
+                    <div className="pointer-events-none absolute -right-8 -top-8 h-28 w-28 rounded-full bg-amber-400/25 blur-2xl" />
+                    <div className="relative flex items-center gap-3">
+                      <GoldCoin size={46} />
+                      <div className="min-w-0">
+                        <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-amber-300/80">
+                          {isUser ? 'You sent' : `${value.name || 'A fan'} sent you`}
+                        </p>
+                        <p className="text-2xl font-extrabold leading-tight text-amber-300">
+                          {goldAmount.toLocaleString()}{' '}
+                          <span className="text-sm font-bold text-amber-200/80">Gold</span>
+                        </p>
+                      </div>
                     </div>
-                    <p className="text-lg font-bold mt-1 break-words">${value.content}</p>
-                    <p className="text-xs opacity-70 mt-1">{messageTime}</p>
+                    <div className="relative mt-3 flex items-center justify-between border-t border-amber-400/15 pt-2">
+                      <span className="text-[11px] text-amber-100/60">{messageTime}</span>
+                      {isUser && (
+                        <svg className="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-label="Delivered">
+                          <path d="M1.5 12.5l4.5 4.5L14.5 8" />
+                          <path d="M9 15.5l1.5 1.5L21 7" />
+                        </svg>
+                      )}
+                    </div>
                   </div>
                 </div>
               );
@@ -2054,11 +2064,45 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+         <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowGold(true)}
+              aria-label="Send Gold"
+              title="Send Gold"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/40 bg-gradient-to-br from-amber-400/25 to-amber-600/10 shadow-[0_0_18px_rgba(251,191,36,0.28)] transition hover:scale-105 hover:shadow-[0_0_24px_rgba(251,191,36,0.45)] active:scale-95"
+            >
+              <GoldCoin size={26} />
+            </button>
             <DropdownMenu creator_portfolio_id={finalCreatorPortfolioId} />
           </div>
         </div>
       </div>
+
+      <SendGoldModal
+        open={showGold}
+        onClose={() => setShowGold(false)}
+        toid={finalCreatorPortfolioId ? decodeURIComponent(finalCreatorPortfolioId) : ""}
+        toName={chatfirstname ? `${chatfirstname}`.trim() : chatusername}
+        onSent={(m) => {
+          setmessage((prev) => [
+            ...prev,
+            {
+              name: "",
+              content: m.content,
+              date: m.date,
+              photolink: "",
+              id: loggedInUserId,
+              coin: true,
+              files: [],
+              fileCount: 0,
+              messageId: `${loggedInUserId}-${m.date}`,
+              status: "delivered",
+              _id: m._id,
+            } as any,
+          ]);
+        }}
+      />
 
       {/* Messages Area - Clean Design */}
       <div ref={msgListref} className="flex-1 overflow-y-auto p-3 sm:p-4 bg-transparent" style={{
