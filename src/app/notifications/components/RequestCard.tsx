@@ -214,6 +214,7 @@ interface FanMeetDetails {
   venue: string;
   creatorPlace?: string;
   placeChanged?: boolean;
+   locationFixed?: boolean;
   duration?: string;
 }
 
@@ -2004,6 +2005,20 @@ const formatTimer = (seconds: number) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <InfoTile icon={<IoLocationOutline />} label="Location">
                 {details.venue}
+                {details.locationFixed && (
+                  <span className="mt-1.5 flex">
+                    <span
+                      className="inline-flex items-center gap-1 rounded-full border border-violet-400/40 px-2.5 py-1 text-[10px] font-extrabold uppercase leading-none tracking-[0.08em] text-violet-200"
+                      style={{
+                        background: "linear-gradient(135deg, rgba(108,99,255,.25), rgba(155,89,245,.16))",
+                        boxShadow: "0 0 12px rgba(108,99,255,.2)",
+                      }}
+                    >
+                      <span className="text-[11px]">🔒</span>
+                      Fixed Location
+                    </span>
+                  </span>
+                )}
               </InfoTile>
              <InfoTile icon={<IoTimeOutline />} label="Duration">
                 {details.duration || (isDate ? "1 hour per session" : "30 minutes per session")}

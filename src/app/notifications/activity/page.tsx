@@ -38,6 +38,7 @@ interface Request {
  venue?: string;
   creatorPlace?: string;
   placeChanged?: boolean;
+   locationFixed?: boolean;
   userid?: string;
   creator_portfolio_id?: string;
   targetUserId?: string; // Add target user ID for profile navigation
@@ -172,6 +173,7 @@ export default function Activity() {
              venue: req.place,
               creatorPlace: req.creatorPlace || "",
               placeChanged: req.placeChanged === true,
+               locationFixed: req.locationFixed === true,
               userid: req.userid,
               creator_portfolio_id: req.creator_portfolio_id,
               targetUserId: req.targetUserId,
@@ -317,6 +319,7 @@ export default function Activity() {
                   venue: request.venue || "", // Empty venue for Fan Call
                   creatorPlace: request.creatorPlace || "",
                   placeChanged: request.placeChanged === true,
+                     locationFixed: request.locationFixed === true,
                 } : undefined
               }
               userid={request.userid}

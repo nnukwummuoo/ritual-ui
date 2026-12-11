@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect } from "react";
 import { FaAngleRight } from "react-icons/fa";
-import { FiUser, FiInfo, FiCreditCard } from "react-icons/fi";
+import { FiUser, FiInfo, FiCreditCard, FiUnlock } from "react-icons/fi";
 import { IoMdNotificationsOutline } from "react-icons/io";
 import { AiOutlineSafetyCertificate } from "react-icons/ai";
 import { IoMdInformationCircleOutline } from "react-icons/io";
@@ -41,10 +41,15 @@ useEffect(() => {
     {
       name: "Account",
       icon: <FiUser color="white" size={20} />,
-     linktitle: "account",
+      linktitle: "account",
     },
+    ...(isCreatorVerified ? [{
+      name: "Pay Per View",
+      icon: <FiUnlock color="white" size={20} />,
+      linktitle: "ppv",
+    }] : []),
     {
-      name: "My Transaction",
+      name: "Transactions",
       icon: <FiCreditCard color="white" size={20} />,
       linktitle: "/goldstat/history",
     },
@@ -59,18 +64,6 @@ useEffect(() => {
       icon: <AiOutlineSafetyCertificate color="white" size={20} />,
       linktitle: "privacy-safety",
     },
-  ...(isCreatorVerified ? [{
-    name: "Pay Per View",
-    icon: <AiOutlineSafetyCertificate color="white" size={20} />,
-    linktitle: "ppv",
-  }] : []),
-
-    {
-      name: "Help & Support",
-      icon: <IoMdInformationCircleOutline color="white" size={20} />,
-      linktitle: "help_&_support",
-    },
-   
   ];
   return (
     <div className="w-screen pt-8 mx-auto sm:w-11/12 md:w-10/12 lg:w-9/12 xl:w-8/12 md:pt-0">
