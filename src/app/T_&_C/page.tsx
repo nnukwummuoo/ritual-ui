@@ -283,7 +283,8 @@ const TermsAndConditions = () => {
         <p className="mb-6">1. Gold Currency System</p>
         <p className="mb-6">
           The Platform uses a virtual currency known as Gold for all fan payments and creator earnings.
-          Fans purchase Gold to access paid features, including Fan Meet, Fan Date, Fan Call, and digital content.
+          Fans purchase Gold to access paid features, including Fan Meet, Fan Date, Fan Call, and digital content,
+          and may also send Gold to verified creators as a gift in chat (see "Gold Gifts" in section 19).
         </p>
 
         <p className="mb-6">2. Gold-to-Dollar Conversion</p>
@@ -344,6 +345,9 @@ const TermsAndConditions = () => {
         <p className="mb-6">3. Usage</p>
         <p className="mb-6">
           Gold has no real-world monetary value and may not be transferred, exchanged, or converted outside the Platform.
+          The only transfer of Gold between users that the Platform permits is a Gold gift sent by a fan to a
+          verified creator through the in-app chat, as described below. Any other transfer, sale, or trade of Gold,
+          including between accounts, is prohibited.
         </p>
 
         <p className="mb-6">4. Technical Issues</p>
@@ -354,7 +358,28 @@ const TermsAndConditions = () => {
 
         <p className="mb-6">5. Fraud or Abuse</p>
         <p className="mb-6">
-          The Platform reserves the right to review and revoke Gold obtained through unauthorized or fraudulent means.
+         The Platform reserves the right to review and revoke Gold obtained through unauthorized or fraudulent means.
+        </p>
+
+        <p className="mb-6">6. Gold Gifts</p>
+        <p className="mb-6">
+          Fan accounts may send Gold to a verified creator as a gift through the in-app chat. Creator accounts
+          cannot send Gold gifts, and Gold gifts can only be received by verified creators.
+        </p>
+        <p className="mb-6">
+          A Gold gift is voluntary and final. Once sent, it is deducted from your Gold balance immediately and is
+          non-refundable and cannot be reversed or recalled, except where the Platform determines that an error,
+          fraud, or abuse occurred.
+        </p>
+        <p className="mb-6">
+          The creator receives the full amount of the gift as earnings, which are subject to the Gold-to-Dollar
+          conversion and withdrawal rules in section 18. A gift does not entitle the sender to any service, content,
+          reply, meeting, or relationship with the creator, and does not replace or waive the terms of any booking.
+        </p>
+        <p className="mb-6">
+          Gold gifts must not be used to harass, pressure, or coerce a creator, to request or pay for private or
+          off-platform meetings, or to bypass the rules in these Terms. The Platform may set limits on gift amounts
+          and may suspend gifting or an account for misuse.
         </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">20. Content Ownership</h3>

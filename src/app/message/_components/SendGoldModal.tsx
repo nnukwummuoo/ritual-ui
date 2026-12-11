@@ -113,7 +113,7 @@ export default function SendGoldModal({ open, onClose, toid, toName, onSent }: P
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 rounded-full p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
+          className="absolute right-4 top-4 z-10 rounded-full p-1.5 text-slate-400 hover:bg-white/10 hover:text-white"
         >
           <X size={18} />
         </button>

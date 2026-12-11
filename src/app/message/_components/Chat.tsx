@@ -43,8 +43,9 @@ export const Chat = () => {
   // const profilename = useSelector((state) => state.profile.firstname);
   const dispatch = useDispatch();
 
-  const params = useParams<{ creator_portfolio_id: string }>();
-  const creator_portfolio_id = params?.creator_portfolio_id;
+  // The route folder is [creator_portfolio_Id] (capital I), so read both spellings
+  const params = useParams<Record<string, string>>();
+  const creator_portfolio_id = params?.creator_portfolio_Id || params?.creator_portfolio_id;
 
   // Fallback: Extract user ID from URL pathname if params fail
   const [fallbackUserId, setFallbackUserId] = React.useState<string>("");

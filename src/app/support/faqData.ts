@@ -88,9 +88,14 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
             "🚫 No. All Gold purchases are non-refundable, as they are converted digital credits used within the platform.",
         },
         {
-          question: "Can I transfer Gold to another user?",
+         question: "Can I transfer Gold to another user?",
           answer:
-            "🔒 No. For security reasons, Gold is non-transferable and linked only to your account.",
+            "🔒 Gold is linked to your account and can't be transferred between regular accounts. The only exception is a Gold gift: a fan can send Gold to a verified creator from the chat. Gold gifts are final once sent.",
+        },
+        {
+          question: "Can I send Gold to a creator?",
+          answer:
+            "🪙 Yes, if you have a fan account. Open your chat with the creator, tap the gold coin at the top, enter an amount and send. It shows in the chat as a Gold message and is taken from your Gold balance right away.\n\nGold gifts are final and can't be refunded or recalled. A gift doesn't entitle you to a meeting, content or a reply. If you don't have enough Gold, you'll see a \"Get more Gold\" button.",
         },
         {
           question: "What happens if I don't use my Gold?",
@@ -431,7 +436,12 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         },
          {
          question: "Do Creators keep 100% of their money?",
-          answer: "Yes 💯. Creators always keep 100% of their earnings.",
+         answer: "Yes 💯. Creators always keep 100% of their earnings.",
+        },
+        {
+          question: "Can fans send me Gold in chat?",
+          answer:
+            "🪙 Yes. Fans with a fan account can send you a Gold gift from your chat. It appears as a Gold message, you get a notification, and the full amount is added to your earnings with no fees. You can withdraw it like any other earnings.\n\nCreator accounts can't send Gold gifts, so if you'd like to be tipped, you can ask a fan to send you some. A gift doesn't oblige you to provide any service, and you're never required to meet or reply in return.",
         },
         {
           question: "Can my profile show up on Google?",

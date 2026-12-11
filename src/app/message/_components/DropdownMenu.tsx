@@ -18,7 +18,7 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ creator_portfolio_id: propC
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const params = useParams<{ creator_portfolio_id: string }>();
-  const creator_portfolio_id = propCreatorId || params?.creator_portfolio_id;
+  const creator_portfolio_id = propCreatorId || (params as any)?.creator_portfolio_Id || params?.creator_portfolio_id;
   const router = useRouter();
   const userid = useSelector((state: RootState) => state.register.userID);
 

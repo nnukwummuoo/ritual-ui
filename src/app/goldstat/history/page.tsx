@@ -17,11 +17,13 @@ interface Transaction {
   status?: "completed" | "pending" | "failed";
 }
 
+const creator_visible = (v: unknown) => v === true;
+
 const Earnings: React.FC = () => {
   const dispatch = useDispatch();
   const { session } = useAuth();
   const { transactions, loading, error } = useSelector((state: RootState) => state.goldstat);
-  const { earnings } = useSelector((state: RootState) => state.profile);
+  const { earnings, creator_verified } = useSelector((state: RootState) => state.profile);
 
 
   useEffect(() => {
@@ -51,11 +53,14 @@ const Earnings: React.FC = () => {
         ← Back
       </button>
       <div className="mt-4 mb-5">
-        <h1 className="text-3xl font-extrabold text-white">Gold</h1>
-        <p className="mt-1 text-sm text-slate-400">Your Gold balance and every transaction.</p>
+        <h1 className="text-3xl font-extrabold text-white">{creator_visible(creator_verified) ? "Gold" : "Transactions"}</h1>
+        <p className="mt-1 text-sm text-slate-400">
+          {creator_visible(creator_verified) ? "Your Gold balance and every transaction." : "Every transaction on your account."}
+        </p>
       </div>
 
-      {/* Gold balance */}
+      {/* Gold balance (verified creators only) */}
+      {creator_verified && (
       <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#f5c451]/[0.16] via-[#0d1220] to-[#0d1220] p-6">
         <div className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#f5c451]/15 blur-3xl" />
         <p className="relative text-[11px] font-semibold uppercase tracking-wider text-slate-400">Gold balance</p>
@@ -75,6 +80,8 @@ const Earnings: React.FC = () => {
         </div>
         <p className="relative mt-2 text-sm text-slate-300">≈ ${((parseFloat(earnings) || 0) * 0.04).toFixed(2)} <span className="text-slate-500">· 1 Gold = $0.04</span></p>
       </div>
+
+    )}
 
       {/* All Transactions */}
       <div className="flex flex-col gap-3 mt-7">

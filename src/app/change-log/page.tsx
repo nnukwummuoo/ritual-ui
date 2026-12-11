@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 const changelog = [
   {
     version: "What's New on Mmeko?",
-    date: "July 2026",
+    date: "December 2026",
     intro: "Welcome to Mmeko, where real fans connect with real creators safely, privately, and globally. We're always improving to make your experience smoother, smarter, and more rewarding. Here's what's new and working right now:",
     updates: [
       { type: "current", text: "🔮 Rituals - Your daily 15-panel story. Share how a fan meet went, post reaction photos, go behind the scenes — in your own words, with your own photos. Lives for 30 days. Archives to your profile forever." },
@@ -15,6 +15,8 @@ const changelog = [
       { type: "current", text: "Messaging - Private in-app chat lets fans and creators talk freely — no charges." },
       { type: "current", text: "Gold Wallet - Use gold coins to pay for anything: calls, dates. Fans buy gold, creators earn it." },
       { type: "current", text: "✨ Exclusive Content - Creators can share rare moments behind a veil. Fans unlock these exclusive drops with gold. Access to the unseen, intimate, and lasting content that honors truest supporters." },
+   { type: "current", text: "🪙 Send Gold in Chat - Fans can now tip a creator right from the chat. Tap the gold coin, enter an amount, and it lands as a gold message with the amount on it. Creators get it instantly in their earnings." },
+      { type: "current", text: "📍 Preferred Meet-up Location - Creators can add a preferred meet-up spot to their Fan Meet or Fan Date portfolio and, if they like, mark it as Fixed so fans can only book at that location. Fans can change a non-fixed location when they send a request." },
     ],
   },
   {
