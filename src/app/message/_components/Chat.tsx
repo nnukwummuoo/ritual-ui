@@ -1191,12 +1191,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
                             ✓ Purchased
                           </span>
                         )}
-                      
-                        {isUser && value.ppvPurchased && (
-                          <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase tracking-tight">
-                            ✓ Purchased
-                          </span>
-                        )}
+                        
                       </div>
                     )}
                     <p className="text-sm break-words whitespace-pre-wrap">{value.content}</p>
