@@ -540,7 +540,9 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
     // PPV Fields
     isPPV?: boolean;
     ppvPrice?: number;
-    isLocked?: boolean;
+   isLocked?: boolean;
+    seen?: boolean;
+    ppvPurchased?: boolean;
   }>>([]);
   // Removed Redux dependencies - using direct API calls instead
 
@@ -1026,6 +1028,45 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
     }
   }, [message]);
 
+  // Single check = sent. Stays (even after refresh) until the other person opens the chat → "Seen".
+  const renderTicks = (value: any) => {
+    if (value.status === 'sending') {
+      return (
+        <div className="flex items-center ml-2">
+          <div className="w-3 h-3 border border-gray-400 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+      );
+    }
+    if (value.status === 'failed') {
+      return (
+        <div className="flex items-center ml-2">
+          <svg className="w-3 h-3 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+          </svg>
+          <button
+            onClick={() => {
+              setmessage((prev) => prev.map((msg) => msg.tempId === value.tempId ? { ...msg, status: 'sending' } : msg));
+              send_chat(value.content);
+            }}
+            className="text-xs text-red-400 ml-1 hover:text-red-300 underline"
+          >
+            Tap to retry
+          </button>
+        </div>
+      );
+    }
+    if (value.seen) {
+      return <span className="text-[11px] text-blue-300 font-medium ml-2">Seen</span>;
+    }
+    return (
+      <div className="flex items-center ml-2">
+        <svg className="w-3 h-3 text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+        </svg>
+      </div>
+    );
+  };
+
   const messagelist = () => {
 
     if (message.length > 0) {
@@ -1033,7 +1074,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
         <>
           {message.map((value, index: number) => {
             const isUser = value.id === loggedInUserId;
-            const messageTime = new Date(Number(value.date)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const messageTime = new Date(Number(value.date)).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
 
             // PPV Locked Message Rendering (Premium Style)
             if ((value as any).isLocked) {
@@ -1119,13 +1160,8 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
                       </div>
                     </div>
                     <div className="relative mt-3 flex items-center justify-between border-t border-amber-400/15 pt-2">
-                      <span className="text-[11px] text-amber-100/60">{messageTime}</span>
-                      {isUser && (
-                        <svg className="h-4 w-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-label="Delivered">
-                          <path d="M1.5 12.5l4.5 4.5L14.5 8" />
-                          <path d="M9 15.5l1.5 1.5L21 7" />
-                        </svg>
-                      )}
+                     <span className="text-[11px] text-amber-100/60">{messageTime}</span>
+                      {isUser && renderTicks(value)}
                     </div>
                   </div>
                 </div>
@@ -1149,7 +1185,18 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
                     {value.isPPV && (
                       <div className="flex items-center gap-1.5 mb-2 py-1 px-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg w-fit">
                         <Unlock className="w-3.5 h-3.5 text-yellow-500" />
-                        <span className="text-[10px] text-yellow-500 font-bold uppercase tracking-tight">PPV Message • {(value as any).ppvPrice} Gold</span>
+                       <span className="text-[10px] text-yellow-500 font-bold uppercase tracking-tight">PPV Message • {(value as any).ppvPrice} Gold</span>
+                        {(isUser ? value.ppvPurchased : true) && (
+                          <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase tracking-tight">
+                            ✓ Purchased
+                          </span>
+                        )}
+                      
+                        {isUser && value.ppvPurchased && (
+                          <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase tracking-tight">
+                            ✓ Purchased
+                          </span>
+                        )}
                       </div>
                     )}
                     <p className="text-sm break-words whitespace-pre-wrap">{value.content}</p>
@@ -1169,58 +1216,8 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
                     <div className="flex items-center justify-between mt-1">
                       <p className="text-xs opacity-70">{messageTime}</p>
-                      {/* Message status indicator for sent messages */}
-                      {isUser && value.status && (
-                        <div className="flex items-center ml-2">
-                          {value.status === 'sending' && (
-                            <div className="flex items-center">
-                              <div className="w-3 h-3 border border-gray-400 border-t-transparent rounded-full animate-spin"></div>
-                              <span className="text-xs text-gray-400 ml-1">.</span>
-                            </div>
-                          )}
-                          {value.status === 'sent' && (
-                            <div className="flex items-center">
-                              <svg className="w-3 h-3 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                              </svg>
-                              <span className="text-xs text-gray-400 ml-1">Sent</span>
-                            </div>
-                          )}
-                          {value.status === 'delivered' && (
-                            <div className="flex items-center">
-                              <svg className="w-3 h-3 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                              </svg>
-                              <span className="text-xs text-blue-400 ml-1">.</span>
-                            </div>
-                          )}
-                          {value.status === 'failed' && (
-                            <div className="flex items-center">
-                              <svg className="w-3 h-3 text-red-400" fill="currentColor" viewBox="0 0 20 20">
-                                <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-                              </svg>
-                              <button
-                                onClick={() => {
-                                  // Update status to sending and retry
-                                  setmessage((prevMessages) => {
-                                    return prevMessages.map((msg) => {
-                                      if (msg.tempId === value.tempId) {
-                                        return { ...msg, status: 'sending' };
-                                      }
-                                      return msg;
-                                    });
-                                  });
-                                  // Retry sending the message
-                                  send_chat(value.content);
-                                }}
-                                className="text-xs text-red-400 ml-1 hover:text-red-300 underline"
-                              >
-                                Tap to retry
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      )}
+                     
+                       {isUser && renderTicks(value)}
                     </div>
                   </div>
                 </div>
@@ -1367,6 +1364,13 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
             return [...prevMessages, info];
           });
+
+          // I'm looking at this chat, so tell the sender it's seen
+          if (typeof document === 'undefined' || document.visibilityState === 'visible') {
+            socket.emit("mark_seen", { fromUserId: targetUserId, readerId: loggedInUserId });
+          }
+
+
           // Scroll to bottom when new message is added
           requestAnimationFrame(() => {
             setTimeout(() => {
@@ -1378,6 +1382,28 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
     };
 
     socket.on("LiveChat", handleLiveChat);
+
+    // The other person opened the chat → my sent messages become "Seen"
+    const handleMessagesSeen = (d: { readerId: string }) => {
+      if (!finalCreatorPortfolioId) return;
+      if (d.readerId !== decodeURIComponent(finalCreatorPortfolioId)) return;
+      setmessage((prev) =>
+        prev.map((m) => (m.id === loggedInUserId && !m.seen ? { ...m, seen: true } : m))
+      );
+    };
+    socket.on("messages_seen", handleMessagesSeen);
+
+    // A fan bought my PPV → show "Purchased" on that exact message
+    const handlePpvPurchased = (d: { messageId: string; date: string; buyerId: string }) => {
+      setmessage((prev) =>
+        prev.map((m) =>
+          (m as any)._id === d.messageId || (m.id === loggedInUserId && m.date === d.date)
+            ? { ...m, ppvPurchased: true }
+            : m
+        )
+      );
+    };
+    socket.on("ppv_purchased", handlePpvPurchased);
 
     // Typing event listeners
     const handleTypingStart = (data: { fromUserId: string, toUserId: string }) => {
@@ -1402,6 +1428,8 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       socket.emit("leave_user_room", { userId: loggedInUserId });
 
       socket.off("LiveChat", handleLiveChat);
+      socket.off("messages_seen", handleMessagesSeen);
+      socket.off("ppv_purchased", handlePpvPurchased);
       socket.off('typing_start', handleTypingStart);
       socket.off('typing_stop', handleTypingStop);
     };
@@ -1666,8 +1694,10 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
               content: content.content,
               files: fileUrls,
               fileCount: fileUrls.length,
-              messageId: `${content.fromid}-${content.date}`,
-              date: content.date
+             messageId: `${content.fromid}-${content.date}`,
+              date: content.date,
+              status: 'sent' as const,
+              seen: false
             };
           }
           return msg;
