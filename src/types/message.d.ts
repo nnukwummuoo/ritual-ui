@@ -24,8 +24,6 @@ export interface ChatInfo {
     Allmsg: MessageNotification[];
     mymessagenotifystatus: string;
     messageupdatestatus: string;
-    giftstats: string;
-    giftmessage: string;
     chatinfo: ChatInfo;
     fan_call_message: string;
     fan_call_data: any;

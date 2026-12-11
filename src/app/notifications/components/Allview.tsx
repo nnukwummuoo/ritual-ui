@@ -9,6 +9,7 @@ import { RootState, AppDispatch } from "@/store/store";
 import { useAuth } from "@/lib/context/auth-context";
 import PacmanLoader from "react-spinners/RingLoader";
 import { CheckCircle, XCircle, Clock, Star, Phone, Heart, Handshake, MessageCircle, ShoppingCart, Wallet, UserPlus, Eye, Bell, ArrowRight } from "lucide-react";
+import GoldCoin from "@/app/message/_components/GoldCoin";
 import Link from "next/link";
 import Image from "next/image";
 import { useNotificationIndicator } from "@/hooks/useNotificationIndicator";
@@ -222,8 +223,10 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
         const isAdminNotification = !!note.adminNotification;
 
         // determine status from message
+       const isGoldGift = message.includes("sent you") && message.includes("gold");
         let status: "approved" | "rejected" | "pending" = "pending";
-        if (message.includes("approve")) status = "approved";
+        if (isGoldGift) status = "approved";
+        else if (message.includes("approve")) status = "approved";
         else if (message.includes("reject")) status = "rejected";
         else if (message.includes("follow") || message.includes("unfollow") || message.includes("like") || message.includes("comment") || message.includes("message") || message.includes("request") || message.includes("request") || message.includes("missed") || message.includes("accept") || message.includes("decline") || message.includes("cancel") || message.includes("complete") || message.includes("rating") || message.includes("star") || message.includes("ppv")) {
           status = "approved"; // These are informational notifications, not pending actions
@@ -234,6 +237,8 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
         let title = "MMEKO"; // Default fallback
         if (isAdminNotification) {
           title = note.title || "Admin Notification";
+       } else if (isGoldGift) {
+          title = "Gold Received";
         } else if (note.title) {
           title = note.title; // e.g. "Booking marked as complete"
         } else if (message.includes("application")) {
@@ -434,8 +439,10 @@ function NotificationIcon({
       return <div className={`${bubble} bg-blue-500/10`}><UserPlus className="text-blue-400 w-5 h-5" strokeWidth={2.25} /></div>;
     case "Purchase Notification":
       return <div className={`${bubble} bg-green-500/10`}><ShoppingCart className="text-green-400 w-5 h-5" /></div>;
-    case "Withdrawal Notification":
+   case "Withdrawal Notification":
       return <div className={`${bubble} bg-green-500/10`}><Wallet className="text-green-400 w-5 h-5" /></div>;
+    case "Gold Received":
+      return <div className={`${bubble} bg-amber-400/10 ring-1 ring-amber-400/30`}><GoldCoin size={22} /></div>;
   }
 
   if (status === "approved") {

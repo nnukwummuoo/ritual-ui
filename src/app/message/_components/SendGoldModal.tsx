@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { X } from "lucide-react";
@@ -96,13 +97,15 @@ export default function SendGoldModal({ open, onClose, toid, toName, onSent }: P
     }
   };
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-[1000] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
     >
+      <style>{`@keyframes goldPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}`}</style>
       <div
-        className="relative w-full max-w-sm overflow-hidden rounded-t-3xl border border-amber-400/20 bg-[#0d1220] p-6 shadow-2xl sm:rounded-3xl"
+        className="relative w-full max-w-sm overflow-hidden rounded-t-3xl border border-amber-400/25 bg-[#0d1220] p-6 shadow-2xl sm:rounded-3xl"
+        style={{ animation: "goldPop .2s ease-out", paddingBottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="pointer-events-none absolute -top-16 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-amber-400/20 blur-3xl" />
@@ -202,7 +205,8 @@ export default function SendGoldModal({ open, onClose, toid, toName, onSent }: P
             </>
           )}
         </div>
-      </div>
-    </div>
+     </div>
+    </div>,
+    document.body
   );
 }

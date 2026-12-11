@@ -16,8 +16,6 @@ const initialState: MessageState = {
   Allmsg: [],
   mymessagenotifystatus: "idle",
   messageupdatestatus: "idle",
-  giftstats: "idle",
-  giftmessage: "",
   chatinfo:{},
   fan_call_message:"",
   fan_call_data:null,
@@ -200,16 +198,7 @@ export const getmessagenotication = createAsyncThunk(
   }
 );
 
-export const send_gift = createAsyncThunk("chat/send_gift", async (data) => {
-  try {
-    let response = await axios.put(`${URL}/giftcreator`, data);
-    return response.data;
-  } catch (err : any) {
-    if (!err.response.data.message) {
-      throw "check internet connection";
-    }
-  }
-});
+
 
 const message = createSlice({
   name: "message",
@@ -218,7 +207,6 @@ const message = createSlice({
     changemessagestatus(state, action) {
       state.currentmessagestatus = action.payload;
       state.msgnotifystatus = action.payload;
-      state.giftstats = action.payload;
       state.msgnotifystatus = action.payload
     },
     recivemessage(state, action) {
@@ -353,22 +341,7 @@ const message = createSlice({
         } else {
         }
       })
-      .addCase(send_gift.pending, (state, action) => {
-        state.giftstats = "loading";
-      })
-      .addCase(send_gift.fulfilled, (state, action) => {
-        state.giftstats = "succeeded";
-        state.giftmessage = action.payload.message;
-      })
-      .addCase(send_gift.rejected, (state, action) => {
-        state.giftstats = "failed";
-
-        if (!action.error.message) {
-          state.giftmessage = "network error";
-        } else {
-          state.giftmessage = action.error.message;
-        }
-      });
+      ;
   },
 });
 

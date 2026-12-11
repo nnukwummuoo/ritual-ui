@@ -33,8 +33,6 @@ export const Chat = () => {
   // const messagestatus = useSelector(
   //   (state) => state.message.currentmessagestatus
   // );
-  // const giftstats = useSelector((state) => state.message.giftstats);
-  // const giftmessage = useSelector((state) => state.message.giftmessage);
   // const oldMessage = useSelector((state) => state.message.listofcurrentmessage);
   // const chatinfo = useSelector((state) => state.message.chatinfo);
   // const creator_portfolio_id = useSelector((state) => state.profile.creator_portfolio_id);
@@ -1409,122 +1407,6 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
   }, [loggedInUserId, finalCreatorPortfolioId]);
 
-
-  // useEffect(() => {
-  //   if (!login) {
-  //     window.location.href = "/";
-  //   }
-  //   if (message.length > 0) {
-  //     const last = msgListref.current.lastElementChild;
-  //     if (last) {
-  //       last.scrollIntoView();
-  //     }
-  //   }
-
-  //   if (messagestatus === "failed") {
-  //     console.log("failed");
-  //     setLoading(false);
-  //   }
-
-  //   if (messagestatus === "succeeded") {
-  //     dispatch(changemessagestatus("idle"));
-  //     updateChat();
-  //     setmessage(oldMessage);
-  //     setLoading(false);
-
-  //     socket.on("LiveChat", (data) => {
-  //       let ids = creator_portfolio_id.split(",");
-  //       if (ids[0] === data.data.fromid && MYID === data.data.toid) {
-  //         // console.log(data)
-  //         dispatch(updatemessage({ date: data.data.date, token }));
-  //         let info = {
-  //           name: data.name,
-  //           photolink: data.photolink,
-  //           content: data.data.content,
-  //           date: data.data.date,
-  //           id: data.data.fromid,
-  //           coin: data.data.coin,
-  //         };
-
-  //         setmessage((value) => [...value, info]);
-  //       }
-  //     });
-  //   }
-
-  //   if (giftstats === "succeeded") {
-  //     // let sent_text = ` ${gold_amount} Gold success`;
-  //     // send_chat(sent_text);
-  //     setgold_amount("50");
-  //     setgift_click(false);
-  //     setsendL(false);
-  //     dispatch(changemessagestatus("idle"));
-  //   }
-
-  //   if (giftstats === "failed") {
-  //     toast.error(`${giftmessage}`, { autoClose: 2000 });
-  //     setgift_click(false);
-  //     setsendL(false);
-  //     dispatch(changemessagestatus("idle"));
-  //   }
-  // }, [message, messagestatus, giftstats]);
-
-  // const check_balance = () => {
-  //   let my_balance = parseFloat(balance);
-  //   let send_amount = parseFloat(gold_amount);
-
-  //   if (my_balance >= send_amount) {
-  //     return true;
-  //   } else {
-  //     return false;
-  //   }
-  // };
-
-  // const send_coin = () => {
-  //   if (check_balance()) {
-  //     let ids = creator_portfolio_id.split(",");
-
-  //     if (giftstats !== "loading") {
-  //       let content = {
-  //         fromid: userid,
-  //         content: `${gold_amount}`,
-  //         toid: ids[0],
-  //         date: Date.now().toString(),
-  //         favourite: false,
-  //         notify: true,
-  //         coin: true,
-  //       };
-
-  //       //let ids = creator_portfolio_id.split(",");
-
-  //       socket.emit("message", content);
-  //       setsendL(true);
-  //       dispatch(
-  //         send_gift({
-  //           token,
-  //           creator_portfolio_id: ids[0],
-  //           userid: userid,
-  //           amount: `${gold_amount}`,
-  //         })
-  //       );
-
-  //       setgift_click(false);
-
-  //       let chats = {
-  //         name: chatusername,
-  //         content: content.content,
-  //         date: content.date,
-  //         photolink: chatphotolink,
-  //         id: content.fromid,
-  //         coin: true,
-  //       };
-
-  //       setmessage((value) => [...value, chats]);
-  //     }
-  //   } else {
-  //     //route to topup page
-  //     router.push("/topup");
-  //   }
-  // };
 
 
   // File validation function
