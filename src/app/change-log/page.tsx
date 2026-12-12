@@ -16,7 +16,9 @@ const changelog = [
       { type: "current", text: "Gold Wallet - Use gold coins to pay for anything: calls, dates. Fans buy gold, creators earn it." },
       { type: "current", text: "✨ Exclusive Content - Creators can share rare moments behind a veil. Fans unlock these exclusive drops with gold. Access to the unseen, intimate, and lasting content that honors truest supporters." },
    { type: "current", text: "🪙 Send Gold in Chat - Fans can now tip a creator right from the chat. Tap the gold coin, enter an amount, and it lands as a gold message with the amount on it. Creators get it instantly in their earnings." },
-      { type: "current", text: "📍 Preferred Meet-up Location - Creators can add a preferred meet-up spot to their Fan Meet or Fan Date portfolio and, if they like, mark it as Fixed so fans can only book at that location. Fans can change a non-fixed location when they send a request." },
+   { type: "current", text: "📍 Preferred Meet-up Location - Creators can add a preferred meet-up spot to their Fan Meet or Fan Date portfolio and, if they like, mark it as Fixed so fans can only book at that location. Fans can change a non-fixed location when they send a request." },
+      { type: "current", text: "📈 Fairer Creator Rankings - Rankings now reward creators who show up: completing bookings, replying fast and keeping a strong profile, alongside portfolio views and online status. New creators get a temporary head start, and rankings still can't be bought." },
+      { type: "current", text: "📊 Creator Insights for VIP - VIP members can see a creator's reply speed and response rate, completed bookings and completion rate, and fan reviews right on their portfolio." },
     ],
   },
   {
@@ -24,7 +26,7 @@ const changelog = [
     date: "Future Updates",
     updates: [
       { type: "coming", text: "Smart Discovery - We're adding AI-powered recommendations to help fans find their ideal creator instantly." },
-      { type: "coming", text: "Creator Rankings - Top-performing and most-loved creators will appear on trending pages for even more visibility." },
+
     ],
   },
 ];

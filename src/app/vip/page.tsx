@@ -189,8 +189,8 @@ const VIPPage = () => {
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Upgrade to VIP</h1>
             <p className="mt-2 text-base sm:text-lg text-slate-300">Your experience. Your standards. Your choice.</p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-400">
-              VIP is made for fans: stand out, get seen first, and have a real person in your corner for every booking.
-              Creators are welcome to upgrade too if they&apos;d like dedicated 1-on-1 support.
+             VIP is made for fans: stand out, get seen first, see how reliable every creator really is, and have a real person in your corner for every booking.
+              Creators are welcome to upgrade too if they&apos;d like dedicated 1-on-1 support and exclusive performance insights.
             </p>
           </div>
         </div>
@@ -205,7 +205,7 @@ const VIPPage = () => {
                 <span className="rounded-full bg-[#6c63ff]/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#c4bcff]">Best fit</span>
               </p>
               <p className="mt-1 text-[13px] leading-relaxed text-slate-400">
-                A verified badge, priority chats and concierge support whenever you book.
+                A verified badge, priority chats, creator reliability insights and concierge support whenever you book.
               </p>
             </div>
           </div>
@@ -217,7 +217,7 @@ const VIPPage = () => {
                 <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Optional</span>
               </p>
               <p className="mt-1 text-[13px] leading-relaxed text-slate-400">
-                Upgrade if you want dedicated support from our team.
+                Upgrade if you want dedicated support from our team and exclusive performance insights.
               </p>
             </div>
           </div>
@@ -237,6 +237,14 @@ const VIPPage = () => {
             />
           </VipSection>
         </div>
+
+        <VipSection title="Creator Insights" icon="📊">
+          <div className="grid sm:grid-cols-3 gap-4">
+            <VipBenefit title="Response Rate" text="See how often and how fast a creator replies" />
+            <VipBenefit title="Reviews" text="Read what other fans say before you book" />
+            <VipBenefit title="Booking Completion" text="Know how reliably a creator shows up" />
+          </div>
+        </VipSection>
 
         <VipSection title="Dedicated Support Benefits" icon="🛟">
           <div className="grid sm:grid-cols-3 gap-4">

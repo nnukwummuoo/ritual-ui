@@ -153,7 +153,7 @@ const Community = () => {
            <section className="mb-6">
                 <h2 className="text-xl font-semibold text-gray-300">📈 13. Fair Rankings</h2>
                 <p className="mt-2 text-gray-400">
-                Creator rankings are based on merit: real portfolio views from registered users and current online status. Rankings cannot be bought. Manipulating rankings or views, such as using fake accounts, bots, or repeatedly viewing your own portfolio, is not allowed and may result in suspension or removal.
+            Creator rankings are based on merit. They blend how reliably a creator completes bookings, how often and how quickly they reply to fans, real portfolio views from registered users, profile quality and current online status. New creators also receive a temporary visibility boost during their first weeks. Rankings cannot be bought. Cancelling a booking after accepting it, or letting an accepted booking expire, lowers your ranking. Manipulating rankings, views or reply statistics, such as using fake accounts, bots, sending empty replies, or repeatedly viewing your own portfolio, is not allowed and may result in suspension or removal.
                 </p>
             </section>
 

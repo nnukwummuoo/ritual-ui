@@ -466,22 +466,22 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
     },
    {
       icon: "📈",
-      title: "Creator Ranking",
+     title: "Creator Ranking",
       items: [
         {
           question: "How does creator ranking work on Mmeko?",
           answer:
-            "Creator rankings on Mmeko are based entirely on merit. We do not offer paid placement, boosted rankings, or any form of paid promotion. Your position in the rankings is determined by real activity and engagement on the platform.",
+            "Creator rankings on Mmeko are based entirely on merit. We do not offer paid placement, boosted rankings, or any form of paid promotion. Your position blends how reliably you complete bookings, how quickly you reply to fans, real portfolio views from registered users, profile quality and whether you are online.",
         },
         {
           question: "What factors affect a creator's ranking?",
           answer:
-            "Two main factors influence ranking:\n1. Portfolio views from registered users — the more registered users who view your portfolio, the stronger your ranking signal becomes.\n2. Current online status — creators who are online are given priority in the rankings so that fans can find people who are active and available at that moment.",
+            "1. Booking reliability: completing the bookings you accept.\n2. Replies: how often and how quickly you answer fans.\n3. Portfolio views from registered users (with diminishing returns).\n4. Profile quality: photos, description and availability.\n5. Online status: a boost while you are online.\nNew creators also get a temporary boost during their first weeks.",
         },
         {
           question: "How important is being online?",
           answer:
-            "Being online has a significant effect. A creator who is currently online will rank higher than a creator who has more portfolio views but is offline. The system is designed to surface active creators first.",
+            "Being online gives you a boost, but it does not override everything else. A creator who is online no longer automatically beats an offline creator who replies faster and completes more bookings.",
         },
         {
           question: "Can I pay to improve my ranking?",
@@ -491,14 +491,29 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "Why does a creator with fewer views sometimes appear above me?",
           answer:
-            "If that creator is online and you are not, the system will place them higher. Online status is prioritized so fans are more likely to see creators who are available right now.",
+            "Views are only one signal. That creator may reply faster, complete more of their bookings, have a fuller profile, be online right now, or be new. We also rotate creators with very similar scores slightly each day so everyone gets seen.",
+        },
+        {
+          question: "How are new creators ranked?",
+          answer:
+            "New creators get a temporary visibility boost for roughly their first 30 days so fans can discover them. The boost fades daily, and it ends early if the creator cancels an accepted booking or lets one expire.",
+        },
+        {
+          question: "What counts toward booking reliability?",
+          answer:
+            "Completed bookings raise it. Cancelling after you accepted, or letting an accepted booking expire, lowers it. Requests you decline, and requests a fan withdraws before you accept, never count against you. Booking reliability currently covers Fan Meet and Fan Date.",
         },
         {
           question: "How can I improve my ranking?",
           answer:
-            "• Go online when you are available\n• Share your booking page with fans so more registered users view your portfolio\n• Keep your portfolio complete, updated, and professional\n• Stay active on the platform over time",
+            "• Reply to fan messages quickly\n• Only accept bookings you can complete, and complete them\n• Go online when you are available\n• Share your booking page so more registered users view your portfolio\n• Keep your portfolio complete, updated, and professional",
         },
-     {
+        {
+          question: "What are the Replies, Completed and Reviews tags on a portfolio?",
+          answer:
+            "They show a creator's reply speed and response rate, completed bookings and completion rate, and fan reviews. The details are visible to VIP members. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears after at least three completed bookings.",
+        },
+        {
           question: "Does ranking affect my ability to receive bookings?",
           answer:
             "Higher ranking can increase your visibility to fans browsing the platform, which may lead to more portfolio views and booking requests. However, your success still depends on your own outreach, rates, and how you use your booking page.",
