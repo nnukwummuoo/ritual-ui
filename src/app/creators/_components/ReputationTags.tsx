@@ -118,19 +118,27 @@ export default function ReputationTags({
         )
       : null;
 
-  const pill: React.CSSProperties = {
-    display: "inline-flex", alignItems: "center", gap: 6, padding: "6px 12px", borderRadius: 999,
-    border: "1px solid rgba(255,255,255,.12)", background: "rgba(255,255,255,.05)", color: "#e2e8f0",
-    fontSize: 12, fontWeight: 700, cursor: "pointer", whiteSpace: "nowrap",
-  };
+ const invite = data !== null && data.locked; // non-VIP: gentle nudge. VIP: perfectly still.
 
   return (
     <>
-      <button type="button" style={pill} onClick={() => setOpen("response")}>
-        <span>⚡</span> Response rate
+      <style>{`
+        .rep-pill{position:relative;display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;}
+        .rep-chev{font-size:15px;line-height:1;opacity:.65;margin-top:-1px;}
+        .rep-pill-invite::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+          background:linear-gradient(135deg,#f59e0b,#a855f7);
+          -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+          opacity:.2;animation:repBreath 4s ease-in-out infinite;}
+        @keyframes repBreath{0%,100%{opacity:.2}50%{opacity:.9}}
+        @media (prefers-reduced-motion:reduce){.rep-pill-invite::before{animation:none;opacity:.5}}
+      `}</style>
+
+      <button type="button" className={`rep-pill${invite ? " rep-pill-invite" : ""}`} onClick={() => setOpen("response")}>
+        <span>⚡</span> Replies <span className="rep-chev">›</span>
       </button>
-      <button type="button" style={pill} onClick={() => setOpen("booking")}>
-        <span>✅</span> Booking completion
+      <button type="button" className={`rep-pill${invite ? " rep-pill-invite" : ""}`} onClick={() => setOpen("booking")}>
+        <span>✅</span> Completed <span className="rep-chev">›</span>
       </button>
       {modal}
     </>
