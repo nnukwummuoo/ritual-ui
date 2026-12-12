@@ -710,6 +710,19 @@ useEffect(() => {
   }
 };
 
+const getAuthToken = (): string => {
+    try {
+      const raw = localStorage.getItem('login');
+      if (raw) {
+        const data = JSON.parse(raw);
+        return data?.accesstoken || data?.refreshtoken || '';
+      }
+    } catch {
+      // ignore
+    }
+    return '';
+  };
+
  const handleCancel = async () => {
   if (!requestId || !userid || !creator_portfolio_id) {
     toast.error('Missing required data for cancel request');
@@ -717,9 +730,9 @@ useEffect(() => {
   }
   setLoading(true);
   try {
-    const response = await fetch(`${URL}/fanrequest/cancel`, {
+   const response = await fetch(`${URL}/fanrequest/cancel`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getAuthToken()}` },
       body: JSON.stringify({
         id: requestId,
         userid: userid,
@@ -767,7 +780,7 @@ useEffect(() => {
   try {
     const response = await fetch(`${URL}/fanrequest/complete`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getAuthToken()}` },
       body: JSON.stringify({
         requestId,
         userid: userid,

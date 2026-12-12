@@ -1067,6 +1067,22 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
     );
   };
 
+  const dayKey = (ts: string | number) => {
+    const d = new Date(Number(ts));
+    return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  };
+
+  const dayLabel = (ts: string | number) => {
+    const d = new Date(Number(ts));
+    const startOf = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const diffDays = Math.round((startOf(new Date()) - startOf(d)) / 86400000);
+
+    if (diffDays <= 0) return "Today";
+    if (diffDays === 1) return "Yesterday";
+    if (diffDays < 7) return d.toLocaleDateString("en-US", { weekday: "long" });
+    return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }); // 5 December 2026
+  };
+
   const messagelist = () => {
 
     if (message.length > 0) {
@@ -1074,7 +1090,18 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
         <>
           {message.map((value, index: number) => {
             const isUser = value.id === loggedInUserId;
-            const messageTime = new Date(Number(value.date)).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+          const messageTime = new Date(Number(value.date)).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+
+            const showDayDivider = index === 0 || dayKey(message[index - 1].date) !== dayKey(value.date);
+            const dayDivider = showDayDivider ? (
+              <div className="flex items-center justify-center my-5">
+                <span className="px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.08] text-[11px] font-medium text-gray-300">
+                  {dayLabel(value.date)}
+                </span>
+              </div>
+            ) : null;
+
+            const bubble = (() => {
 
             // PPV Locked Message Rendering (Premium Style)
             if ((value as any).isLocked) {
@@ -1183,12 +1210,15 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
                     {/* PPV Badge for sender/unlocked messages */}
                     {value.isPPV && (
-                      <div className="flex items-center gap-1.5 mb-2 py-1 px-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg w-fit">
+                      <div className="flex flex-wrap items-center gap-1.5 mb-2 py-1 px-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg w-fit max-w-full">
                         <Unlock className="w-3.5 h-3.5 text-yellow-500" />
-                       <span className="text-[10px] text-yellow-500 font-bold uppercase tracking-tight">PPV Message • {(value as any).ppvPrice} Gold</span>
-                        {(isUser ? value.ppvPurchased : true) && (
-                          <span className="ml-1 px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase tracking-tight">
-                            ✓ Purchased
+                       <span className="text-[10px] text-yellow-500 font-bold uppercase tracking-tight whitespace-nowrap">PPV Message • {(value as any).ppvPrice} Gold</span>
+                       {(isUser ? value.ppvPurchased : true) && (
+                          <span className="ml-1 inline-flex items-center gap-1 flex-shrink-0 whitespace-nowrap px-1.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-bold uppercase tracking-tight">
+                            <svg className="w-3 h-3" viewBox="0 0 20 20" fill="currentColor">
+                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                            </svg>
+                            Purchased
                           </span>
                         )}
                         
@@ -1216,8 +1246,16 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
                     </div>
                   </div>
                 </div>
-              );
+             );
             }
+            })();
+
+            return (
+              <React.Fragment key={index}>
+                {dayDivider}
+                {bubble}
+              </React.Fragment>
+            );
           })}
 
           {/* Typing indicator */}
