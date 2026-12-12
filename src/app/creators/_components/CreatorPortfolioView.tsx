@@ -35,6 +35,7 @@ import "react-loading-skeleton/dist/skeleton.css";
 
 import CreatorByIdNav from "./CreatorByIdNav";
 import FollowStrip from "./FollowStrip";
+import ReputationTags from "./ReputationTags";
 import { formatCreatorPrices } from "./formatCreatorPrices";
 import { AppDispatch } from "@/store/store";
 import { useUserId } from "@/lib/hooks/useUserId";
@@ -810,8 +811,9 @@ const [urlCopied, setUrlCopied] = useState(false);
 )}
              <div className="mcp-profile-tagline">{getStatus(String(creator?.hosttype))} {creator.name?.split(" ")[0] || "creator"}</div>
 
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8, marginTop: 10 }}>
          {fanCount > 0 && (
-            <div className="mcp-fan-badge">
+            <div className="mcp-fan-badge" style={{ marginTop: 0 }}>
               <span className="mcp-fan-badge-icon">🔥</span>
               <span className="mcp-fan-badge-count">
                 {(() => {
@@ -821,9 +823,11 @@ const [urlCopied, setUrlCopied] = useState(false);
                   return String(n);
                 })()}
               </span>
-              <span className="mcp-fan-badge-label">{fanCount === 1 ? "Fan" : "Fans"}</span>
+             <span className="mcp-fan-badge-label">{fanCount === 1 ? "Fan" : "Fans"}</span>
             </div>
           )}
+          <ReputationTags creatorPortfolioId={creatorPortfolioId} token={token} />
+         </div>
         </div>
 
         {/* ── ACTION BUTTONS ── */}
