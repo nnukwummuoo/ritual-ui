@@ -3,7 +3,7 @@ import React, { useState } from "react";
 type TabItem = { 
   id: string;
   icon: React.ComponentType<{ className?: string }>;
-  count: number;
+  count: React.ReactNode;
   content: React.ReactNode;
 };
 

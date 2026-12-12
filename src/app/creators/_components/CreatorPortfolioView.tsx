@@ -164,6 +164,7 @@ const [urlCopied, setUrlCopied] = useState(false);
   const [requested, setrequested] = useState(false);
   const [showRequestDetails, setShowRequestDetails] = useState(false);
   const [review_click, setreview_click] = useState(false);
+  const [viewerLocked, setViewerLocked] = useState(true); // true = not VIP (reviews locked)
   const [dcb, set_dcb] = useState(false);
   const [removeCrush, set_removeCrush] = useState(false);
   const [crush_text, set_crush_text] = useState("Add to Crush");
@@ -793,7 +794,7 @@ const [urlCopied, setUrlCopied] = useState(false);
                 onClick={() => { if (!userid) { toast.info("login to access this operation", { autoClose: 2000 }); return; } Check_review(); }}
                 style={{ cursor: "pointer" }}
               >
-                <div className="mcp-pstat-n">{totalRatings}</div>
+                <div className="mcp-pstat-n">{totalRatings > 0 ? totalRatings : "🌱"}</div>
                 <div className="mcp-pstat-l">Reviews</div>
               </div>
             </div>
@@ -826,7 +827,7 @@ const [urlCopied, setUrlCopied] = useState(false);
              <span className="mcp-fan-badge-label">{fanCount === 1 ? "Fan" : "Fans"}</span>
             </div>
           )}
-          <ReputationTags creatorPortfolioId={creatorPortfolioId} token={token} />
+          <ReputationTags creatorPortfolioId={creatorPortfolioId} token={token} onLockedResolved={setViewerLocked} />
          </div>
         </div>
 
@@ -1039,7 +1040,7 @@ const [urlCopied, setUrlCopied] = useState(false);
           <div className="mcp-rev-left">
             <div className="mcp-rev-star">⭐</div>
             <div>
-              <div className="mcp-rev-n">{totalRatings} Reviews</div>
+              <div className="mcp-rev-n">{totalRatings > 0 ? `${totalRatings} Reviews` : "Reviews"}</div>
               <div className="mcp-rev-l">{totalRatings > 0 ? "See what fans are saying" : "No reviews yet — be the first"}</div>
             </div>
           </div>
@@ -1110,7 +1111,68 @@ const [urlCopied, setUrlCopied] = useState(false);
           </div>
         )}
 
-        {review_click && (
+       {review_click && viewerLocked && (
+          <div
+            onClick={() => setreview_click(false)}
+            style={{ position: "fixed", inset: 0, zIndex: 10050, background: "rgba(0,0,0,.65)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{ position: "relative", width: "100%", maxWidth: 360, borderRadius: 24, overflow: "hidden", background: "#0d1220", border: "1px solid rgba(255,255,255,.08)", boxShadow: "0 24px 60px rgba(0,0,0,.5)" }}
+            >
+              <div style={{ height: 3, background: "linear-gradient(90deg,#6c63ff,#9b59f5,#ec4899)" }} />
+              <button
+                onClick={() => setreview_click(false)}
+                aria-label="Close"
+                style={{ position: "absolute", top: 12, right: 12, width: 30, height: 30, borderRadius: 999, border: "none", background: "rgba(255,255,255,.07)", color: "#cbd5e1", cursor: "pointer", fontSize: 16, zIndex: 2 }}
+              >
+                ✕
+              </button>
+              <div style={{ padding: "28px 24px 26px", textAlign: "center" }}>
+                <div style={{ fontSize: 34, marginBottom: 10 }}>🔒</div>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: "#94a3b8", marginBottom: 8 }}>Reviews</div>
+                <div style={{ fontSize: 18, fontWeight: 800, color: "#f1f5f9", marginBottom: 6 }}>Upgrade to VIP to access</div>
+                <div style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.5, marginBottom: 20 }}>
+                  Read what fans are saying about this creator.
+                </div>
+                <button
+                  onClick={() => { setreview_click(false); router.push("/vip"); }}
+                  style={{ width: "100%", padding: "13px 16px", borderRadius: 14, border: "none", cursor: "pointer", fontWeight: 800, fontSize: 14, color: "#fff", background: "linear-gradient(135deg,#f59e0b,#ec4899)" }}
+                >
+                  Upgrade to VIP
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {review_click && !viewerLocked && totalRatings < 1 && ratings_stats !== "loading" && (
+          <div
+            onClick={() => setreview_click(false)}
+            style={{ position: "fixed", inset: 0, zIndex: 10050, background: "rgba(0,0,0,.65)", backdropFilter: "blur(6px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{ position: "relative", width: "100%", maxWidth: 360, borderRadius: 24, overflow: "hidden", background: "#0d1220", border: "1px solid rgba(255,255,255,.08)", boxShadow: "0 24px 60px rgba(0,0,0,.5)" }}
+            >
+              <div style={{ height: 3, background: "linear-gradient(90deg,#6c63ff,#9b59f5,#ec4899)" }} />
+              <button
+                onClick={() => setreview_click(false)}
+                aria-label="Close"
+                style={{ position: "absolute", top: 12, right: 12, width: 30, height: 30, borderRadius: 999, border: "none", background: "rgba(255,255,255,.07)", color: "#cbd5e1", cursor: "pointer", fontSize: 16, zIndex: 2 }}
+              >
+                ✕
+              </button>
+              <div style={{ padding: "28px 24px 26px", textAlign: "center" }}>
+                <div style={{ fontSize: 34, marginBottom: 10 }}>🌱</div>
+                <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: "#94a3b8", marginBottom: 8 }}>Reviews</div>
+                <div style={{ fontSize: 20, fontWeight: 800, color: "#f1f5f9" }}>New here</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {review_click && !viewerLocked && (totalRatings > 0 || ratings_stats === "loading") && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
             <div className="bg-gray-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden">
               <div className="flex justify-between items-center p-6 border-b border-gray-700">

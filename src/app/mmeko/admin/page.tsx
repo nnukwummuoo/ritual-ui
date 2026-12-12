@@ -45,6 +45,7 @@ import TransactionsPage from "./transactions/page";
 import RevenuePage from "./revenue/page";
 import ReferralAnalysisPage from "./referral-analysis/page";
 import SeriesConfigPage from "./series-config/page";
+import RankingSettingsPage from "./ranking/page";
 import AdminUpdatesPage from "./updates/page";
 import PushNotificationToggle from "@/components/PushNotificationToggle";
 import MaintenanceToggle from "@/components/admin/MaintenanceToggle";
@@ -177,6 +178,11 @@ useEffect(() => {
       name: "Ritual Series Config",
       icon: <IoDocumentTextOutline size={22} />,
       component: <SeriesConfigPage />,
+    },
+    {
+      name: "Creator Ranking",
+      icon: <IoAnalyticsOutline size={22} />,
+      component: <RankingSettingsPage />,
     },
     // {
     //   name: "Device fingerprinting",

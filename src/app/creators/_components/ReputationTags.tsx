@@ -11,11 +11,13 @@ type Book = { mode: "new" } | { mode: "count"; completed: number } | { mode: "fu
 type Data = { locked: boolean; response?: Resp; booking?: Book } | null;
 
 export default function ReputationTags({
-  creatorPortfolioId,
+ creatorPortfolioId,
   token,
+  onLockedResolved,
 }: {
   creatorPortfolioId: string;
   token?: string;
+  onLockedResolved?: (locked: boolean) => void;
 }) {
   const router = useRouter();
   const [data, setData] = useState<Data>(null);
@@ -30,10 +32,18 @@ export default function ReputationTags({
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         const j = await res.json();
-        if (!cancelled && j?.ok) setData({ locked: !!j.locked, response: j.response, booking: j.booking });
-        else if (!cancelled) setData({ locked: true });
+      if (!cancelled && j?.ok) {
+          setData({ locked: !!j.locked, response: j.response, booking: j.booking });
+          onLockedResolved?.(!!j.locked);
+        } else if (!cancelled) {
+          setData({ locked: true });
+          onLockedResolved?.(true);
+        }
       } catch {
-        if (!cancelled) setData({ locked: true });
+        if (!cancelled) {
+          setData({ locked: true });
+          onLockedResolved?.(true);
+        }
       }
     })();
     return () => { cancelled = true; };

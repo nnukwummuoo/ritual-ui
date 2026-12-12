@@ -130,7 +130,8 @@ const initialState = {
   mark_notifications_stats: "idle",
   ratings: [] as any[],
   ratings_stats: "idle",
-  ratings_message: "",
+ ratings_message: "",
+  ratings_locked: false, // true when the viewer is not VIP/admin (server decides)
   totalRatings: 0,
   averageRating: 0,
   ratingCounts: {},
@@ -1224,8 +1225,9 @@ state.fan_verified = (p as any).fan_verified ?? false;
       .addCase(getAllCreatorRatings.pending, (state) => {
         state.ratings_stats = "loading";
       })
-      .addCase(getAllCreatorRatings.fulfilled, (state, action) => {
+     .addCase(getAllCreatorRatings.fulfilled, (state, action) => {
         state.ratings_stats = "succeeded";
+        state.ratings_locked = !!(action.payload as any).locked;
         state.ratings = action.payload.ratings || [];
         state.totalRatings = action.payload.totalRatings || 0;
         state.averageRating = action.payload.averageRating || 0;
@@ -1254,8 +1256,9 @@ state.fan_verified = (p as any).fan_verified ?? false;
       .addCase(getAllUserRatings.pending, (state) => {
         state.ratings_stats = "loading";
       })
-      .addCase(getAllUserRatings.fulfilled, (state, action) => {
+     .addCase(getAllUserRatings.fulfilled, (state, action) => {
         state.ratings_stats = "succeeded";
+        state.ratings_locked = !!(action.payload as any).locked;
         state.ratings = action.payload.ratings || [];
         state.totalRatings = action.payload.totalRatings || 0;
         state.averageRating = action.payload.averageRating || 0;
@@ -1269,8 +1272,9 @@ state.fan_verified = (p as any).fan_verified ?? false;
       .addCase(getFanRatings.pending, (state) => {
         state.fanRatings_stats = "loading";
       })
-      .addCase(getFanRatings.fulfilled, (state, action) => {
+     .addCase(getFanRatings.fulfilled, (state, action) => {
         state.fanRatings_stats = "succeeded";
+        state.ratings_locked = !!(action.payload as any).locked;
         state.fanRatings = action.payload.ratings || [];
         state.totalFanRatings = action.payload.totalRatings || 0;
         state.averageFanRating = action.payload.averageRating || 0;

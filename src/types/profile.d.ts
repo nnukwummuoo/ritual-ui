@@ -84,6 +84,7 @@ export interface ProfileState extends Profile {
   ratings: any[];
   ratings_stats: "idle" | "loading" | "succeeded" | "failed";
   ratings_message: string;
+  ratings_locked: boolean;
   totalRatings: number;
   averageRating: number;
   ratingCounts: any;
