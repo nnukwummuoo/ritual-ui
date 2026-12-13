@@ -200,7 +200,7 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         },
         {
           question: "Do I still pay if the creator cancels?",
-          answer: "❌ No. If the creator cancels, you'll get your payment refunded.",
+          answer: "❌ No. If a creator cancels a booking, including one they already accepted, your payment is automatically refunded to you in full.",
         },
         {
           question: "Do I get a refund if I cancel?",
@@ -216,6 +216,27 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           question: "Is this safe?",
           answer:
             "🛡 Yes. Fan Meet is capped at 30 minutes and Fan Date at 1 hour, and must take place in a public location.",
+        },
+      ],
+    },
+   {
+      icon: "⭐",
+      title: "Reviews",
+      items: [
+        {
+          question: "Who can leave a review?",
+          answer:
+            "Only people who completed a booking together. Once a booking is completed, a fan can review the creator and a creator can review the fan on the review screen. Nobody can leave a review unless they completed a booking with that person, so every review comes from a real meet-up.",
+        },
+        {
+          question: "Can creators review fans?",
+          answer:
+            "Yes. After a booking is completed, the creator can leave a review for the fan on the review screen. VIP members can see the reviews creators have left on them.",
+        },
+        {
+          question: "Who can see reviews?",
+          answer:
+            "Everyone can see a creator's star average. VIP members can also see the full review count and read the individual reviews.",
         },
       ],
     },
@@ -375,7 +396,12 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           answer:
             "❌ No. Once a creator accepts a request, it is final. If a fan does not show up, or asks to cancel, contact Support immediately and we will review and release your payment immediately. If Support is not contacted within 18 days from the booking request date, the payment will be automatically refunded to the fan.",
         },
-         {
+        {
+          question: "Can I cancel a booking I already accepted?",
+          answer:
+            "Yes. You can cancel an accepted booking directly on Mmeko. When you do, the fan's payment is automatically refunded to them, and you earn nothing from that booking. Please only accept bookings you can complete, because cancelling after accepting lowers your ranking.",
+        },
+        {
           question: "What If a fan refuses to mark a meet/date as complete, doesn't show up or asks to cancel?",
           answer: "Simply contact mmeko support and we will release your payment immediately. We always have your back.",
         },
@@ -511,7 +537,7 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What are the Replies, Completed and Reviews tags on a portfolio?",
           answer:
-            "They show a creator's reply speed and response rate, completed bookings and completion rate, and fan reviews. The details are visible to VIP members. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears after at least two completed bookings.",
+            "They show a creator's reply speed and response rate, completed bookings and completion rate, and fan reviews. The details are visible to VIP members, who also see the reviews creators leave on fans. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears after at least two completed bookings.",
         },
         {
           question: "Does ranking affect my ability to receive bookings?",

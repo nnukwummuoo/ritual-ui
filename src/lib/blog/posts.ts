@@ -270,7 +270,7 @@ export const POSTS: Post[] = [
       { t: "p", v: "Creator rankings on Mmeko are based on merit. There is no paid placement, no boosted rankings and no paid promotion of any kind. Your position comes from how you actually show up on the platform: how reliably you complete bookings, how quickly you reply, how often registered users view your portfolio and whether you are online." },
       { t: "h2", v: "What decides your ranking" },
       { t: "ol", v: [
-        "Booking reliability. Completing the bookings you accept raises your ranking. Cancelling after you have accepted, or letting an accepted booking expire, lowers it. Requests you decline and bookings a fan withdraws before you accept never count against you.",
+        "Booking reliability. Completing the bookings you accept raises your ranking. Cancelling after you have accepted, or letting an accepted booking expire, lowers it. If you do cancel an accepted booking, the fan is refunded automatically. Requests you decline and bookings a fan withdraws before you accept never count against you.",
         "Replies. How often you answer fans who message you, and how quickly. A reply within a day counts as responding, and faster replies help more.",
         "Portfolio views from registered users. More views help, but with diminishing returns, so a very popular portfolio cannot pull away forever.",
         "Profile quality. Several photos, a clear description and your availability filled in.",

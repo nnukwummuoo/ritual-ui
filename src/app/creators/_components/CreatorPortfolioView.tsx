@@ -1166,7 +1166,7 @@ const [urlCopied, setUrlCopied] = useState(false);
               <div style={{ padding: "28px 24px 26px", textAlign: "center" }}>
                 <div style={{ fontSize: 34, marginBottom: 10 }}>🌱</div>
                 <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", color: "#94a3b8", marginBottom: 8 }}>Reviews</div>
-                <div style={{ fontSize: 20, fontWeight: 800, color: "#f1f5f9" }}>New here</div>
+                <div style={{ fontSize: 20, fontWeight: 800, color: "#f1f5f9" }}>New to booking</div>
               </div>
             </div>
           </div>

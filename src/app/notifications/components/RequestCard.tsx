@@ -856,10 +856,11 @@ const getAuthToken = (): string => {
 
       // Force localhost for development
       const apiUrl = process.env.NODE_ENV === "development" ? "http://localhost:3100" : URL;
-      const response = await fetch(`${apiUrl}/review/submit`, {
+     const response = await fetch(`${apiUrl}/review/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${getAuthToken()}`,
         },
         body: JSON.stringify(requestBody)
       });
@@ -935,10 +936,11 @@ const getAuthToken = (): string => {
       const apiUrl = process.env.NODE_ENV === "development" ? "http://localhost:3100" : URL;
       console.log('🌐 [handleFanRatingSubmit] Using API URL:', apiUrl);
 
-      const response = await fetch(`${apiUrl}/review/submit`, {
+     const response = await fetch(`${apiUrl}/review/submit`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${getAuthToken()}`,
         },
         body: JSON.stringify(requestBody)
       });
