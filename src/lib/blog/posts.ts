@@ -289,7 +289,7 @@ export const POSTS: Post[] = [
         "Keep your portfolio complete, updated and professional.",
       ] },
       { t: "h2", v: "Who can see my reply and completion stats?" },
-      { t: "p", v: "Your portfolio shows Replies, Completed and Reviews. The details, such as how fast you reply, your response rate, your completed bookings and your completion rate, are visible to VIP members. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears once you have at least three completed bookings. Booking completion currently covers Fan Meet and Fan Date." },
+      { t: "p", v: "Your portfolio shows Replies, Completed and Reviews. The details, such as how fast you reply, your response rate, your completed bookings and your completion rate, are visible to VIP members. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears once you have at least two completed bookings. Booking completion currently covers Fan Meet and Fan Date." },
       { t: "h2", v: "Does ranking decide how many bookings I get?" },
       { t: "p", v: "A higher ranking increases your visibility to fans browsing the platform, which can lead to more views and booking requests. Your success still depends on your own outreach, your rates and how you use your booking page." },
       { t: "note", v: "Rankings cannot be bought or influenced by payment. Manipulating views, replies or bookings, for example with fake accounts, is not allowed and can lead to suspension." },

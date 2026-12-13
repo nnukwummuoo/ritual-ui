@@ -137,7 +137,7 @@ const VipAnalysisPage = () => {
             <option value={12}>Last 12 months</option>
           </select>
           <div className="text-sm text-gray-400">
-            VIP Earnings: $10.99 per user per month (100 gold × $0.1099)
+            VIP Earnings: $6.00 per user per month (150 gold × $0.04)
           </div>
         </div>
       </div>

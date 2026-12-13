@@ -2,6 +2,20 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import axios from 'axios';
 import { URL } from '../api/config';
 
+const authHeaders = () => {
+  let token = '';
+  try {
+    const raw = localStorage.getItem('login');
+    if (raw) {
+      const data = JSON.parse(raw);
+      token = data?.accesstoken || data?.refreshtoken || '';
+    }
+  } catch {
+    // ignore
+  }
+  return token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+};
+
 // VIP Status Interface
 export interface VipStatus {
   isVip: boolean;
@@ -34,7 +48,7 @@ export const checkVipStatus = createAsyncThunk(
   'vip/checkStatus',
   async (userid: string) => {
     try {
-      const response = await axios.post(`${URL}/vip/status`, { userid });
+      const response = await axios.post(`${URL}/vip/status`, { userid }, authHeaders());
       return response.data;
     } catch (error: unknown) {
       console.error(`❌ [VIP STORE] Error checking VIP status:`, error);
@@ -60,10 +74,10 @@ export const upgradeToVip = createAsyncThunk(
   'vip/upgrade',
   async ({ userid, duration = 30 }: { userid: string; duration?: number }) => {
     try {
-      const response = await axios.post(`${URL}/vip/upgrade`, { 
+     const response = await axios.post(`${URL}/vip/upgrade`, { 
         userid, 
         duration 
-      });
+      }, authHeaders());
       return response.data;
     } catch (error: unknown) {
       const errorMessage = error && typeof error === 'object' && 'response' in error 
@@ -79,7 +93,7 @@ export const cancelVip = createAsyncThunk(
   'vip/cancel',
   async (userid: string) => {
     try {
-      const response = await axios.post(`${URL}/vip/cancel`, { userid });
+      const response = await axios.post(`${URL}/vip/cancel`, { userid }, authHeaders());
       return response.data;
     } catch (error: unknown) {
       const errorMessage = error && typeof error === 'object' && 'response' in error 

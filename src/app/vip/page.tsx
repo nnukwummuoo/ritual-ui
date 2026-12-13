@@ -62,10 +62,20 @@ const VIPPage = () => {
     }
 
     try {
+     let token = '';
+      try {
+        const raw = localStorage.getItem('login');
+        if (raw) {
+          const d = JSON.parse(raw);
+          token = d?.accesstoken || d?.refreshtoken || '';
+        }
+      } catch {}
+
       const response = await fetch(`${API_URL}/vip/continue`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify({ userid: userId })
       });
@@ -110,7 +120,7 @@ const VIPPage = () => {
     }
 
     // Check if user has sufficient gold balance
-    if (goldBalance < 100) {
+    if (goldBalance < 150) {
       setShowInsufficientGoldModal(true);
       return;
     }
@@ -274,7 +284,7 @@ const VIPPage = () => {
         <div className="rounded-3xl border border-white/[0.08] bg-[#0d1220] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-5">
           <div className="text-center sm:text-left">
             <p className="flex items-baseline justify-center sm:justify-start gap-1.5">
-              <span className="text-4xl font-extrabold tabular-nums text-white">100</span>
+              <span className="text-4xl font-extrabold tabular-nums text-white">150</span>
               <span className="text-sm font-bold text-orange-300">Gold</span>
               <span className="text-sm text-slate-500">/ month</span>
             </p>
@@ -347,7 +357,7 @@ const VIPPage = () => {
             <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#0f1424] p-6 shadow-2xl">
               <h3 className="text-lg font-bold text-white mb-3">Insufficient Gold Balance</h3>
               <p className="text-sm text-slate-400 leading-relaxed mb-6">
-                You need 100 gold to upgrade to VIP. You currently have {goldBalance} gold.
+                You need 150 gold to upgrade to VIP. You currently have {goldBalance} gold.
               </p>
               <div className="flex gap-3">
                 <button

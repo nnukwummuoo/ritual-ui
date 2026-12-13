@@ -511,7 +511,7 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What are the Replies, Completed and Reviews tags on a portfolio?",
           answer:
-            "They show a creator's reply speed and response rate, completed bookings and completion rate, and fan reviews. The details are visible to VIP members. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears after at least three completed bookings.",
+            "They show a creator's reply speed and response rate, completed bookings and completion rate, and fan reviews. The details are visible to VIP members. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears after at least two completed bookings.",
         },
         {
           question: "Does ranking affect my ability to receive bookings?",
