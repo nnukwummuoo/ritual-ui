@@ -828,7 +828,7 @@ const [urlCopied, setUrlCopied] = useState(false);
              <span className="mcp-fan-badge-label">{fanCount === 1 ? "Fan" : "Fans"}</span>
             </div>
           )}
-          <ReputationTags creatorPortfolioId={creatorPortfolioId} token={token} onLockedResolved={setViewerLocked} />
+          <ReputationTags creatorPortfolioId={creatorPortfolioId} token={token} onLockedResolved={setViewerLocked} loggedIn={!!userid} />
          </div>
         </div>
 
@@ -1042,7 +1042,7 @@ const [urlCopied, setUrlCopied] = useState(false);
             <div className="mcp-rev-star">⭐</div>
             <div>
               <div className="mcp-rev-n">{totalRatings > 0 ? `${totalRatings} Reviews` : "Reviews"}</div>
-              <div className="mcp-rev-l">{totalRatings > 0 ? "See what fans are saying" : "No reviews yet — be the first"}</div>
+              <div className="mcp-rev-l">See what fans are saying</div>
             </div>
           </div>
           <div className="mcp-rev-arr">›</div>

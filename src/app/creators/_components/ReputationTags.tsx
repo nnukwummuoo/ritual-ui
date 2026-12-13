@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { URL as API_BASE } from "@/api/config";
+import { toast } from "material-react-toastify";
 
 type Resp = { mode: "new" } | { mode: "full"; repliesWithin: string; rate: number };
 type Book = { mode: "new" } | { mode: "count"; completed: number } | { mode: "full"; completed: number; rate: number };
@@ -13,10 +14,12 @@ type Data = { locked: boolean; response?: Resp; booking?: Book } | null;
 export default function ReputationTags({
  creatorPortfolioId,
   token,
+  loggedIn = false,
   onLockedResolved,
 }: {
   creatorPortfolioId: string;
   token?: string;
+   loggedIn?: boolean;
   onLockedResolved?: (locked: boolean) => void;
 }) {
   const router = useRouter();
@@ -50,6 +53,14 @@ export default function ReputationTags({
   }, [creatorPortfolioId, token]);
 
   const locked = !data || data.locked;
+
+  const openTag = (which: "response" | "booking") => {
+    if (!loggedIn) {
+      toast.info("login to access this operation", { autoClose: 2000 });
+      return;
+    }
+    setOpen(which);
+  };
 
   const renderBody = () => {
     if (open === "response") {
@@ -144,10 +155,10 @@ export default function ReputationTags({
         @media (prefers-reduced-motion:reduce){.rep-pill-invite::before{animation:none;opacity:.5}}
       `}</style>
 
-      <button type="button" className={`rep-pill${invite ? " rep-pill-invite" : ""}`} onClick={() => setOpen("response")}>
+      <button type="button" className={`rep-pill${invite ? " rep-pill-invite" : ""}`} onClick={() => openTag("response")}>
         <span>⚡</span> Replies <span className="rep-chev">›</span>
       </button>
-      <button type="button" className={`rep-pill${invite ? " rep-pill-invite" : ""}`} onClick={() => setOpen("booking")}>
+      <button type="button" className={`rep-pill${invite ? " rep-pill-invite" : ""}`} onClick={() => openTag("booking")}>
         <span>✅</span> Completed <span className="rep-chev">›</span>
       </button>
       {modal}
