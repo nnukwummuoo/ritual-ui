@@ -271,7 +271,8 @@ const [urlCopied, setUrlCopied] = useState(false);
     if (creatorbyidstatus !== "loading") {
       dispatch(getmycreatorbyid({ hostid: Creator[0], token, userid: currentUserId }));
     }
-    if (ratings_stats !== "loading") {
+   // wait for the token so an admin/VIP isn't treated as logged out
+    if (token) {
       dispatch(getAllCreatorRatings({ creatorId: Creator[0], token }));
     }
   }, [userid, Creator[0], token]);
