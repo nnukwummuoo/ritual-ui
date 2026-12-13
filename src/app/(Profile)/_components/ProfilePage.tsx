@@ -6607,7 +6607,9 @@ const isFanPending = isViewingOwnProfile
                       {exclusivePosts.length === 0 && !(isViewingOwnProfile && (profileData as any)?.creator_verified === true) && (
                         <div className="col-span-3 text-center py-16 px-4">
                           <div className="w-16 h-16 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mx-auto mb-4">
-                           <span className="text-3xl">🌱</span>
+                            <svg className="w-7 h-7 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
                           </div>
                           <p className="text-gray-400 font-medium">No exclusive content yet</p>
                           <p className="text-sm text-gray-600 mt-1">Exclusive content will appear here</p>
