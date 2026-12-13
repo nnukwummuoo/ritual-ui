@@ -794,7 +794,7 @@ const [urlCopied, setUrlCopied] = useState(false);
                 onClick={() => { if (!userid) { toast.info("login to access this operation", { autoClose: 2000 }); return; } Check_review(); }}
                 style={{ cursor: "pointer" }}
               >
-                <div className="mcp-pstat-n">{totalRatings > 0 ? totalRatings : "🌱"}</div>
+                <div className="mcp-pstat-n">{viewerLocked ? "🔒" : totalRatings < 1 ? "🌱" : totalRatings}</div>
                 <div className="mcp-pstat-l">Reviews</div>
               </div>
             </div>
