@@ -97,8 +97,8 @@ export const POSTS: Post[] = [
       { t: "h2", v: "What if plans change?" },
       { t: "ul", v: [
         "If the fan cancels before the creator accepts, the fan receives a full refund.",
-        "Once the creator accepts, the booking is final. Cancellations are not allowed and the payment is non-refundable.",
-        "If the creator cancels or does not show up, the fan receives a full refund.",
+        "Once the creator accepts, the booking is final for the fan. Fans cannot cancel and the payment is non-refundable.",
+        "If the creator cancels (they can cancel an accepted booking on the platform) or does not show up, the fan receives a full refund automatically.",
         "Repeated creator no-shows can lead to suspension or removal from the Fan Meet and Fan Date program.",
       ] },
       { t: "h2", v: "What if nobody marks it complete?" },

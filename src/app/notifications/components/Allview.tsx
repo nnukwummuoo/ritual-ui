@@ -300,6 +300,7 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
             "Missed Fan Call",
             "Activity Update",
             "Rating Notification",
+             "New review",
             "Booking marked as complete",
             "Your meet has ended",
             "Your date has ended",
@@ -418,7 +419,8 @@ function NotificationIcon({
   }
 
   switch (title) {
-    case "Rating Notification":
+   case "Rating Notification":
+    case "New review":
       return <div className={`${bubble} bg-yellow-500/10`}><Star className="text-yellow-400 w-5 h-5 fill-current" /></div>;
     case "Views Notification":
       return <div className={`${bubble} bg-indigo-500/10`}><Eye className="text-indigo-400 w-5 h-5" /></div>;

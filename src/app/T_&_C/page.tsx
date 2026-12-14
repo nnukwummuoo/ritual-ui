@@ -84,7 +84,13 @@ const TermsAndConditions = () => {
           booking will not be entitled to a refund. The creator keeps 100% of the payment regardless.
         </p>
         <p className="mb-6">
-          This policy exists to protect creators' time, effort, and earnings from last-minute cancellations and no-shows.
+         This policy exists to protect creators' time, effort, and earnings from last-minute cancellations and no-shows.
+        </p>
+        <p className="mb-6">
+          Creator cancellations: a creator may cancel a booking they have already accepted directly on the Platform.
+          When they do, the fan&apos;s payment is refunded to the fan in full and automatically, and the creator earns
+          nothing from that booking. Cancelling an accepted booking counts against the creator&apos;s booking reliability
+          record, and repeated cancellations or no-shows may lead to restrictions or removal from the Fan Meet / Fan Date program.
         </p>
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">6. Creator Flexibility & Sick Policy</h3>
@@ -181,6 +187,10 @@ const TermsAndConditions = () => {
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">10. Fan Meet & Fan Date Expiry</h3>
         <p className="mb-6">1. Fan Meet / Fan Date Expiration Policy</p>
+        <p className="mb-6">
+          Card Expiration Rule: Fan Meet and Fan Date bookings should take place within 14 days. The booking card then
+          stays active for 20 days as a completion grace period.
+        </p>
         <p className="mb-6">
           If a meeting does not happen and the fan didn't mark it as complete within 20 days, the system
           will automatically refund the fan in full — provided no complaint was filed by the creator within

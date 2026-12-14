@@ -254,6 +254,8 @@ const Sidemenu = () => {
         .btn-getgold:hover{transform:translateY(-1px);box-shadow:0 5px 20px rgba(245,158,11,.4);}
         .btn-upgrade{display:flex;align-items:center;justify-content:center;gap:7px;width:calc(100% - 36px);margin:0 18px 4px;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(108,99,255,.3);color:#a89cff;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s;}
         .btn-upgrade:hover{background:rgba(108,99,255,.1);}
+        .btn-upgrade.is-vip{border-color:rgba(245,158,11,.45);color:#fbbf24;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(236,72,153,.1));}
+        .btn-upgrade.is-vip:hover{background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(236,72,153,.16));}
         .sb-div{height:1px;background:rgba(255,255,255,0.08);margin:14px 18px;}
         .sb-sec{font-size:10px;font-weight:700;color:#475569;letter-spacing:.12em;text-transform:uppercase;padding:0 18px;margin-bottom:6px;}
         .sb-menu{padding:0 10px;display:flex;flex-direction:column;gap:1px;}
@@ -344,7 +346,9 @@ const Sidemenu = () => {
           </div>
 
           <button className="btn-getgold" onClick={() => { router.push("/buy-gold"); handleMenubar(); }}>🪙 Get More Gold</button>
-          <button className="btn-upgrade" onClick={() => { router.push("/vip"); handleMenubar(); }}>✦ Upgrade Account</button>
+          <button className={`btn-upgrade${isVip ? " is-vip" : ""}`} onClick={() => { router.push("/vip"); handleMenubar(); }}>
+            {isVip ? "👑 VIP Member" : "✦ Upgrade Account"}
+          </button>
 
           <div className="sb-div" />
 

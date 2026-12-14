@@ -242,8 +242,13 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
     },
     {
       icon: "❓",
-      title: "Fan Meet / Fan Date Expiration",
+     title: "Fan Meet / Fan Date Expiration",
       items: [
+        {
+          question: "What is the Card Expiration Rule?",
+          answer:
+            "⏳ Fan Meet and Fan Date bookings should take place within 14 days. To give everyone time to finish, the booking card stays active for 20 days as a completion grace period.\nIf the booking has not been marked complete, and the creator has not contacted Support by day 18, the card expires automatically on day 20 and the fan is refunded in full.",
+        },
         {
           question: "What happens if the meet or date doesn't happen within 18 days?",
           answer:
