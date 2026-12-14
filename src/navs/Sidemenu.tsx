@@ -14,6 +14,7 @@ import type { RootState, AppDispatch } from "@/store/store";
 import { getprofile } from "@/store/profile";
 import { checkVipStatus } from "@/store/vip";
 import VIPBadge from "@/components/VIPBadge";
+import { URL as API_BASE } from "@/api/config";
 import { getImageSource } from '@/lib/imageUtils';
 
 const Sidemenu = () => {
@@ -27,9 +28,11 @@ const Sidemenu = () => {
   const profile = useSelector((state: RootState) => state.profile);
   const reduxUserId = useSelector((state: RootState) => state.register.userID);
   const [currentUserId, setCurrentUserId] = React.useState(reduxUserId || "");
-  const vipStatus = useSelector((state: RootState) => state.vip.vipStatus);
-  const isVip = vipStatus?.isVip || false;
-  const vipEndDate = vipStatus?.vipEndDate;
+ // The sidebar keeps its OWN copy of the logged-in user's VIP status, so opening
+  // someone else's profile can never change the badge shown here.
+  const [myVip, setMyVip] = useState<{ isVip: boolean; vipEndDate: string | null }>({ isVip: false, vipEndDate: null });
+  const isVip = myVip.isVip;
+  const vipEndDate = myVip.vipEndDate;
 
   React.useEffect(() => {
     if (!reduxUserId && typeof window !== "undefined") {
@@ -63,6 +66,39 @@ const Sidemenu = () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [open, handleMenubar]);
+  
+
+  // Own VIP status (refreshes on mount and each time the menu opens)
+  useEffect(() => {
+    if (!currentUserId) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        let token = "";
+        try {
+          const raw = localStorage.getItem("login");
+          if (raw) {
+            const d = JSON.parse(raw);
+            token = d?.accesstoken || d?.refreshtoken || "";
+          }
+        } catch {}
+        const r = await fetch(`${API_BASE}/vip/status`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify({ userid: currentUserId }),
+        });
+        const j = await r.json();
+        const s = j?.vipStatus;
+        if (!cancelled && s) setMyVip({ isVip: !!s.isVip, vipEndDate: s.vipEndDate || null });
+      } catch {
+        // keep the last known status
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [currentUserId, open]);
 
   React.useEffect(() => {
     if (currentUserId && (!profile.firstname || profile.status === "idle")) {
@@ -198,6 +234,8 @@ const Sidemenu = () => {
         .sb-av img{width:100%;height:100%;object-fit:cover;}
         .sb-uname{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px;color:#f1f5f9;}
         .sb-tier{display:inline-flex;align-items:center;gap:4px;background:rgba(108,99,255,.12);border:1px solid rgba(108,99,255,.22);border-radius:5px;padding:2px 8px;font-size:9.5px;font-weight:700;color:#a89cff;letter-spacing:.02em;margin-bottom:3px;}
+        .sb-tier-vip{background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(236,72,153,.16));border-color:rgba(245,158,11,.45);color:#fbbf24;}
+        .sb-tier-ver{background:rgba(45,212,191,.1);border-color:rgba(45,212,191,.28);color:#5eead4;}
         .sb-handle{font-size:11px;color:#475569;}
         .gold-card{margin:0 18px 12px;background:#131a2e;border:1px solid rgba(245,158,11,.25);border-radius:12px;padding:14px 16px;}
         .gc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
@@ -275,7 +313,14 @@ const Sidemenu = () => {
               </div>
               <div>
                 <div className="sb-uname">{fullName}</div>
-               <div className="sb-tier">{isVip ? "⭐ VIP Member" : verified ? "✓ Verified Creator" : "⭐ Basic Member"}</div>
+               <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 3 }}>
+                  <div className={`sb-tier${isVip ? " sb-tier-vip" : ""}`} style={{ marginBottom: 0 }}>
+                    {isVip ? "👑 VIP Member" : "⭐ Basic Member"}
+                  </div>
+                  {verified && (
+                    <div className="sb-tier sb-tier-ver" style={{ marginBottom: 0 }}>✓ Verified Creator</div>
+                  )}
+                </div>
                 <div className="sb-handle">{username}</div>
               </div>
             </div>

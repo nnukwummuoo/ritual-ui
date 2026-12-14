@@ -1046,8 +1046,8 @@ const getAuthToken = (): string => {
   // Non-VIP: stars are fake + blurred, and the line under them is the upgrade button
   const lockedStars = (
     <button type="button" onClick={() => router.push("/vip")} className="flex w-full flex-col items-center gap-2.5">
-      <div aria-hidden className="pointer-events-none select-none" style={{ filter: "blur(10px)" }}>
-        <StarRow value={4} clickable={false} onPick={() => {}} size="text-4xl" />
+     <div aria-hidden className="pointer-events-none select-none" style={{ filter: "blur(9px) grayscale(1) brightness(1.4)", opacity: 0.7 }}>
+        <StarRow value={5} clickable={false} onPick={() => {}} size="text-4xl" />
       </div>
       <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#ec4899] px-4 py-2 text-[13px] font-extrabold text-white shadow-lg shadow-pink-500/20 hover:brightness-110">
         🔒 Upgrade to VIP to view rating &amp; feedback
