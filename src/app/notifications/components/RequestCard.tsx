@@ -48,7 +48,7 @@ const getCreatorContent = (hostType: string, hasRating: boolean = false) => {
     if (hasRating) {
       return {
         head: `${typeText} Completed`,
-        body: "Your fan has rated this experience. Click the stars below to view their feedback."
+        body: "Your fan has rated this experience. VIP members can view the rating and feedback below."
       };
     }
     return {
@@ -331,6 +331,30 @@ const formatTimer = (seconds: number) => {
   // Get current user ID from Redux state
   const currentUserId = useSelector((state: RootState) => state.profile.userId);
 
+  // Only VIP (and admin) can read the rating/feedback they received
+  const [viewerCanSeeReviews, setViewerCanSeeReviews] = useState(false);
+  const [showVipLock, setShowVipLock] = useState(false);
+
+  useEffect(() => {
+    if (!currentUserId) { setViewerCanSeeReviews(false); return; }
+    let cancelled = false;
+    (async () => {
+      try {
+        const r = await fetch(`${API_BASE}/vip/status`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getAuthToken()}` },
+          body: JSON.stringify({ userid: currentUserId }),
+        });
+        const j = await r.json();
+        const s = j?.vipStatus;
+        if (!cancelled) setViewerCanSeeReviews(!!(s?.canViewVipContent ?? s?.isVip));
+      } catch {
+        if (!cancelled) setViewerCanSeeReviews(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [currentUserId]);
+
   // Countdown calculation function
   const calculateTimeLeft = useCallback(() => {
     if (!createdAt) {
@@ -426,7 +450,7 @@ const formatTimer = (seconds: number) => {
       try {
         // Force localhost for development
         const apiUrl = process.env.NODE_ENV === "development" ? "http://localhost:3100" : URL;
-        const response = await fetch(`${apiUrl}/review/check/${requestId}/${userId}/fan-to-creator`);
+        const response = await fetch(`${apiUrl}/review/check/${requestId}/${userId}/fan-to-creator`, { headers: { Authorization: `Bearer ${getAuthToken()}` } });
         const data = await response.json();
 
         if (data.ok && data.hasRated) {
@@ -444,7 +468,7 @@ const formatTimer = (seconds: number) => {
       try {
         // Force localhost for development
         const apiUrl = process.env.NODE_ENV === "development" ? "http://localhost:3100" : URL;
-        const response = await fetch(`${apiUrl}/review/check/${requestId}/${userid}/fan-to-creator`); // Use fan's userid
+        const response = await fetch(`${apiUrl}/review/check/${requestId}/${userid}/fan-to-creator`, { headers: { Authorization: `Bearer ${getAuthToken()}` } }); // Use fan's userid
         const data = await response.json();
 
         if (data.ok && data.hasRated) {
@@ -468,7 +492,7 @@ const formatTimer = (seconds: number) => {
     if (type === "creator" && currentStatus === "completed") {
       try {
         const apiUrl = process.env.NODE_ENV === "development" ? "http://localhost:3100" : URL;
-        const fanRatingResponse = await fetch(`${apiUrl}/review/check/${requestId}/${userId}/creator-to-fan`);
+        const fanRatingResponse = await fetch(`${apiUrl}/review/check/${requestId}/${userId}/creator-to-fan`, { headers: { Authorization: `Bearer ${getAuthToken()}` } });
         const fanRatingData = await fanRatingResponse.json();
 
         if (fanRatingData.ok && fanRatingData.hasRated) {
@@ -492,7 +516,7 @@ const formatTimer = (seconds: number) => {
     if (type === "fan" && currentStatus === "completed") {
       try {
         const apiUrl = process.env.NODE_ENV === "development" ? "http://localhost:3100" : URL;
-        const fanRatingResponse = await fetch(`${apiUrl}/review/check/${requestId}/${creator_portfolio_id}/creator-to-fan`);
+        const fanRatingResponse = await fetch(`${apiUrl}/review/check/${requestId}/${creator_portfolio_id}/creator-to-fan`, { headers: { Authorization: `Bearer ${getAuthToken()}` } });
         const fanRatingData = await fanRatingResponse.json();
 
         if (fanRatingData.ok && fanRatingData.hasRated) {
@@ -1016,6 +1040,20 @@ const getAuthToken = (): string => {
     "w-full px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center text-white bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] hover:brightness-110 active:scale-[0.99] transition-all duration-200 shadow-lg shadow-[#6c63ff]/20";
 
   const fullName = firstName && lastName ? `${firstName} ${lastName}` : (username || name);
+  const firstNameOnly =
+    (firstName && firstName.trim().split(/\s+/)[0]) || (username || name || "").trim().split(/\s+/)[0];
+
+  // Non-VIP: stars are fake + blurred, and the line under them is the upgrade button
+  const lockedStars = (
+    <button type="button" onClick={() => router.push("/vip")} className="flex w-full flex-col items-center gap-2.5">
+      <div aria-hidden className="pointer-events-none select-none" style={{ filter: "blur(10px)" }}>
+        <StarRow value={4} clickable={false} onPick={() => {}} size="text-4xl" />
+      </div>
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f59e0b] to-[#ec4899] px-4 py-2 text-[13px] font-extrabold text-white shadow-lg shadow-pink-500/20 hover:brightness-110">
+        🔒 Upgrade to VIP to view rating &amp; feedback
+      </span>
+    </button>
+  );
 
   const cardContent =
     type === "creator"
@@ -1160,19 +1198,25 @@ const getAuthToken = (): string => {
           </div>
         )}
 
-        {/* ── Rating: creator sees fan's rating ───────────────── */}
+      {/* ── Rating: creator sees fan's rating ───────────────── */}
         {type === "creator" && currentStatus === "completed" && submittedRating > 0 && (
           <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] py-4 px-3 flex flex-col items-center gap-2">
-            <p className="text-[13px] text-slate-400">Rating from {fullName}</p>
-            <StarRow
-              value={submittedRating}
-              clickable={!!ratingData}
-              onPick={() => setShowFeedbackModal(true)}
-              size="text-4xl"
-            />
-            <p className="text-sm text-indigo-300 font-medium cursor-pointer hover:text-indigo-200" onClick={() => setShowFeedbackModal(true)}>
-              Click stars to view feedback
-            </p>
+            <p className="text-[13px] text-slate-400">Rating from {firstNameOnly}</p>
+            {viewerCanSeeReviews ? (
+              <>
+                <StarRow
+                  value={submittedRating}
+                  clickable={!!ratingData}
+                  onPick={() => setShowFeedbackModal(true)}
+                  size="text-4xl"
+                />
+                <p className="text-sm text-indigo-300 font-medium cursor-pointer hover:text-indigo-200" onClick={() => setShowFeedbackModal(true)}>
+                  Click stars to view feedback
+                </p>
+              </>
+            ) : (
+              lockedStars
+            )}
           </div>
         )}
 
@@ -1198,22 +1242,27 @@ const getAuthToken = (): string => {
           </div>
         )}
 
-        {/* ── Rating: fan sees creator's rating of them ───────── */}
+      {/* ── Rating: fan sees creator's rating of them ───────── */}
         {type === "fan" && currentStatus === "completed" && submittedFanRating > 0 && (
           <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] py-4 px-3 flex flex-col items-center gap-2">
-            <p className="text-[13px] text-slate-400">Rating from {fullName}</p>
-            <StarRow
-              value={submittedFanRating}
-              clickable={!!fanRatingData}
-              onPick={() => setShowFanFeedbackModal(true)}
-              size="text-4xl"
-            />
-            <p className="text-sm text-indigo-300 font-medium cursor-pointer hover:text-indigo-200" onClick={() => setShowFanFeedbackModal(true)}>
-              Click stars to view feedback
-            </p>
+            <p className="text-[13px] text-slate-400">Rating from {firstNameOnly}</p>
+            {viewerCanSeeReviews ? (
+              <>
+                <StarRow
+                  value={submittedFanRating}
+                  clickable={!!fanRatingData}
+                  onPick={() => setShowFanFeedbackModal(true)}
+                  size="text-4xl"
+                />
+                <p className="text-sm text-indigo-300 font-medium cursor-pointer hover:text-indigo-200" onClick={() => setShowFanFeedbackModal(true)}>
+                  Click stars to view feedback
+                </p>
+              </>
+            ) : (
+              lockedStars
+            )}
           </div>
         )}
-
         {/* Rating Modal */}
         <RatingModal
           isOpen={showRatingModal}
@@ -1308,7 +1357,7 @@ const getAuthToken = (): string => {
               <h2 className="text-lg font-bold text-white mb-4">Rating & Feedback</h2>
 
               <div className="mb-4">
-                <p className="text-sm text-slate-400 mb-2">Rating from {ratingData.fanName}:</p>
+                <p className="text-sm text-slate-400 mb-2">Rating from {(ratingData.fanName || "").trim().split(/\s+/)[0]}:</p>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <span
@@ -1350,7 +1399,7 @@ const getAuthToken = (): string => {
               <h2 className="text-lg font-bold text-white mb-4">Rating & Feedback</h2>
 
               <div className="mb-4">
-                <p className="text-sm text-slate-400 mb-2">Rating from {fanRatingData.creatorName}:</p>
+                <p className="text-sm text-slate-400 mb-2">Rating from {(fanRatingData.creatorName || "").trim().split(/\s+/)[0]}:</p>
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <span

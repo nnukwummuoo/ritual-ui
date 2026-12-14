@@ -10,7 +10,6 @@ import RingLoader from "react-spinners/RingLoader";
 import { deletereview, changecreatorstatus } from "@/store/creatorSlice";
 import { format } from "date-fns";
 import type { RootState, AppDispatch } from "@/store/store";
-import PacmanLoader from "react-spinners/RingLoader";
 import { getImageSource } from "@/lib/imageUtils";
 
 const DEFAULT_REVIEWER_IMAGE = "";
@@ -32,6 +31,17 @@ interface CreatorReviewProps {
   creatorPhoto?: string;
 }
 
+const firstNameOf = (n?: string) => (n || "").trim().split(/\s+/)[0] || "Member";
+
+const AVATAR_GRADIENTS = [
+  "linear-gradient(135deg,#6c63ff,#9b59f5)",
+  "linear-gradient(135deg,#ec4899,#f59e0b)",
+  "linear-gradient(135deg,#14b8a6,#6c63ff)",
+  "linear-gradient(135deg,#f59e0b,#ef4444)",
+  "linear-gradient(135deg,#22c55e,#14b8a6)",
+  "linear-gradient(135deg,#a855f7,#ec4899)",
+];
+
 export const CreatorReview: React.FC<CreatorReviewProps> = ({
   name,
   photolink,
@@ -48,75 +58,36 @@ export const CreatorReview: React.FC<CreatorReviewProps> = ({
   creatorName,
   creatorPhoto,
 }) => {
-  const date1 = new Date(parseInt(posttime));
-  const date = format(date1, "MM/dd/yyyy 'at' h:mm a");
+  // createdAt can be an ISO string or a millisecond timestamp
+  const parsed = /^\d+$/.test(String(posttime)) ? new Date(parseInt(posttime)) : new Date(posttime);
+  const dateText = isNaN(parsed.getTime()) ? "" : format(parsed, "MMM d, yyyy");
 
   const [image, setImage] = useState<string>(DEFAULT_REVIEWER_IMAGE);
   const [imageError, setImageError] = useState(false);
 
+  const reviewerInfo =
+    ratingType === "creator-to-creator"
+      ? { name: creatorName || name, photo: creatorPhoto || photolink }
+      : { name: fanName || name, photo: fanPhoto || photolink };
 
-  
-  // Determine the reviewer's name and photo based on rating type
-  const getReviewerInfo = () => {
-    if (ratingType === 'creator-to-creator') {
-      // For creator-to-creator ratings, use creatorName and creatorPhoto
-      return {
-        name: creatorName || name,
-        photo: creatorPhoto || photolink
-      };
-    } else {
-      // For fan-to-creator ratings, use fanName and fanPhoto
-      return {
-        name: fanName || name,
-        photo: fanPhoto || photolink
-      };
-    }
-  };
-  
-  const reviewerInfo = getReviewerInfo();
+  const displayName = firstNameOf(reviewerInfo.name);
+
   const myID = useSelector((state: any) => state.register.userID);
-  const review_delete_stats = useSelector(
-    (state: RootState) => state.creator.review_delete_stats
-  );
+  const review_delete_stats = useSelector((state: RootState) => state.creator.review_delete_stats);
   const token = useSelector((state: any) => state.register.accessToken);
   const dispatch = useDispatch<AppDispatch>();
 
   const [loading, setLoading] = useState(false);
-  const [color] = useState("#d49115");
 
-  // Generate user initials from name
-  const getUserInitials = (name: string) => {
-    if (!name) return '?';
-    const names = name.trim().split(' ');
-    if (names.length >= 2) {
-      return `${names[0].charAt(0).toUpperCase()}${names[names.length - 1].charAt(0).toUpperCase()}`;
-    } else {
-      return names[0].charAt(0).toUpperCase();
-    }
-  };
-
-  // Generate random background color for user initials
-  const getRandomColor = (name: string) => {
-    const colors = [
-      'bg-red-500', 'bg-blue-500', 'bg-green-500', 'bg-yellow-500', 
-      'bg-purple-500', 'bg-pink-500', 'bg-indigo-500', 'bg-teal-500',
-      'bg-orange-500', 'bg-cyan-500', 'bg-lime-500', 'bg-amber-500'
-    ];
-    
-    // Use name to generate consistent color for same user
-    let hash = 0;
-    for (let i = 0; i < name.length; i++) {
-      hash = name.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    const index = Math.abs(hash) % colors.length;
-    return colors[index];
-  };
+  let hash = 0;
+  for (let i = 0; i < displayName.length; i++) hash = displayName.charCodeAt(i) + ((hash << 5) - hash);
+  const avatarBg = AVATAR_GRADIENTS[Math.abs(hash) % AVATAR_GRADIENTS.length];
 
   useEffect(() => {
     const photoToUse = reviewerInfo.photo;
     if (photoToUse) {
       setImage(photoToUse);
-      setImageError(false); // Reset error state when new image is set
+      setImageError(false);
     }
   }, [reviewerInfo.photo]);
 
@@ -136,95 +107,83 @@ export const CreatorReview: React.FC<CreatorReviewProps> = ({
     }
   };
 
+  const hasValidImage =
+    image && image.trim() !== "" && image !== "null" && image !== "undefined" && !imageError;
+
   return (
-    <div className="flex mb-2 flex-col">
-      <div className="flex mb-1">
+    <div className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4">
+      <div className="flex items-start gap-3">
         {/* Avatar */}
-        <div className="relative w-5 h-5 rounded-full overflow-hidden mt-3 bg-gray-600 flex items-center justify-center">
-          {(() => {
-            const profileImage = image;
-            const hasValidImage = profileImage && 
-              profileImage !== DEFAULT_REVIEWER_IMAGE &&
-              profileImage.trim() !== "" && 
-              profileImage !== "null" && 
-              profileImage !== "undefined" && 
-              !imageError;
-            
-            if (hasValidImage) {
-              const imageSource = getImageSource(profileImage, 'profile');
-              return (
-                <Image
-                  alt="clientIcon"
-                  src={imageSource.src}
-                  className="w-full h-full object-cover"
-                  width={20}
-                  height={20}
-                  onError={() => {
-                    setImageError(true);
-                  }}
-                />
-              );
-            }
-            
-            return (
-              <div className={`w-full h-full flex items-center justify-center text-white text-xs font-semibold ${getRandomColor(reviewerInfo.name)}`}>
-                {getUserInitials(reviewerInfo.name)}
-              </div>
-            );
-          })()}
+        <div
+          className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-extrabold text-white"
+          style={{ background: avatarBg, boxShadow: "0 0 0 2px rgba(255,255,255,.08)" }}
+        >
+          {hasValidImage ? (
+            <Image
+              alt={displayName}
+              src={getImageSource(image, "profile").src}
+              className="h-full w-full object-cover"
+              width={40}
+              height={40}
+              onError={() => setImageError(true)}
+            />
+          ) : (
+            displayName.charAt(0).toUpperCase()
+          )}
         </div>
 
-        {/* Content */}
-        <div className="flex flex-col ml-2 bg-white p-2 rounded-md border border-gray-200">
-          <div className="flex items-center gap-2 mb-1">
-            <p className="font-bold text-black text-sm">{reviewerInfo.name}</p>
-            {ratingType === 'creator-to-creator' && (
-              <span className="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">
-                Creator
-              </span>
-            )}
-            {rating && (
-              <div className="flex gap-1">
+        <div className="min-w-0 flex-1">
+          {/* Name + stars */}
+          <div className="flex items-center justify-between gap-2">
+            <p className="truncate text-[15px] font-bold text-white">{displayName}</p>
+            {rating ? (
+              <div className="flex shrink-0 gap-0.5">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <span
-                    key={star}
-                    className={`text-sm ${
-                      star <= rating ? "text-yellow-400" : "text-gray-400"
-                    }`}
-                  >
+                  <span key={star} className={`text-[15px] leading-none ${star <= rating ? "text-amber-400" : "text-slate-600"}`}>
                     ★
                   </span>
                 ))}
               </div>
-            )}
+            ) : null}
           </div>
-          {hostType && (
-            <p className="text-xs text-blue-600 mb-1">{hostType} Experience</p>
+
+          {/* Chips */}
+          {(hostType || ratingType === "creator-to-creator") && (
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {hostType && (
+                <span className="rounded-full border border-[#6c63ff]/30 bg-[#6c63ff]/15 px-2 py-0.5 text-[11px] font-semibold text-[#c4bcff]">
+                  {hostType}
+                </span>
+              )}
+              {ratingType === "creator-to-creator" && (
+                <span className="rounded-full border border-pink-400/30 bg-pink-400/10 px-2 py-0.5 text-[11px] font-semibold text-pink-300">
+                  Creator
+                </span>
+              )}
+            </div>
           )}
-          <p className="text-xs text-black">{content}</p>
+
+          {/* Feedback */}
+          {content ? (
+            <p className="mt-2.5 text-[13px] leading-relaxed text-slate-300">&ldquo;{content}&rdquo;</p>
+          ) : null}
+
+          {dateText && <p className="mt-2 text-[11px] text-slate-500">{dateText}</p>}
         </div>
 
-        {/* Delete button */}
         {showDelete() && (
-          <button onClick={deleteMyReview}>
-            <Trash2 width={20} height={20} className="text-red-400" />
+          <button onClick={deleteMyReview} aria-label="Delete review" className="shrink-0 rounded-lg p-1.5 hover:bg-white/[0.06]">
+            <Trash2 width={18} height={18} className="text-red-400" />
           </button>
         )}
-
-        {/* Loader */}
-        {loading && (
-          <div className="flex flex-col justify-center mb-3">
-            <RingLoader
-              color={color}
-              loading={loading}
-              size={25}
-              aria-label="Loading Spinner"
-              data-testid="loader"
-            />
-            <p className="text-xs text-black">Deleting... wait</p>
-          </div>
-        )}
       </div>
+
+      {loading && (
+        <div className="mt-3 flex items-center gap-2">
+          <RingLoader color="#d49115" loading={loading} size={20} aria-label="Loading Spinner" data-testid="loader" />
+          <p className="text-xs text-slate-400">Deleting...</p>
+        </div>
+      )}
     </div>
   );
 };

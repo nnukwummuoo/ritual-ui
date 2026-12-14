@@ -1174,17 +1174,21 @@ const [urlCopied, setUrlCopied] = useState(false);
         )}
 
         {review_click && !viewerLocked && (totalRatings > 0 || ratings_stats === "loading") && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
-            <div className="bg-gray-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[80vh] overflow-hidden">
-              <div className="flex justify-between items-center p-6 border-b border-gray-700">
-                <h2 className="text-2xl font-bold text-white">Reviews</h2>
-                <button onClick={() => setreview_click(false)} className="p-2 bg-gray-700 hover:bg-gray-600 rounded-full transition-colors">
-                  <X className="w-5 h-5 text-white" />
+         <div className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/65 p-4 backdrop-blur-md" onClick={() => setreview_click(false)}>
+            <div className="relative w-full max-w-md max-h-[80vh] overflow-hidden rounded-3xl border border-white/10 bg-[#0d1220] shadow-[0_24px_60px_rgba(0,0,0,.5)]" onClick={(e) => e.stopPropagation()}>
+              <div className="h-[3px] bg-gradient-to-r from-[#6c63ff] via-[#9b59f5] to-[#ec4899]" />
+              <div className="flex items-center justify-between px-6 pb-3 pt-5">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[.08em] text-slate-400">What fans say</p>
+                  <h2 className="text-xl font-extrabold text-white">Reviews</h2>
+                </div>
+                <button onClick={() => setreview_click(false)} aria-label="Close" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/[0.07] transition-colors hover:bg-white/[0.12]">
+                  <X className="h-4 w-4 text-slate-300" />
                 </button>
               </div>
-              <div className="p-6">
+              <div className="px-5 pb-6 pt-2">
                 {loading1 && <div className="flex flex-col items-center justify-center py-12"><PacmanLoader1 color={color1} loading={loading1} size={25} /><p className="text-white mt-4">Loading reviews...</p></div>}
-                {!loading1 && <div className="space-y-4 max-h-96 overflow-y-auto">{show_review()}</div>}
+                {!loading1 && <div className="max-h-[58vh] space-y-3 overflow-y-auto pr-1">{show_review()}</div>}
               </div>
             </div>
           </div>
