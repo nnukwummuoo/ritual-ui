@@ -14,6 +14,7 @@ import PacmanLoader from "react-spinners/PacmanLoader";
 import Image from "next/image";
 import { HelpCircle, Inbox, Wallet, Eye, Users } from "lucide-react";
 import { URL } from "@/api/config";
+import CreatorStatsCard from "./CreatorStatsCard";
 
 interface Transaction {
   id: string;
@@ -599,8 +600,13 @@ const HistoryPage = () => {
       {/* Page heading */}
       <div className="mb-5">
         <h1 className="text-3xl font-extrabold text-white">My Earnings</h1>
-        <p className="mt-1 text-sm text-slate-400">Your balance, payouts and monthly performance.</p>
+      <p className="mt-1 text-sm text-slate-400">Your balance, payouts and monthly performance.</p>
       </div>
+
+      {/* Creator stats (VIP-only numbers, locked + upgrade button for everyone else) */}
+      {creator_portfolio_id && (
+        <CreatorStatsCard portfolioId={String(creator_portfolio_id)} token={session?.token} />
+      )}
 
       {/* Gold balance - always total current balance, not month-specific */}
       <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-[#f5c451]/[0.16] via-[#0d1220] to-[#0d1220] p-6 mb-4">
