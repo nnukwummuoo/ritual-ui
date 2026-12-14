@@ -13,6 +13,7 @@ import { useSelector, useDispatch } from "react-redux";
 import type { RootState, AppDispatch } from "@/store/store";
 import { getprofile } from "@/store/profile";
 import { checkVipStatus } from "@/store/vip";
+import VIPBadge from "@/components/VIPBadge";
 import { getImageSource } from '@/lib/imageUtils';
 
 const Sidemenu = () => {
@@ -249,25 +250,28 @@ const Sidemenu = () => {
           {/* Profile */}
           <div className="sb-head">
             <div className="sb-greeting">Welcome back</div>
-            <div className="sb-user">
-              <div
-                className="sb-av"
-                onClick={() => { router.push(`/${profile?.username || userId}`); handleMenubar(); }}
-              >
-    {profile.photolink ? (
-  <img
-    src={getImageSource(profile.photolink, 'profile').src}
-    alt={fullName}
-    onError={(e) => {
-      const img = e.currentTarget as HTMLImageElement;
-      img.style.display = "none";
-      const parent = img.parentElement;
-      if (parent) {
-        parent.innerHTML = initials;
-      }
-    }}
-  />
-) : initials}
+          <div className="sb-user">
+              <div style={{ position: "relative", flexShrink: 0 }}>
+                <div
+                  className="sb-av"
+                  onClick={() => { router.push(`/${profile?.username || userId}`); handleMenubar(); }}
+                >
+                  {profile.photolink ? (
+                    <img
+                      src={getImageSource(profile.photolink, 'profile').src}
+                      alt={fullName}
+                      onError={(e) => {
+                        const img = e.currentTarget as HTMLImageElement;
+                        img.style.display = "none";
+                        const parent = img.parentElement;
+                        if (parent) {
+                          parent.innerHTML = initials;
+                        }
+                      }}
+                    />
+                  ) : initials}
+                </div>
+                <VIPBadge size="md" className="-top-2 -right-2 z-10" isVip={isVip} vipEndDate={vipEndDate} />
               </div>
               <div>
                 <div className="sb-uname">{fullName}</div>
