@@ -577,9 +577,9 @@ export const Register = () => {
   }, [step]);
 
   return (
-    <div ref={containerRef} className="body w-full h-auto overflow-scroll min-h-screen">
+   <div ref={containerRef} className="reg-page">
       {/* Home Icon */}
-      <div className="absolute top-4 right-4 z-10">
+      <div className="absolute top-4 right-4 z-20 reg-home">
         <button
           onClick={() => router.push('/')}
           className="p-2 rounded-full hover:bg-white/10 transition-colors"
@@ -589,7 +589,7 @@ export const Register = () => {
         </button>
       </div>
 
-      <div className="form-container-wrapper w-full mt-12 min-h-screen">
+      <div className="form-container-wrapper">
         {/* Hero / brand panel */}
         <div className="hero-panel">
           <Image src={"/register.png"} alt="Register" fill className="hero-image" />
@@ -610,16 +610,17 @@ export const Register = () => {
         </div>
 
         <form onSubmit={handleSubmit} noValidate>
-          <div className="form-head">
-            <h2>Create your account</h2>
+         <div className="form-head">
             <p className="form-tagline">{stepDescriptions[step - 1]}</p>
+            <h2>Create your account</h2>
+            <p className="form-sub">Step {step} of 4 · {STEP_LABELS[step - 1]}</p>
           </div>
 
           {/* Stepper */}
           <div className="pagination">
             <div className="pagination-track" style={{ ["--progress" as any]: `${((step - 1) / 3) * 100}%` }} />
             {[1, 2, 3, 4].map((s) => (
-              <div className="step-wrap" key={s}>
+              <div className={`step-wrap${s < step ? " done" : ""}`} key={s}>
                 <DotSlideBtn setStep={setStep} step={step} slide={s} disabled={!accessibleSteps.includes(s)} />
                 <span className={`step-label ${step === s ? "active" : ""}`}>{STEP_LABELS[s - 1]}</span>
               </div>
@@ -644,7 +645,7 @@ export const Register = () => {
               {inputs[0].step_2.map((v, i) => (
                 <div className="floating-label-group" key={i}>
                   {v.input}
-                  {v.name !== "username" && v.name !== "gender" && <label htmlFor={v.name}>{v.label}</label>}
+                  {v.name !== "username" && <label htmlFor={v.name}>{v.label}</label>}
                   <p className="error-text h-6">{errors[v.name] || ""}</p>
                   {/* Username specific messages */}
                   {v.name === "username" && (
@@ -661,7 +662,7 @@ export const Register = () => {
                   )}
                 </div>
               ))}
-              <div className="floating-label-group">
+             <div className="floating-label-group country-field">
                 <CountrySelect onSelectCountry={getLocation} />
                 <input type="hidden" name="country" value={country} />
                 <p className="error-text h-6">{errors.country || ""}</p>
@@ -687,7 +688,7 @@ export const Register = () => {
 
             {/* Step 4 - Secret Phrase */}
             <Step step={step} slide={4}>
-              <div className="secret-phrase-container max-h-[60vh] overflow-y-auto">
+              <div className="secret-phrase-container">
                 <div className="phrase-heading">
                   <span className="phrase-heading-icon">🔐</span>
                   <h3>Save Your Recovery Phrase</h3>
