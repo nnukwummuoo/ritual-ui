@@ -780,10 +780,10 @@ const getAuthToken = (): string => {
   }
 };
 
-  const handleComplete = async () => {
+ const handleComplete = async (forceComplete: boolean = false) => {
   if (!requestId) return;
 
-  if (hosttype === "Fan call") {
+  if (hosttype === "Fan call" && !forceComplete) {
     if (creator_portfolio_id && (username || name)) {
       // Pass the original photo URL (before proxy processing) if available
         // This ensures we have the original Storj URL for proper processing in FanCallModal
@@ -1453,6 +1453,13 @@ const getAuthToken = (): string => {
                     onClick={() => setShowCancelConfirm(true)}
                     disabled={loading}
                   />
+               ) : type === "fan" && currentStatus === "accepted" && hosttype === "Fan call" ? (
+                  <FanActionBtn
+                    label={loading ? "Completing..." : "Mark as complete"}
+                    className={primaryBtn}
+                    onClick={() => handleComplete(true)}
+                    disabled={loading}
+                  />
                 ) : (
                   <div className="w-full rounded-xl border border-white/[0.07] bg-white/[0.02] text-slate-500 px-3 py-2.5 text-xs md:text-sm flex items-center justify-center">
                     {cardStates[currentStatus as keyof typeof cardStates]}
@@ -1485,9 +1492,9 @@ const getAuthToken = (): string => {
                   <div className="flex gap-3">
                     <div className="flex-1">
                       <FanActionBtn
-                        label={hosttype === "Fan call" ? "Start call" : "Mark as complete"}
+                       label={hosttype === "Fan call" ? "Start call" : "Mark as complete"}
                         className={primaryBtn}
-                        onClick={handleComplete}
+                        onClick={() => handleComplete()}
                         disabled={loading}
                       />
                     </div>

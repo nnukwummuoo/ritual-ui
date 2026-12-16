@@ -111,7 +111,11 @@ const BookingHistoryPage = () => {
     setActioningId(releaseTarget.id);
     try {
       await adminReleasePayment(releaseTarget.id, releaseTarget.userid, releaseTarget.creator_portfolio_id);
-      toast.success("Payment released to creator");
+      toast.success(
+        releaseTarget.hosttype?.toLowerCase() === "fan call"
+          ? "Fan call marked as complete"
+          : "Payment released to creator"
+      );
       setReleaseTarget(null);
       fetchBookings();
     } catch (err) {
@@ -247,15 +251,13 @@ const BookingHistoryPage = () => {
                           >
                             Cancel
                           </button>
-                          {b.hosttype?.toLowerCase() !== "fan call" && (
-                            <button
-                              onClick={() => setReleaseTarget(b)}
-                              disabled={actioningId === b.id}
-                              className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-green-500/10 border border-green-500/25 text-green-300 hover:bg-green-500/20 transition-colors disabled:opacity-50"
-                            >
-                              Release payment
-                            </button>
-                          )}
+                         <button
+                            onClick={() => setReleaseTarget(b)}
+                            disabled={actioningId === b.id}
+                            className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-green-500/10 border border-green-500/25 text-green-300 hover:bg-green-500/20 transition-colors disabled:opacity-50"
+                          >
+                            {b.hosttype?.toLowerCase() === "fan call" ? "Mark as complete" : "Release payment"}
+                          </button>
                           <button
                             onClick={() => openConversation(b)}
                             className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-white/5 border border-white/10 text-gray-300 hover:bg-white/10 transition-colors flex items-center gap-1.5"
@@ -332,16 +334,20 @@ const BookingHistoryPage = () => {
                 <CheckCircle className="text-[#9b8dff]" size={24} />
               </div>
             </div>
-            <h3 className="text-white font-bold text-base text-center mb-2">Release this payment?</h3>
+           <h3 className="text-white font-bold text-base text-center mb-2">
+              {releaseTarget.hosttype?.toLowerCase() === "fan call" ? "Mark this call as complete?" : "Release this payment?"}
+            </h3>
             <p className="text-gray-400 text-xs text-center mb-6 leading-relaxed">
-              {releaseTarget.bookingRef} — {typeof releaseTarget.price === "number" ? `${releaseTarget.price} gold` : "This payment"} will be released to {releaseTarget.creatorName} and marked complete. This can&apos;t be undone.
+              {releaseTarget.hosttype?.toLowerCase() === "fan call"
+                ? `${releaseTarget.bookingRef} — this call will be marked complete for ${releaseTarget.creatorName} and the fan. No payment is released, since calls are billed per minute during the call. This can't be undone.`
+                : `${releaseTarget.bookingRef} — ${typeof releaseTarget.price === "number" ? `${releaseTarget.price} gold` : "This payment"} will be released to ${releaseTarget.creatorName} and marked complete. This can't be undone.`}
             </p>
             <div className="flex gap-3">
               <button onClick={() => setReleaseTarget(null)} disabled={actioningId === releaseTarget.id} className="flex-1 py-2.5 rounded-xl text-sm font-semibold border border-white/10 text-gray-300 hover:bg-white/5 transition-colors disabled:opacity-50">
                 Cancel
               </button>
               <button onClick={handleConfirmRelease} disabled={actioningId === releaseTarget.id} className="flex-1 py-2.5 rounded-xl text-sm font-bold text-white transition-all disabled:opacity-60" style={{ background: "linear-gradient(135deg,#6c63ff,#9b59f5)" }}>
-                {actioningId === releaseTarget.id ? "Releasing..." : "Confirm"}
+                {actioningId === releaseTarget.id ? (releaseTarget.hosttype?.toLowerCase() === "fan call" ? "Completing..." : "Releasing...") : "Confirm"}
               </button>
             </div>
           </div>
