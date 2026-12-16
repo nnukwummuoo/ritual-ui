@@ -52,6 +52,7 @@ import PublicExclusiveGrid from "./PublicExclusiveGrid";
 import { URL as API_URL } from "@/api/config";
 import axios from "axios";
 import LoginPromptBanner from "@/components/LoginPromptBanner";
+import { useVipPath } from "@/hooks/useVipPath";
 
 // Types
 interface RootState {
@@ -89,6 +90,7 @@ interface RootState {
 export default function CreatorPortfolioView({ creatorPortfolioId }: { creatorPortfolioId: string }) {
   const Creator = [creatorPortfolioId];
   const router = useRouter();
+  const vipPath = useVipPath();
   const dispatch = useDispatch<AppDispatch>();
 
   const useridFromHook = useUserId();
@@ -485,13 +487,17 @@ const [urlCopied, setUrlCopied] = useState(false);
     const currentUserId = getCurrentUserId();
     const userBalance = parseFloat(profile.balance) || 0;
     const requiredAmount = parseFloat(creator.price) || 0;
-    if (creator.hosttype !== "Fan call" && creator.hosttype !== "Fan Call" && userBalance < requiredAmount) {
-      toast.error(`Insufficient gold! You need ${requiredAmount} gold but only have ${userBalance} gold.`);
+   if (userBalance < requiredAmount) {
+      toast.error(
+        creator.hosttype?.toLowerCase() === "fan call"
+          ? `Insufficient gold! You need at least ${requiredAmount} gold (1 minute) to request a call but only have ${userBalance} gold.`
+          : `Insufficient gold! You need ${requiredAmount} gold but only have ${userBalance} gold.`
+      );
       setTimeout(() => navigate("/buy-gold"), 2000);
       return;
     }
     try {
-      const response = await fetch(`${URL}/requesthost`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userid: currentUserId, creator_portfolio_id: creator.hostid, type: creator.hosttype, date: details.date, time: details.time, place: details.venue, price: parseFloat(creator.price) || 0 }) });
+      const response = await fetch(`${URL}/requesthost`, { method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ userid: currentUserId, creator_portfolio_id: creator.hostid, type: creator.hosttype, date: details.date, time: details.time, place: details.venue, price: parseFloat(creator.price) || 0 }) });
       if (response.ok) {
         setShowRequestDetails(false); setrequestclick(false);
         toast.success(`${creator.hosttype || "Fan meet"} request sent successfully!`);
@@ -771,7 +777,7 @@ const [urlCopied, setUrlCopied] = useState(false);
     const isVip = vipStatus?.isVip || vipStatusFromCreator?.isVip;
     const vipEndDate = vipStatus?.vipEndDate || vipStatusFromCreator?.vipEndDate;
     return isVip === true && (
-      <div style={{ position: "absolute", bottom: 30, left: 28 }}>
+     <div style={{ position: "absolute", top: 0, right: 0, zIndex: 5 }}>
         <VIPBadge size="lg" isVip={isVip} vipEndDate={vipEndDate} />
       </div>
     );
@@ -1137,7 +1143,7 @@ const [urlCopied, setUrlCopied] = useState(false);
                   Read what fans are saying about this creator.
                 </div>
                 <button
-                  onClick={() => { setreview_click(false); router.push("/vip"); }}
+                  onClick={() => { setreview_click(false); router.push(vipPath); }}
                   style={{ width: "100%", padding: "13px 16px", borderRadius: 14, border: "none", cursor: "pointer", fontWeight: 800, fontSize: 14, color: "#fff", background: "linear-gradient(135deg,#f59e0b,#ec4899)" }}
                 >
                   Upgrade to VIP

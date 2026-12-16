@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { URL as API_BASE } from "@/api/config";
 import { toast } from "material-react-toastify";
+import { useVipPath } from "@/hooks/useVipPath";
 
 type Resp = { mode: "new" } | { mode: "full"; repliesWithin: string; rate: number };
 type Book = { mode: "new" } | { mode: "count"; completed: number } | { mode: "full"; completed: number; rate: number };
@@ -23,6 +24,7 @@ export default function ReputationTags({
   onLockedResolved?: (locked: boolean) => void;
 }) {
   const router = useRouter();
+  const vipPath = useVipPath();
   const [data, setData] = useState<Data>(null);
   const [open, setOpen] = useState<null | "response" | "booking">(null);
 
@@ -118,7 +120,7 @@ export default function ReputationTags({
                       See how fast this creator replies and how reliably they complete bookings.
                     </div>
                     <button
-                      onClick={() => { setOpen(null); router.push("/vip"); }}
+                    onClick={() => { setOpen(null); router.push(vipPath); }}
                       style={{ width: "100%", padding: "13px 16px", borderRadius: 14, border: "none", cursor: "pointer", fontWeight: 800, fontSize: 14, color: "#fff", background: "linear-gradient(135deg,#f59e0b,#ec4899)" }}
                     >
                       Upgrade to VIP

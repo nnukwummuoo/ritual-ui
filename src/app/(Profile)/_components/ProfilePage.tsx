@@ -14,6 +14,8 @@ import ProfileRitualsTab from "@/components/ProfileRitualsTab";
 
 import Tabs from "./Tabs";
 
+import { useVipPath } from "@/hooks/useVipPath";
+
 import DropdownMenu from "./DropDonMenu";
 
 import ProfileTopNav from "./ProfileTopNav";
@@ -341,6 +343,7 @@ export const Profile = ({ fallback }: { fallback?: React.ReactNode }) => {
   const params = useParams();
 
   const router = useRouter();
+  const vipPath = useVipPath();
 
 
 
@@ -6668,7 +6671,7 @@ const isFanPending = isViewingOwnProfile
                   <p className="text-lg font-extrabold text-slate-100 mb-1">Upgrade to VIP to access</p>
                   <p className="text-sm text-slate-400 mb-5">Read what fans are saying.</p>
                   <button
-                    onClick={() => router.push("/vip")}
+                     onClick={() => router.push(vipPath)}
                     className="px-6 py-3 rounded-2xl text-sm font-extrabold text-white"
                     style={{ background: "linear-gradient(135deg,#f59e0b,#ec4899)" }}
                   >

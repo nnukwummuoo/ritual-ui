@@ -346,7 +346,7 @@ const Sidemenu = () => {
           </div>
 
           <button className="btn-getgold" onClick={() => { router.push("/buy-gold"); handleMenubar(); }}>🪙 Get More Gold</button>
-          <button className={`btn-upgrade${isVip ? " is-vip" : ""}`} onClick={() => { router.push("/vip"); handleMenubar(); }}>
+          <button className={`btn-upgrade${isVip ? " is-vip" : ""}`} onClick={() => { router.push(verified ? "/vip/creator" : "/vip"); handleMenubar(); }}>
             {isVip ? "👑 VIP Member" : "✦ Upgrade Account"}
           </button>
 

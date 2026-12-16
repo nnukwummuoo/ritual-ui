@@ -26,12 +26,24 @@ const initialState: requestState = {
   rejectedCall: null,
 };
 
+const authHeader = (): Record<string, string> => {
+  try {
+    const raw = typeof window !== "undefined" ? localStorage.getItem("login") : null;
+    if (raw) {
+      const d = JSON.parse(raw);
+      const t = d?.accesstoken || d?.user?.accesstoken || "";
+      if (t) return { Authorization: `Bearer ${t}` };
+    }
+  } catch {}
+  return {};
+};
+
 export const requestmdel = createAsyncThunk("request/requestcreator", async (data:any) => {
   try {
     //console.log('after info')
 
     //console.log('ontop get profile')
-    const response = await axios.put(`${URL}/requesthost`, data);
+    const response = await axios.put(`${URL}/requesthost`, data, { headers: authHeader() });
     //console.log('under get profile')
 
     return response.data;
@@ -46,7 +58,7 @@ export const requestmdel = createAsyncThunk("request/requestcreator", async (dat
 
 export const requestAcreator =  async (data:any) => {
   try {
-    const response = await axios.put(`${URL}/requesthost`, data);
+    const response = await axios.put(`${URL}/requesthost`, data, { headers: authHeader() });
     return response.data;
   } catch (err : any) {
     // console.log('erro get profile')

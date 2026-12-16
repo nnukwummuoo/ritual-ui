@@ -198,40 +198,13 @@ const VIPPage = () => {
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">Upgrade to VIP</h1>
             <p className="mt-2 text-base sm:text-lg text-slate-300">Your experience. Your standards. Your choice.</p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-400">
-             VIP is made for fans: stand out, get seen first, see how reliable every creator really is, and have a real person in your corner for every booking.
-              Creators are welcome to upgrade too for dedicated 1-on-1 support and full access to fan reviews (see what other creators are saying), your own and other creators’ reviews, completed bookings, and response rates.
+           <p className="mt-4 max-w-xl text-sm leading-relaxed text-slate-400">
+              VIP is made for fans: stand out, get seen first, see how reliable every creator really is, and have a real person in your corner for every booking.
             </p>
           </div>
         </div>
 
-        {/* ── Who is it for ──────────────────────────────────── */}
-        <div className="grid sm:grid-cols-2 gap-3">
-          <div className="flex items-start gap-3 rounded-2xl border border-[#6c63ff]/30 bg-[#6c63ff]/[0.07] p-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6c63ff]/20 text-lg">👤</span>
-            <div>
-              <p className="text-sm font-bold text-white flex items-center gap-2">
-                Fans
-                <span className="rounded-full bg-[#6c63ff]/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#c4bcff]">Best fit</span>
-              </p>
-              <p className="mt-1 text-[13px] leading-relaxed text-slate-400">
-            A verified badge, priority chats, creator reliability insights, access to reviews creators leave on you, and concierge support whenever you book.
-              </p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3 rounded-2xl border border-white/[0.07] bg-[#0d1220] p-4">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-lg">🎤</span>
-            <div>
-              <p className="text-sm font-bold text-white flex items-center gap-2">
-                Creators
-                <span className="rounded-full bg-white/[0.08] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Optional</span>
-              </p>
-              <p className="mt-1 text-[13px] leading-relaxed text-slate-400">
-                Upgrade for dedicated support from our team, plus full access to fan reviews (see what other creators are saying), your own and other creators’ reviews, completed bookings, and response rates.
-              </p>
-            </div>
-          </div>
-        </div>
+        
 
         {/* ── Benefits ───────────────────────────────────────── */}
         <div className="grid md:grid-cols-2 gap-5">
@@ -330,6 +303,13 @@ const VIPPage = () => {
             </button>
           )}
         </div>
+
+        <p className="text-center text-xs text-slate-500">
+          Are you a creator?{" "}
+          <button onClick={() => router.push("/vip/creator")} className="font-semibold text-[#a89cff] hover:underline">
+            See VIP for creators
+          </button>
+        </p>
 
         {/* Cancel Confirmation Modal */}
         {showCancelConfirm && (

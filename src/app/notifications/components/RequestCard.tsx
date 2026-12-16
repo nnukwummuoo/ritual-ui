@@ -16,6 +16,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { URL as API_BASE } from "@/api/config";
 import { BadgeCheck } from 'lucide-react';
+import { useVipPath } from '@/hooks/useVipPath';
 
 const cardStates = {
   request: "Request sent",
@@ -326,6 +327,7 @@ const formatTimer = (seconds: number) => {
   const [fanRatingData, setFanRatingData] = useState<{ rating: number, feedback: string, creatorName: string } | null>(null); // Store fan rating data for fan view
 
   const router = useRouter();
+  const vipPath = useVipPath();
   const { startVideoCall } = useVideoCall();
 
   // Get current user ID from Redux state
@@ -1045,7 +1047,7 @@ const getAuthToken = (): string => {
 
   // Non-VIP: stars are fake + blurred, and the line under them is the upgrade button
   const lockedStars = (
-    <button type="button" onClick={() => router.push("/vip")} className="flex w-full flex-col items-center gap-2.5">
+     <button type="button" onClick={() => router.push(vipPath)} className="flex w-full flex-col items-center gap-2.5">
      <div aria-hidden className="pointer-events-none select-none" style={{ filter: "blur(9px) grayscale(1) brightness(1.4)", opacity: 0.7 }}>
         <StarRow value={5} clickable={false} onPick={() => {}} size="text-4xl" />
       </div>
@@ -2164,8 +2166,8 @@ const formatTimer = (seconds: number) => {
           </div>
         )}
 
-        {/* ── Creator: Fan identity + documents ──────────────── */}
-        {type === "creator" && (
+       {/* ── Creator: Fan identity + documents ──────────────── */}
+        {type === "creator" && !isCall && (
           <div className="rounded-2xl border border-white/[0.07] bg-[#0d1220] p-4">
             <div className="flex items-center gap-2.5 mb-3">
               <span className="w-8 h-8 rounded-lg bg-white/[0.05] flex items-center justify-center text-base">🪪</span>

@@ -300,8 +300,9 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
             "Missed Fan Call",
             "Activity Update",
             "Rating Notification",
-             "New review",
+            "New review",
             "Booking marked as complete",
+            "Your call is over – please confirm",
             "Your meet has ended",
             "Your date has ended",
           ].includes(title)
@@ -430,7 +431,8 @@ function NotificationIcon({
       return <div className={`${bubble} bg-pink-500/10`}><Heart className="text-pink-400 w-5 h-5 fill-current" /></div>;
     case "Fan Meet Request":
       return <div className={`${bubble} bg-green-500/10`}><Handshake className="text-green-400 w-5 h-5" /></div>;
-    case "Fan Call Request":
+   case "Fan Call Request":
+    case "Your call is over – please confirm":
       return <div className={`${bubble} bg-blue-500/10`}><Phone className="text-blue-400 w-5 h-5" /></div>;
     case "Like Notification":
       return <div className={`${bubble} bg-red-500/10`}><Heart className="text-red-400 w-5 h-5 fill-current" /></div>;
