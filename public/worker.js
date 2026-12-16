@@ -19,7 +19,7 @@ self.addEventListener('push', (event) => {
   console.log('Push SW: Event data:', event.data ? event.data.text() : 'No data');
 
   let notificationData = {
-    title: 'MmeKo',
+    title: 'Mmeko',
     body: 'You have a new notification',
     icon: '/icons/m-logo.png',
     badge: '/icons/m-logo.png',
