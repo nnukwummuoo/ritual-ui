@@ -772,7 +772,7 @@ const [urlCopied, setUrlCopied] = useState(false);
     const vipEndDate = vipStatus?.vipEndDate || vipStatusFromCreator?.vipEndDate;
     return isVip === true && (
       <div style={{ position: "absolute", bottom: 30, left: 28 }}>
-        <VIPBadge size="xl" isVip={isVip} vipEndDate={vipEndDate} />
+        <VIPBadge size="lg" isVip={isVip} vipEndDate={vipEndDate} />
       </div>
     );
   })()}

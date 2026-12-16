@@ -5965,7 +5965,7 @@ const isFanPending = isViewingOwnProfile
 
                         {/* VIP Lion Badge */}
                         {(() => {
-                          return profileOwnerVipStatus && <VIPBadge size="xl" className="absolute -top-3 -right-3 pointer-events-none" isVip={profileOwnerVipStatus} vipEndDate={vipStatus?.vipEndDate} />;
+                          return profileOwnerVipStatus && <VIPBadge size="xl" className="absolute -top-3 -right-3 pointer-events-none z-[60]" isVip={profileOwnerVipStatus} vipEndDate={vipStatus?.vipEndDate} />;
                         })()}
                       </div>
                     </div>

@@ -2050,7 +2050,7 @@ const formatTimer = (seconds: number) => {
         )}
 
         {/* ── Creator: Mark as Complete ──────────────────────── */}
-        {type === "creator" && currentStatus === "accepted" && !isCall && (
+       {type === "creator" && currentStatus === "accepted" && (
           creatorMarked ? (
             <div className="w-full py-3.5 rounded-2xl text-center text-sm font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25">
               ✓ Marked as complete — your fan has been notified
@@ -2294,9 +2294,28 @@ const formatTimer = (seconds: number) => {
             {/* Call expiration */}
             {isCall && (
               <InfoSection icon="⏳" title="Call Expiration" open={openSection === "callexp"} onToggle={() => toggleSection("callexp")}>
-                <p>Call must start within 10 days (240 hours) after acceptance or it will automatically expire.</p>
+              <p>Call must start within 10 days (240 hours) after acceptance or it will automatically expire.</p>
               </InfoSection>
             )}
+
+            {/* After the call — creator */}
+            {isCall && type === "creator" && (
+              <InfoSection icon="✅" title="Ask your fan to mark it complete" open={openSection === "callcomplete"} onToggle={() => toggleSection("callcomplete")}>
+                <p>
+                  After every call, ask your fan to tap <strong className="text-slate-200">“Mark as complete”</strong> on their request card. You can also tap it on yours to send them a reminder.
+                </p>
+                <p className="mt-2">Why it matters:</p>
+                <ul className="mt-1.5 space-y-1.5">
+                  <li>• <span className="font-medium text-slate-300">It ranks you higher.</span> Every call a fan marks as complete counts towards your completion rate and moves you up in the rankings.</li>
+                  <li>• <span className="font-medium text-slate-300">It protects your score.</span> A call that expires without being marked as complete lowers your score.</li>
+                  <li>• <span className="font-medium text-slate-300">It unlocks reviews.</span> Fans can only leave you a review once the call is marked complete.</li>
+                </ul>
+                <p className="mt-2">
+                  You&apos;re paid minute by minute during the call, so marking it complete doesn&apos;t change your earnings. It&apos;s there to protect your ranking.
+                </p>
+              </InfoSection>
+            )}
+            
 
             {/* Creator Protection FAQ */}
             {type === "creator" && !isCall && (
@@ -2458,16 +2477,34 @@ const formatTimer = (seconds: number) => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-11 h-11 rounded-xl bg-emerald-500/15 flex items-center justify-center text-xl mb-3">✅</div>
-            <h3 className="text-lg font-bold text-white mb-3">Mark this booking as complete?</h3>
-            <p className="text-sm text-slate-400 leading-relaxed">
-              Only click this after the meet has ended — whether it went well or not.
-            </p>
-            <p className="text-sm text-slate-400 leading-relaxed mt-3">
-              This will notify your fan to mark it as complete too. Once they do, your payment is released instantly.
-            </p>
-            <p className="text-sm text-slate-400 leading-relaxed mt-3">
-              If they don’t mark it as complete within 15 minutes, contact <strong className="text-slate-200">Mmeko Support</strong> and we will release your payment immediately.
-            </p>
+           <h3 className="text-lg font-bold text-white mb-3">
+              {isCall ? "Mark this call as complete?" : "Mark this booking as complete?"}
+            </h3>
+            {isCall ? (
+              <>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Only click this once the call is over. It reminds your fan to mark it as complete.
+                </p>
+                <p className="text-sm text-slate-400 leading-relaxed mt-3">
+                  Your fan marking the call as complete is what counts it towards your ranking. Calls that expire without being marked as complete lower your score.
+                </p>
+                <p className="text-sm text-slate-400 leading-relaxed mt-3">
+                  No payment is released here. You&apos;re already paid minute by minute during the call.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  Only click this after the meet has ended — whether it went well or not.
+                </p>
+                <p className="text-sm text-slate-400 leading-relaxed mt-3">
+                  This will notify your fan to mark it as complete too. Once they do, your payment is released instantly.
+                </p>
+                <p className="text-sm text-slate-400 leading-relaxed mt-3">
+                  If they don’t mark it as complete within 15 minutes, contact <strong className="text-slate-200">Mmeko Support</strong> and we will release your payment immediately.
+                </p>
+              </>
+            )}
             <div className="flex gap-3 mt-6">
               <button
                 onClick={() => setShowCompleteConfirm(false)}
