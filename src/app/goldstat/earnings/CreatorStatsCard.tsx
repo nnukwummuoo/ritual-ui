@@ -63,9 +63,9 @@ export default function CreatorStatsCard({
     // Locked: fixed neutral placeholders (blurred below); the real numbers never reach the page
     if (locked || !data) {
       return [
-        { icon: "⚡", label: "Response rate", big: "88%", small: "Replies fast" },
-        { icon: "✅", label: "Completion rate", big: "88%", small: "00 completed" },
-        { icon: "⭐", label: "Reviews", big: "88", small: "Avg 0.0" },
+       { icon: "⚡", label: "Response rate", big: "--%", small: "Replies fast" },
+        { icon: "✅", label: "Completion rate", big: "--%", small: "-- completed" },
+        { icon: "⭐", label: "Reviews", big: "--", small: "Avg --" },
       ];
     }
 
