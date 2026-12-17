@@ -272,6 +272,11 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
             "⏳ Fan Meet and Fan Date bookings should take place within 14 days. To give everyone time to finish, the booking card stays active for 20 days after the creator accepts, as a completion grace period.\nIf the booking has not been marked complete, and the creator has not contacted Support by day 18, the card expires automatically on day 20 and the fan is refunded in full.",
         },
         {
+          question: "Why does Mmeko hold my payment for up to 20 days?",
+          answer:
+            "🔒 Your payment is held safely (escrow) until the meet or date is done, so neither side is left exposed. Fan Meet and Fan Date bookings should normally take place within 14 days of the creator accepting. The extra days are a grace period that gives people time to reschedule after an emergency or illness, reach Support if something goes wrong, and mark the booking complete.\nOnce you tap \"Mark as Complete\", the creator is paid instantly. If nothing is marked complete and no complaint is filed, the card expires on day 20 and you are refunded in full automatically.\nFan Calls are different: nothing is held, since you're billed per minute during the call.",
+        },
+        {
           question: "What happens if the meet or date doesn't happen within 18 days?",
           answer:
             "🕒 If 18 days pass after the creator accepts and the fan didn't mark it as complete, the system automatically refunds the fan's payment on day 20.",

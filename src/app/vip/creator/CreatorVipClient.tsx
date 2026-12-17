@@ -193,7 +193,7 @@ const CreatorVIPPage = () => {
         {/* ── Badge & presence ── */}
         <div className="grid md:grid-cols-2 gap-5">
           <Section title="Stand out" icon="🦁">
-            <Perk title="Golden Lion badge" text="On your profile, messages, comments and requests." />
+            <Perk title="Golden Lion badge" text="On your profile, portfolio, messages, and comments." />
             <Perk title="Lion entrance effect" text="A golden lion animation when you step into VIP chats and profiles." />
           </Section>
           <Section title="Get through faster" icon="🚀">
