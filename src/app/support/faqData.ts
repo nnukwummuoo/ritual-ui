@@ -238,10 +238,32 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           answer:
             "Everyone can see a creator's star average. VIP members can also see the full review count and read the individual reviews.",
         },
+        
+      ],
+    },
+   {
+      icon: "👑",
+      title: "VIP for Fans",
+      items: [ 
+        {
+          question: "What does VIP give me as a fan?",
+          answer:
+            "👑 A lion badge, priority chats, creator reliability insights (reply speed, completion rate and reviews), the reviews creators have left on you, and a 1-on-1 support concierge with dispute protection.",
+        },
+        {
+          question: "How much is VIP?",
+          answer:
+            "150 Gold for 30 days. Auto-renewal is on by default, and you can turn it off any time. Your VIP stays active until the end of the period you paid for.",
+        },
+        {
+          question: "Does VIP help me get accepted by creators?",
+          answer:
+            "No. Creators accept or decline requests at their own discretion. VIP doesn't change that.",
+        },
       ],
     },
     {
-      icon: "❓",
+      icon: "🔄",
      title: "Fan Meet / Fan Date Expiration",
       items: [
         {
@@ -262,7 +284,12 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
       items: [
         {
           question: "What is Fan Call?",
-          answer: "📞 Fan Call is a live call where fans pay per minute, and both sides track it in real time.",
+         answer: "📞 Fan Call is a live call where fans pay per minute, and both sides track it in real time.",
+        },
+        {
+          question: "Do I need to mark a Fan Call as complete?",
+          answer:
+            "✅ Yes. When the call is over, tap \"Mark as complete\" on your request card. You're already charged per minute during the call, so nothing more is deducted. Marking it complete confirms the call, counts it towards the creator's record and lets you both leave a review.",
         },
       ],
     },
@@ -463,7 +490,12 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "How does Fan Call payment work?",
           answer:
-            "Fans are charged per minute, and the money is transferred live to the Creator's account during the call.",
+          "Fans are charged per minute, and the money is transferred live to the Creator's account during the call.",
+        },
+        {
+          question: "Why should I ask my fan to mark a Fan Call as complete?",
+          answer:
+            "After every call, ask your fan to tap \"Mark as complete\" on their request card (you can also tap it on yours to remind them). A completed call counts towards your completion rate and helps you rank higher, and it lets fans review you. A call that expires without being marked complete lowers your score. You're paid minute by minute, so it doesn't change your earnings.",
         },
          {
          question: "Do Creators keep 100% of their money?",
@@ -532,7 +564,7 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What counts toward booking reliability?",
           answer:
-            "Completed bookings raise it. Cancelling after you accepted, or letting an accepted booking expire, lowers it. Requests you decline, and requests a fan withdraws before you accept, never count against you. Booking reliability currently covers Fan Meet and Fan Date.",
+            "Completed bookings raise it. Cancelling after you accepted, or letting an accepted booking expire, lowers it. Requests you decline, and requests a fan withdraws before you accept, never count against you. Booking reliability covers Fan Meet, Fan Date and Fan Call.",
         },
         {
           question: "How can I improve my ranking?",
@@ -548,6 +580,32 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           question: "Does ranking affect my ability to receive bookings?",
           answer:
             "Higher ranking can increase your visibility to fans browsing the platform, which may lead to more portfolio views and booking requests. However, your success still depends on your own outreach, rates, and how you use your booking page.",
+        },
+      ],
+    },
+    {
+      icon: "👑",
+      title: "VIP for Creators",
+      items: [
+        {
+          question: "Does VIP boost my ranking?",
+          answer:
+            "No. VIP never changes how you rank. There is no paid boost, no ads and no paid placement on Mmeko. A VIP creator and a free creator with the same record rank exactly the same.",
+        },
+        {
+          question: "What does VIP give me as a creator?",
+          answer:
+            "A \"Your stats\" card on your earnings page (response rate, completion rate and reviews), full access to the reviews on your own profile and other creators' reviews and reputation tags, a lion badge, priority chats and a 1-on-1 support concierge with dispute protection.",
+        },
+        {
+          question: "How much is VIP and can I cancel?",
+          answer:
+            "150 Gold for 30 days. You can switch off auto-renewal at any time and VIP stays active until the period you paid for ends.",
+        },
+        {
+          question: "Where do I upgrade?",
+          answer:
+            "Tap Upgrade Account in the side menu. Verified creators see the creator VIP page.",
         },
       ],
     },

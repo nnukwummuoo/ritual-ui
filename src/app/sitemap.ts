@@ -64,6 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/be-a-creator", priority: 0.8, freq: "monthly" },
     { path: "/learn-more", priority: 0.7, freq: "monthly" },
     { path: "/vip", priority: 0.6, freq: "monthly" },
+     { path: "/vip/creator", priority: 0.6, freq: "monthly" },
     { path: "/about", priority: 0.6, freq: "monthly" },
     { path: "/support", priority: 0.6, freq: "weekly" },
     { path: "/support/general", priority: 0.5, freq: "weekly" },

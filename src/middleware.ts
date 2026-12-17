@@ -32,6 +32,7 @@ const publicRoutes = [
   '/learn-more',
   '/be-a-creator',
   '/vip',
+   '/vip/creator',
 ];
 
 const prohibitedRoutes = [

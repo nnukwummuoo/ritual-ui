@@ -48,7 +48,7 @@ const TermsAndConditions = () => {
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">3. Fan Call, Fan Meet, Fan Date</h3>
         <p className="mb-6">1. Fan Call</p>
-        <p className="mb-6">Creator is paid per call requested.</p>
+        <p className="mb-6">Creator is paid per minute while the call is live. The fan marks the call as complete afterwards to confirm it.</p>
         <p className="mb-6">2. Fan Meet</p>
         <p className="mb-6">
           🤝 A short, casual meeting where a fan can greet the creator, chat, and even take a selfie — a quick personal
@@ -212,6 +212,9 @@ const TermsAndConditions = () => {
         </p>
         <p className="mb-6">
           No charges are made until a call officially starts, so you will not be billed for expired or missed calls.
+        </p>
+       <p className="mb-6">
+          After a call, the fan should tap &quot;Mark as complete&quot;. A Fan Call that is accepted but expires without being marked complete is recorded against the creator&apos;s booking record.
         </p>
         <p className="mb-6">
           This ensures a smooth experience and keeps the platform free from inactive requests.
@@ -470,6 +473,20 @@ const TermsAndConditions = () => {
          <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">30. Account Inactivity</h3>
         <p className="mb-6">
           Accounts with no login or transaction activity for twelve (12) consecutive months are considered inactive and will be automatically and permanently deleted. Upon deletion, all associated account data, content, and any remaining Gold balances or unpaid earnings are permanently erased and cannot be recovered.
+      </p>
+
+        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">31. VIP Membership</h3>
+        <p className="mb-6">
+          VIP is an optional paid membership for fans and verified creators. It costs 150 Gold for 30 days and renews automatically unless you turn auto-renewal off. You can turn it off at any time, and your VIP stays active until the end of the period you paid for.
+        </p>
+        <p className="mb-6">
+          VIP gives access to extra features such as a badge, priority messaging, reliability insights, reviews and dedicated support. Features may change over time.
+        </p>
+        <p className="mb-6">
+          VIP does not affect creator rankings. Rankings cannot be bought, and there is no paid boost, advertising or paid placement on Mmeko. VIP also does not guarantee that a creator will accept a booking request.
+        </p>
+        <p className="mb-6">
+          VIP fees for a period that has already started are not refundable.
         </p>
       </div>
     </div>
