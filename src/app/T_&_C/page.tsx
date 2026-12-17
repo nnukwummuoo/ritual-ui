@@ -96,7 +96,7 @@ const TermsAndConditions = () => {
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">6. Creator Flexibility & Sick Policy</h3>
         <p className="mb-6">
           We understand that life happens. If a creator is unable to make a scheduled date due to an emergency
-          or illness, they have a full 18 days from the booking request date to reschedule and complete the date.
+          or illness, they have a full 18 days from the day the creator accepts the booking to reschedule and complete the date.
         </p>
         <p className="mb-6">
           The fan's payment remains secured on the platform during this entire period, giving the creator
@@ -140,20 +140,20 @@ const TermsAndConditions = () => {
         <p className="mb-6">
           If a fan does not attend the scheduled appointment, the creator must contact Support immediately.
           Support will review the case and release the creator's payment immediately as compensation for time and travel.
-          Creators must contact Support within 18 days from the booking request date.
+           Creators must contact Support within 18 days from the day the creator accepts the booking.
           If Support is not contacted within this window, the payment will be automatically refunded to the fan.
         </p>
 
         <p className="mb-6">2. Creator No-Show</p>
         <p className="mb-6">
           If a creator does not attend the scheduled appointment, the fan will automatically receive a full refund.
-          Refunds are released to the fan automatically on the 20th day from the booking request date, without requiring any action.
+          Refunds are released to the fan automatically on the 20th day from the day the creator accepts the booking, without requiring any action.
         </p>
 
         <p className="mb-6">3. Auto-Refund System</p>
         <p className="mb-6">
-          If the fan didn't mark the meet or date as "Completed" within 20 days after the booking request date,
-          and no complaint or dispute has been filed by the creator within 18 days from the booking request date,
+         If the fan didn't mark the meet or date as "Completed" within 20 days after the creator accepts the booking,
+          and no complaint or dispute has been filed by the creator within 18 days from the day the creator accepts,
           the fan will automatically receive a full refund of the payment on the 20th day.
           This ensures fairness and protects both parties in cases where no meeting occurred.
         </p>
@@ -188,13 +188,13 @@ const TermsAndConditions = () => {
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">10. Fan Meet & Fan Date Expiry</h3>
         <p className="mb-6">1. Fan Meet / Fan Date Expiration Policy</p>
         <p className="mb-6">
-          Card Expiration Rule: Fan Meet and Fan Date bookings should take place within 14 days. The booking card then
-          stays active for 20 days as a completion grace period.
+         Card Expiration Rule: Fan Meet and Fan Date bookings should take place within 14 days of the creator accepting. The booking card then
+          stays active for 20 days from the day the creator accepts, as a completion grace period.
         </p>
         <p className="mb-6">
           If a meeting does not happen and the fan didn't mark it as complete within 20 days, the system
           will automatically refund the fan in full — provided no complaint was filed by the creator within
-          18 days from the booking request date.
+          18 days from the day the creator accepts.
         </p>
         <p className="mb-6">
           On the 20th day, if there's no confirmation or complaint, the request will expire automatically

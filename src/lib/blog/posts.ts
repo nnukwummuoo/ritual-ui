@@ -102,7 +102,7 @@ export const POSTS: Post[] = [
         "Repeated creator no-shows can lead to suspension or removal from the Fan Meet and Fan Date program.",
       ] },
       { t: "h2", v: "What if nobody marks it complete?" },
-      { t: "p", v: "Creators have 18 days from the booking request date to contact Mmeko Support if a fan refuses to mark a meet complete, does not show up or asks to cancel. If Support is not contacted within 18 days, the fan is automatically refunded on day 20." },
+      { t: "p", v: "Creators have 18 days from the day the creator accepts to contact Mmeko Support if a fan refuses to mark a meet complete, does not show up or asks to cancel. If Support is not contacted within 18 days, the fan is automatically refunded on day 20." },
       { t: "p", v: "If a creator is sick or has an emergency, the booking can be rescheduled within that window. The fan’s payment stays secured in the meantime." },
       { t: "h2", v: "How Fan Calls are billed" },
       { t: "p", v: "Fan Calls work differently. Fans are charged per minute and the money moves to the creator live during the call. Nothing is deducted before the call starts. If a Fan Call is not started within 10 days after it is accepted, it expires automatically, no money is deducted and the fan can send a new request any time." },

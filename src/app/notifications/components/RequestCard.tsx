@@ -2338,14 +2338,14 @@ const formatTimer = (seconds: number) => {
                   What if I get sick or have an emergency and can&apos;t make a booking?
                 </p>
                 <p className="mt-1">
-                  You have up to 18 days from the booking request date to reschedule. The fan&apos;s payment stays secured during this time, so you don&apos;t lose the booking or feel pressured to rush back before you&apos;re ready.
+                  You have up to 18 days from the day you accept to reschedule. The fan&apos;s payment stays secured during this time, so you don&apos;t lose the booking or feel pressured to rush back before you&apos;re ready.
                 </p>
 
                 <p className="mt-4 text-slate-200 font-semibold">
                   How many days do I have to contact Mmeko Support if a fan refuses to mark a meet/date as complete, doesn&apos;t show up, or asks to cancel?
                 </p>
                 <p className="mt-1">
-                  You have 18 days from the booking request date to contact Mmeko Support. If Support is not contacted within 18 days, the fan will automatically receive a refund on day 20.
+                  You have 18 days from the day the creator accepts to contact Mmeko Support. If Support is not contacted within 18 days, the fan will automatically receive a refund on day 20.
                 </p>
               </InfoSection>
             )}

@@ -269,12 +269,12 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What is the Card Expiration Rule?",
           answer:
-            "⏳ Fan Meet and Fan Date bookings should take place within 14 days. To give everyone time to finish, the booking card stays active for 20 days as a completion grace period.\nIf the booking has not been marked complete, and the creator has not contacted Support by day 18, the card expires automatically on day 20 and the fan is refunded in full.",
+            "⏳ Fan Meet and Fan Date bookings should take place within 14 days. To give everyone time to finish, the booking card stays active for 20 days after the creator accepts, as a completion grace period.\nIf the booking has not been marked complete, and the creator has not contacted Support by day 18, the card expires automatically on day 20 and the fan is refunded in full.",
         },
         {
           question: "What happens if the meet or date doesn't happen within 18 days?",
           answer:
-            "🕒 If 18 days pass and the fan didn't mark it as complete, the system automatically refunds the fan's payment on day 20.",
+            "🕒 If 18 days pass after the creator accepts and the fan didn't mark it as complete, the system automatically refunds the fan's payment on day 20.",
         },
       ],
     },
@@ -421,12 +421,12 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What if I get sick or have an emergency and can't make a booking?",
           answer:
-            "You have up to 18 days to reschedule. The fan's payment stays secured during this time, so you don't lose the booking or feel pressured to rush back before you're ready.",
+            "You have up to 18 days from the day the creator accepts to reschedule. The fan's payment stays secured during this time, so you don't lose the booking or feel pressured to rush back before you're ready.",
         },
         {
           question: "Can a fan cancel a request I already accepted?",
           answer:
-            "❌ No. Once a creator accepts a request, it is final. If a fan does not show up, or asks to cancel, contact Support immediately and we will review and release your payment immediately. If Support is not contacted within 18 days from the booking request date, the payment will be automatically refunded to the fan.",
+            "❌ No. Once a creator accepts a request, it is final. If a fan does not show up, or asks to cancel, contact Support immediately and we will review and release your payment immediately. If Support is not contacted within 18 days from the day the creator accepts, the payment will be automatically refunded to the fan.",
         },
         {
           question: "Can I cancel a booking I already accepted?",
@@ -440,7 +440,7 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "How many days do I have to contact Mmeko Support if a fan refuses to mark a meet/date as complete, doesn’t show up, or asks to cancel?",
           answer:
-            "You have 18 days from the booking request date to contact Mmeko Support. If Support is not contacted within 18 days, the fan will automatically receive a refund on day 20.",
+            "You have 18 days from the day the creator accepts to contact Mmeko Support. If Support is not contacted within 18 days, the fan will automatically receive a refund on day 20.",
         },
         {
           question: "Does Mmeko truly automatically send you a fan\'s government ID and selfie confirmation?",
