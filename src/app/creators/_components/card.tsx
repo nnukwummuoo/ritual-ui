@@ -20,6 +20,8 @@ export interface CreatorCardProps {
   age: number;
   gender: string;
   location: string;
+   state?: string;
+  city?: string;
   interest: string[];
   amount: number;
   creator_portfolio_id: string;

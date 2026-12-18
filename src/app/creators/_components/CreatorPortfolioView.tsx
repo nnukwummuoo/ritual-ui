@@ -1064,26 +1064,52 @@ const [urlCopied, setUrlCopied] = useState(false);
           </div>
         )}
 
-      {showDeleteModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" onClick={(e) => e.stopPropagation()}>
-            <div className="bg-[#111624] p-6 rounded-lg text-white w-11/12 max-w-md">
-              <h2 className="text-lg font-bold mb-4">⚠ Warning</h2>
-              <p className="mb-3">Deleting your portfolio is permanent. You will lose:</p>
-              <ul className="mb-4 space-y-1.5 text-sm text-slate-300 list-disc pl-5">
-                <li>Your completed bookings count and completion rate</li>
-                <li>Your response rate and reply history</li>
-                <li>All the reviews fans have left you</li>
-                <li>All your portfolio views</li>
-                <li>Any pending fan requests and unclaimed gold</li>
+     {showDeleteModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-md overflow-hidden rounded-3xl border border-red-500/20 bg-[#0d1220] shadow-2xl">
+            <div className="bg-gradient-to-b from-red-500/15 to-transparent px-6 pb-4 pt-6 text-center">
+              <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/15 text-2xl">⚠️</div>
+              <h2 className="text-xl font-extrabold text-white">Delete your portfolio?</h2>
+              <p className="mt-1 text-sm text-slate-400">This is permanent and can&apos;t be undone.</p>
+            </div>
+
+            <div className="px-6 pb-2">
+              <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">You will lose</p>
+              <ul className="space-y-2">
+                {[
+                  ["👁️", "All your portfolio views"],
+                  ["📩", "Any pending fan requests"],
+                  ["🪙", "Any unclaimed gold"],
+                ].map(([icon, text]) => (
+                  <li key={text} className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3.5 py-2.5 text-sm text-slate-200">
+                    <span className="text-base">{icon}</span>
+                    {text}
+                  </li>
+                ))}
               </ul>
-              <p className="mb-4">Are you certain you want to proceed?</p>
-              <div className="flex justify-end gap-4">
-                <button onClick={() => handleDeleteConfirm(false)} className="px-4 py-2 bg-gray-600 rounded hover:bg-gray-700">No</button>
-                <button onClick={() => handleDeleteConfirm(true)} className="px-4 py-2 bg-red-600 rounded hover:bg-red-700">Yes</button>
+
+              <div className="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/10 p-3.5 text-[13px] leading-relaxed text-amber-200">
+                📉 Your booking record (completed bookings, completion rate and response rate) may not carry over, so you could rank lower when you create a new portfolio.
               </div>
             </div>
+
+            <div className="flex gap-3 p-6">
+              <button
+                onClick={() => handleDeleteConfirm(false)}
+                className="flex-1 rounded-xl border border-white/10 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/[0.06]"
+              >
+                Keep my portfolio
+              </button>
+              <button
+                onClick={() => handleDeleteConfirm(true)}
+                className="flex-1 rounded-xl bg-red-600 py-3 text-sm font-bold text-white transition-colors hover:bg-red-700"
+              >
+                Yes, delete
+              </button>
+            </div>
           </div>
-        )}
+        </div>
+      )}
 
         {showViewsModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60 p-4" onClick={() => setShowViewsModal(false)}>

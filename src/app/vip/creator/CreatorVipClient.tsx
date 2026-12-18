@@ -195,6 +195,7 @@ const CreatorVIPPage = () => {
           <Section title="Stand out" icon="🦁">
             <Perk title="Golden Lion badge" text="On your profile, portfolio, messages, and comments." />
             <Perk title="Lion entrance effect" text="A golden lion animation when you step into VIP chats and profiles." />
+            <Perk title="Travel Mode" text="Heading somewhere new? Put your tour on your portfolio so fans in that city know when you're coming." />
           </Section>
           <Section title="Get through faster" icon="🚀">
             <Perk title="Priority messaging" text="Your chats rise to the top of the inbox." />
