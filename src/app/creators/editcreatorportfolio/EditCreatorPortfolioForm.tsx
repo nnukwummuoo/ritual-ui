@@ -151,6 +151,7 @@ export default function Editcreator({
   const hosttypeInitialized = useRef(false);
   const authToken = useAuthToken();
   const token = adminToken || authToken;
+  const canAddTour = adminMode || !!(creator?.isVip && creator?.vipEndDate && new Date(creator.vipEndDate) > new Date());
   const vipPath = useVipPath();
   const [showLocationUpgrade, setShowLocationUpgrade] = useState(false);
 
@@ -222,9 +223,18 @@ const tourAvailableCities = useMemo(() => {
   return list.filter((c) => c.toLowerCase().includes(query)).slice(0, 12);
 }, [tourCityQuery, tourAvailableCities]);
 
+ const tourDatesReady =
+    !!tourCountryCode &&
+    (tourAvailableStates.length === 0 ||
+      (!!tourSelectedState && (tourAvailableCities.length === 0 || !!tourSelectedCity)));
+
   const addTour = () => {
-    if (!tourSelectedState || !tourCountryCode || !tourStartDate || !tourEndDate) {
-      toast.error("Select a state and both dates to add a tour");
+    if (!canAddTour) {
+      toast.error("Schedule Tour is a VIP feature");
+      return;
+    }
+    if (!tourDatesReady || !tourStartDate || !tourEndDate) {
+      toast.error("Complete the tour location and both dates to add a tour");
       return;
     }
     if (new Date(tourEndDate) < new Date(tourStartDate)) {
@@ -923,8 +933,14 @@ if (matched?.isoCode && creator.state) {
         <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.07)", margin: "28px 0", height: 0, background: "none" }} />
 
          {/* SCHEDULE TOUR */}
-        <div className="sec-label">Schedule Tour (optional)</div>
+       <div className="sec-label">Schedule Tour (optional)</div>
         <div className="fg" style={{ marginBottom: 24 }}>
+          {!canAddTour && (
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 12, padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(251,191,36,.25)", background: "rgba(251,191,36,.1)", color: "#fde68a", fontSize: 12.5 }}>
+              <span><b style={{ marginRight: 6, padding: "2px 6px", borderRadius: 4, background: "rgba(251,191,36,.2)", fontSize: 10, letterSpacing: ".08em" }}>👑 VIP</b>Schedule Tour is a VIP feature. You can still remove tours you already have.</span>
+              <button type="button" onClick={() => router.push(vipPath)} style={{ flexShrink: 0, fontWeight: 700, color: "#fcd34d", background: "none", border: "none", textDecoration: "underline", cursor: "pointer" }}>Upgrade</button>
+            </div>
+          )}
           {tours.map((tour, i) => (
             <div key={i} className="cat-card" style={{ marginBottom: 8, cursor: "default" }}>
               <div className="cat-info" style={{ flex: 1 }}>
@@ -942,6 +958,7 @@ if (matched?.isoCode && creator.state) {
             </div>
           ))}
 
+        <div style={!canAddTour ? { opacity: 0.4, pointerEvents: "none", filter: "grayscale(1)" } : undefined}>
           <select
             className="fi"
             style={{ marginBottom: 8 }}
@@ -949,7 +966,10 @@ if (matched?.isoCode && creator.state) {
             onChange={(e) => {
               setTourCountryCode(e.target.value);
               setTourSelectedState("");
+              setTourSelectedStateCode("");
               setTourStateQuery("");
+              setTourSelectedCity("");
+              setTourCityQuery("");
               setShowTourDates(false);
             }}
           >
@@ -959,7 +979,7 @@ if (matched?.isoCode && creator.state) {
             ))}
           </select>
 
-          {tourCountryCode && (
+         {tourCountryCode && tourAvailableStates.length > 0 && (
             <div style={{ position: "relative", marginBottom: 8 }}>
               <input
                 type="text"
@@ -996,7 +1016,7 @@ if (matched?.isoCode && creator.state) {
             </div>
           )}
 
-          {tourSelectedStateCode && (
+          {tourSelectedStateCode && tourAvailableCities.length > 0 && (
   <div style={{ position: "relative", marginBottom: 8 }}>
     <input
       type="text"
@@ -1045,16 +1065,17 @@ if (matched?.isoCode && creator.state) {
   </div>
 )}
 
-          {showTourDates && tourSelectedState && (
+          {tourDatesReady && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
               <input type="date" className="fi" style={{ width: "auto" }} value={tourStartDate} onChange={(e) => setTourStartDate(e.target.value)} />
               <span style={{ color: "var(--text3)", fontSize: 12 }}>to</span>
               <input type="date" className="fi" style={{ width: "auto" }} value={tourEndDate} onChange={(e) => setTourEndDate(e.target.value)} />
               <button type="button" className="btn-hint" style={{ width: "auto", borderRadius: 10, padding: "0 16px", height: 44, fontSize: 13, fontWeight: 700 }} onClick={addTour}>
-                Add Tour
+               Add Tour
               </button>
             </div>
           )}
+          </div>
         </div>
 
        <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.07)", margin: "28px 0", height: 0, background: "none" }} />

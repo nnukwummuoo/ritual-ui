@@ -13,6 +13,7 @@ import { getMyCreator, getAllCreators } from "@/api/creator";
 import VIPBadge from "@/components/VIPBadge";
 import FilterModal, { FilterState } from "./_components/FilterModal";
 import { Pagination } from "./_components/Pagination"
+ import { Country } from "country-state-city";
 
 export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }) {
   // const login = useSelector((state: any) => state.register.logedin);
@@ -295,6 +296,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
       location: m.location || "",
       state: m.state || "",
       city: m.city || "",
+      tours: m.tours || [],
       interest: m.interestedin || m.interests || [],
       amount: amountNum,
       creator_portfolio_id: m.hostid || m._id || m.id || m.creator_portfolio_id || "",
@@ -373,6 +375,11 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
       ]
     };
 
+   const selectedCountryIso =
+      Country.getAllCountries().find((c) => c.name === filterState.country)?.isoCode || "";
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
     return list.filter((creator) => {
       // Filter by category (host type)
       let matchesCategory = true;
@@ -382,14 +389,24 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
         matchesCategory = creatorHostType === selectedCategory;
       }
 
-     // Filter by location (country → state → city, same names the creators pick when they set up)
+     // Filter by location: creators based there, OR touring there (current/upcoming tours)
       let matchesRegion = true;
       if (filterState.country) {
         const norm = (v: any) => String(v || "").trim().toLowerCase();
         const countryParts = norm(creator.location).split(",").map((p) => p.trim());
-        matchesRegion = countryParts.includes(norm(filterState.country));
-        if (matchesRegion && filterState.state) matchesRegion = norm(creator.state) === norm(filterState.state);
-        if (matchesRegion && filterState.city) matchesRegion = norm(creator.city) === norm(filterState.city);
+        let homeMatch = countryParts.includes(norm(filterState.country));
+        if (homeMatch && filterState.state) homeMatch = norm(creator.state) === norm(filterState.state);
+        if (homeMatch && filterState.city) homeMatch = norm(creator.city) === norm(filterState.city);
+
+        const tourMatch = (creator.tours || []).some((t: any) => {
+          if (!selectedCountryIso || String(t.countryCode || "").toUpperCase() !== selectedCountryIso) return false;
+          if (t.endDate && new Date(t.endDate) < today) return false;
+          if (filterState.state && norm(t.state) !== norm(filterState.state)) return false;
+          if (filterState.city && norm(t.city) !== norm(filterState.city)) return false;
+          return true;
+        });
+
+        matchesRegion = homeMatch || tourMatch;
       }
 
       // Filter by gender

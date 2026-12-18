@@ -22,6 +22,7 @@ export interface CreatorCardProps {
   location: string;
    state?: string;
   city?: string;
+  tours?: any[];
   interest: string[];
   amount: number;
   creator_portfolio_id: string;

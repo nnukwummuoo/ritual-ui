@@ -19,6 +19,8 @@ import { Country, State, City } from "country-state-city";
 import { formatTourDateRange } from "@/utils/tourFormat";
 import { X } from "lucide-react";
 import ExclusiveContentSection from "@/app/creator/ExclusiveContentSection";
+import { URL as API_BASE_URL } from "@/api/config"; 
+import { useVipPath } from "@/hooks/useVipPath";
 
 const DAY_OPTIONS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
 
@@ -80,6 +82,27 @@ export default function CreateCreatorPortfolio({
   const userid = adminMode && targetUserId ? targetUserId : sessionUserId;
   const authToken = useAuthToken();
   const token = adminToken || authToken || session?.token;
+  const vipPath = useVipPath();
+
+  // Schedule Tour is VIP-only (admins creating on someone's behalf are allowed)
+  const [canAddTour, setCanAddTour] = useState(false);
+  useEffect(() => {
+    if (!userid || !token) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const r = await fetch(`${API_BASE_URL}/vip/status`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ userid }),
+        });
+        const j = await r.json();
+        const s = j?.vipStatus;
+        if (!cancelled && s) setCanAddTour(!!(s.canViewVipContent ?? s.isVip) || adminMode);
+      } catch {}
+    })();
+    return () => { cancelled = true; };
+  }, [userid, token, adminMode]);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
@@ -270,9 +293,19 @@ const filteredTourStates = useMemo(() => {
   return list.filter((s) => s.toLowerCase().includes(query)).slice(0, 12);
 }, [tourStateQuery, tourAvailableStates]);
 
+// Dates unlock once the country (plus state/city where the country has them) is chosen
+const tourDatesReady =
+  !!tourCountryCode &&
+  (tourAvailableStates.length === 0 ||
+    (!!tourSelectedState && (tourAvailableCities.length === 0 || !!tourSelectedCity)));
+
 const addTour = () => {
-  if (!tourSelectedState || !tourCountryCode || !tourStartDate || !tourEndDate) {
-    toast.error("Select a state and both dates to add a tour");
+  if (!canAddTour) {
+    toast.error("Schedule Tour is a VIP feature");
+    return;
+  }
+  if (!tourDatesReady || !tourStartDate || !tourEndDate) {
+    toast.error("Complete the tour location and both dates to add a tour");
     return;
   }
   if (new Date(tourEndDate) < new Date(tourStartDate)) {
@@ -797,21 +830,31 @@ setStateQuery("");
 
         <Divider />
 
-           <SectionLabel>Schedule Tour (optional)</SectionLabel>
+          <SectionLabel>Schedule Tour (optional)</SectionLabel>
 <div className="mb-6">
+  {!canAddTour && (
+    <div className="mb-3 flex items-center justify-between gap-3 rounded-[10px] border border-amber-400/25 bg-amber-400/10 px-3.5 py-2.5 text-[12.5px] text-amber-200">
+      <span><span className="mr-1.5 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider">👑 VIP</span>Schedule Tour is a VIP feature. You can still remove tours you already have.</span>
+      <button type="button" onClick={() => router.push(vipPath)} className="shrink-0 font-bold text-amber-300 underline">Upgrade</button>
+    </div>
+  )}
   {tours.map((tour, i) => (
     <div key={i} className="flex items-center justify-between rounded-[10px] border border-white/7 bg-[#111624] px-[14px] py-[10px] mb-2 text-[13.5px] text-slate-100">
-      <span>{tour.state}, {tour.countryCode}. {formatTourDateRange(tour.startDate, tour.endDate)}</span>
+      <span>{[tour.city, tour.state, tour.countryCode].filter(Boolean).join(", ")}. {formatTourDateRange(tour.startDate, tour.endDate)}</span>
       <button type="button" onClick={() => removeTour(i)} className="text-red-400 hover:text-red-300">✕</button>
     </div>
   ))}
 
+ <div style={!canAddTour ? { opacity: 0.4, pointerEvents: "none", filter: "grayscale(1)" } : undefined}>
   <select
     value={tourCountryCode}
     onChange={(e) => {
       setTourCountryCode(e.target.value);
       setTourSelectedState("");
+      setTourSelectedStateCode("");
       setTourStateQuery("");
+      setTourSelectedCity("");
+      setTourCityQuery("");
       setShowTourDates(false);
     }}
     className="fi w-full appearance-none rounded-[10px] border border-white/7 bg-[#111624] px-[14px] py-[13px] text-[13.5px] text-slate-100 outline-none mb-2"
@@ -822,7 +865,7 @@ setStateQuery("");
     ))}
   </select>
 
-  {tourCountryCode && (
+  {tourCountryCode && tourAvailableStates.length > 0 && (
     <div className="relative mb-2">
       <input
         value={tourStateQuery}
@@ -858,7 +901,7 @@ setStateQuery("");
     </div>
   )}
 
-  {tourSelectedStateCode && (
+  {tourSelectedStateCode && tourAvailableCities.length > 0 && (
   <div style={{ position: "relative", marginBottom: 8 }}>
     <input
       type="text"
@@ -907,16 +950,17 @@ setStateQuery("");
   </div>
 )}
 
-  {showTourDates && tourSelectedState && (
+  {tourDatesReady && (
     <div className="flex flex-wrap items-center gap-2">
       <input type="date" value={tourStartDate} onChange={(e) => setTourStartDate(e.target.value)} className="rounded-[10px] border border-white/7 bg-[#111624] px-[14px] py-[10px] text-[13.5px] text-slate-100 outline-none" />
       <span className="text-slate-400 text-sm">to</span>
       <input type="date" value={tourEndDate} onChange={(e) => setTourEndDate(e.target.value)} className="rounded-[10px] border border-white/7 bg-[#111624] px-[14px] py-[10px] text-[13.5px] text-slate-100 outline-none" />
       <button type="button" onClick={addTour} className="rounded-[10px] bg-[#6c63ff] px-4 py-[10px] text-[13.5px] font-medium text-white hover:bg-[#6c63ff]/90">
-        Add Tour
+       Add Tour
       </button>
     </div>
   )}
+  </div>
 </div>
 
         <Divider />
