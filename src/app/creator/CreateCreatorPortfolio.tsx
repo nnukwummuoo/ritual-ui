@@ -401,6 +401,8 @@ const removeTour = (index: number) => {
     if (!hosttype) return toast.error("Select host type");
     if (photolink.length <= 0) return toast.error("Please upload at least one image");
     if (!location) return toast.error("Location is required");
+    if (availableStates.length > 0 && !selectedState) return toast.error("State / Province is required");
+    if (availableCities.length > 0 && !selectedCity) return toast.error("City is required");
     if (!priceValue) return toast.error("Price is required");
     if (!discription) return toast.error("Write your description");
     if (!userid) return toast.error("Missing user, please login again");
@@ -614,7 +616,7 @@ setStateQuery("");
         </div>
 
         <div className="relative mb-[18px]">
-  <FieldLabel>State / Province (optional)</FieldLabel>
+  <FieldLabel required>State / Province</FieldLabel>
   <input
     value={stateQuery}
     disabled={!selectedCountryCode}
@@ -667,7 +669,7 @@ setStateQuery("");
 </div>
 
 <div className="mb-[18px]">
-  <FieldLabel>City (optional)</FieldLabel>
+  <FieldLabel required>City</FieldLabel>
   <div className="relative">
     <input
       value={cityQuery}

@@ -391,7 +391,9 @@ export const deletecreator = createAsyncThunk<any, DeleteCreatorPayload>(
         token: data.token,
       };
 
-      let response = await axios.post(`${URL}/deletecreator`, info);
+      let response = await axios.post(`${URL}/deletecreator`, info, {
+        headers: { Authorization: `Bearer ${data.token}` },
+      });
 
       return response.data;
     } catch (err : any) {

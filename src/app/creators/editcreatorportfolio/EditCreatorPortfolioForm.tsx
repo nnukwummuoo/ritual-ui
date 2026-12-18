@@ -19,6 +19,7 @@ import { formatTourDateRange } from "@/utils/tourFormat";
 import { URL as API_BASE_URL } from "@/api/config";
 import { X } from "lucide-react";
 import ExclusiveContentSection from "@/app/creator/ExclusiveContentSection";
+import { useVipPath } from "@/hooks/useVipPath";
 
 const DAY_OPTIONS = [
   { value: "MON", label: "MON" },
@@ -150,6 +151,16 @@ export default function Editcreator({
   const hosttypeInitialized = useRef(false);
   const authToken = useAuthToken();
   const token = adminToken || authToken;
+  const vipPath = useVipPath();
+  const [showLocationUpgrade, setShowLocationUpgrade] = useState(false);
+
+  // Country / state / city: one change per 30 days unless VIP (admins editing are exempt)
+  const LOCATION_LOCK_DAYS = 30;
+  const creatorIsVip = !!(creator?.isVip && creator?.vipEndDate && new Date(creator.vipEndDate) > new Date());
+  const lockStartRaw = creator?.locationChangedAt || creator?.createdAt;
+  const unlocksAtMs = lockStartRaw ? new Date(lockStartRaw).getTime() + LOCATION_LOCK_DAYS * 24 * 60 * 60 * 1000 : 0;
+  const locationLocked = !adminMode && !creatorIsVip && unlocksAtMs > Date.now();
+  const lockDaysLeft = Math.max(1, Math.ceil((unlocksAtMs - Date.now()) / (24 * 60 * 60 * 1000)));
   const imagesInitialized = useRef(false);
   const tourInitialized = useRef(false);
 
@@ -465,6 +476,10 @@ if (matched?.isoCode && creator.state) {
       return toast.error("Please upload at least one image", { autoClose: 2000 });
     }
     if (!location) return toast.error("Location Empty", { autoClose: 2000 });
+    if (!locationLocked) {
+      if (availableStates.length > 0 && !selectedState) return toast.error("State / Province is required", { autoClose: 2000 });
+      if (availableCities.length > 0 && !selectedCity) return toast.error("City is required", { autoClose: 2000 });
+    }
     if (!price) return toast.error("Price Empty", { autoClose: 2000 });
     if (!description) return toast.error("Write your description", { autoClose: 2000 });
 
@@ -614,7 +629,54 @@ if (matched?.isoCode && creator.state) {
         </div>
 
         <div className="fg">
-  <label className="fl">Country<span className="req">*</span></label>
+  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+    <label className="fl">Country<span className="req">*</span></label>
+    {locationLocked && (
+      <button
+        type="button"
+        onClick={() => setShowLocationUpgrade(true)}
+        style={{ fontSize: 12, fontWeight: 600, color: "#a89cff", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+      >
+        Update country?
+      </button>
+    )}
+  </div>
+  {showLocationUpgrade && (
+    <div
+      style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(0,0,0,0.7)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}
+      onClick={() => setShowLocationUpgrade(false)}
+    >
+      <div
+        style={{ width: "100%", maxWidth: 400, borderRadius: 16, border: "1px solid rgba(255,255,255,0.1)", background: "#0f1424", padding: 24, textAlign: "center" }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div style={{ fontSize: 32, marginBottom: 8 }}>🔒</div>
+       <h3 style={{ color: "#fff", fontWeight: 700, fontSize: 18, marginBottom: 8 }}>You can change your location once every 30 days</h3>
+        <p style={{ color: "#94a3b8", fontSize: 13.5, lineHeight: 1.6, marginBottom: 10 }}>
+          Your country, state and city are locked for {lockDaysLeft} more day{lockDaysLeft === 1 ? "" : "s"}.
+        </p>
+        <p style={{ color: "#e2e8f0", fontSize: 14, fontWeight: 600, lineHeight: 1.6, marginBottom: 20 }}>
+          Want to change it anytime? Upgrade to VIP.
+        </p>
+        <div style={{ display: "flex", gap: 10 }}>
+          <button
+            type="button"
+            onClick={() => setShowLocationUpgrade(false)}
+            style={{ flex: 1, padding: "12px 0", borderRadius: 12, border: "1px solid rgba(255,255,255,0.1)", background: "transparent", color: "#cbd5e1", fontWeight: 600, cursor: "pointer" }}
+          >
+            Maybe later
+          </button>
+          <button
+            type="button"
+            onClick={() => router.push(vipPath)}
+            style={{ flex: 1, padding: "12px 0", borderRadius: 12, border: "none", background: "linear-gradient(90deg,#f59e0b,#ec4899)", color: "#fff", fontWeight: 700, cursor: "pointer" }}
+          >
+            👑 Upgrade to VIP
+          </button>
+        </div>
+      </div>
+    </div>
+  )}
   <div style={{ position: "relative" }}>
     <input
       type="text"
@@ -645,8 +707,10 @@ if (matched?.isoCode && creator.state) {
         setCountryQuery(value);
         setlocation(value.trim());
       }}
-      placeholder="Search country..."
+    placeholder="Search country..."
       autoComplete="off"
+      disabled={locationLocked}
+      style={locationLocked ? { opacity: 0.5, cursor: "not-allowed" } : undefined}
     />
     {showCountryDropdown && filteredCountries.length > 0 && (
       <div className="dropdown-panel">
@@ -675,13 +739,25 @@ if (matched?.isoCode && creator.state) {
 </div>
 
        <div className="fg">
-  <label className="fl">State / Province (optional)</label>
+  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+    <label className="fl">State / Province <span className="req">*</span></label>
+    {locationLocked && (
+      <button
+        type="button"
+        onClick={() => setShowLocationUpgrade(true)}
+        style={{ fontSize: 12, fontWeight: 600, color: "#a89cff", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+      >
+        Update state?
+      </button>
+    )}
+  </div>
   <div style={{ position: "relative" }}>
     <input
       type="text"
       className="fi"
       value={stateQuery}
-      disabled={!selectedCountryCode}
+     disabled={locationLocked || !selectedCountryCode}
+      style={locationLocked ? { opacity: 0.5, cursor: "not-allowed" } : undefined}
       onFocus={() => setShowStateDropdown(true)}
      onBlur={() => {
   setTimeout(() => {
@@ -731,13 +807,25 @@ if (matched?.isoCode && creator.state) {
 </div>
 
   <div className="fg">
-  <label className="fl">City (optional)</label>
+  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+    <label className="fl">City <span className="req">*</span></label>
+    {locationLocked && (
+      <button
+        type="button"
+        onClick={() => setShowLocationUpgrade(true)}
+        style={{ fontSize: 12, fontWeight: 600, color: "#a89cff", background: "none", border: "none", cursor: "pointer", padding: 0 }}
+      >
+        Update city?
+      </button>
+    )}
+  </div>
   <div style={{ position: "relative" }}>
     <input
       type="text"
       className="fi"
       value={cityQuery}
-      disabled={!selectedStateCode}
+     disabled={locationLocked || !selectedStateCode}
+      style={locationLocked ? { opacity: 0.5, cursor: "not-allowed" } : undefined}
       onFocus={() => setShowCityDropdown(true)}
       onBlur={() => {
   setTimeout(() => {

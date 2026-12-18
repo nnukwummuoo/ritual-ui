@@ -1068,7 +1068,15 @@ const [urlCopied, setUrlCopied] = useState(false);
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50" onClick={(e) => e.stopPropagation()}>
             <div className="bg-[#111624] p-6 rounded-lg text-white w-11/12 max-w-md">
               <h2 className="text-lg font-bold mb-4">⚠ Warning</h2>
-              <p className="mb-4">Deleting your portfolio will permanently remove all your views, and you may lose pending fan requests and unclaimed gold. Are you certain you want to proceed?</p>
+              <p className="mb-3">Deleting your portfolio is permanent. You will lose:</p>
+              <ul className="mb-4 space-y-1.5 text-sm text-slate-300 list-disc pl-5">
+                <li>Your completed bookings count and completion rate</li>
+                <li>Your response rate and reply history</li>
+                <li>All the reviews fans have left you</li>
+                <li>All your portfolio views</li>
+                <li>Any pending fan requests and unclaimed gold</li>
+              </ul>
+              <p className="mb-4">Are you certain you want to proceed?</p>
               <div className="flex justify-end gap-4">
                 <button onClick={() => handleDeleteConfirm(false)} className="px-4 py-2 bg-gray-600 rounded hover:bg-gray-700">No</button>
                 <button onClick={() => handleDeleteConfirm(true)} className="px-4 py-2 bg-red-600 rounded hover:bg-red-700">Yes</button>
