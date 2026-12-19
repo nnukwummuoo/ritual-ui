@@ -392,17 +392,24 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
      // Filter by location: creators based there, OR touring there (current/upcoming tours)
       let matchesRegion = true;
       if (filterState.country) {
-        const norm = (v: any) => String(v || "").trim().toLowerCase();
-        const countryParts = norm(creator.location).split(",").map((p) => p.trim());
-        let homeMatch = countryParts.includes(norm(filterState.country));
-        if (homeMatch && filterState.state) homeMatch = norm(creator.state) === norm(filterState.state);
-        if (homeMatch && filterState.city) homeMatch = norm(creator.city) === norm(filterState.city);
+        const fold = (v: any) =>
+          String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+
+        const countryParts = String(creator.location || "").split(",").map((p) => fold(p));
+        let homeMatch = countryParts.includes(fold(filterState.country));
+        // Older portfolios have no saved state/city, so only compare what the creator has recorded
+        if (homeMatch && filterState.state && creator.state) {
+          homeMatch = fold(creator.state) === fold(filterState.state);
+        }
+        if (homeMatch && filterState.city && creator.city) {
+          homeMatch = fold(creator.city) === fold(filterState.city);
+        }
 
         const tourMatch = (creator.tours || []).some((t: any) => {
           if (!selectedCountryIso || String(t.countryCode || "").toUpperCase() !== selectedCountryIso) return false;
           if (t.endDate && new Date(t.endDate) < today) return false;
-          if (filterState.state && norm(t.state) !== norm(filterState.state)) return false;
-          if (filterState.city && norm(t.city) !== norm(filterState.city)) return false;
+          if (filterState.state && t.state && fold(t.state) !== fold(filterState.state)) return false;
+          if (filterState.city && t.city && fold(t.city) !== fold(filterState.city)) return false;
           return true;
         });
 
@@ -619,7 +626,25 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
     if (!sortedList.length && list.length > 0) {
       return (
         <div className="mt-10 text-sm text-slate-400 text-center bg-[#111624] border border-white/[0.06] rounded-xl py-10 px-4">
-          No creators found for {categoryButton !== "All" ? `"${categoryButton}" category` : ""} {regionFilter && regionFilter !== "All" ? `in "${regionFilter}" region` : ""}.
+        {(() => {
+  const place = [filterState.city, filterState.state, filterState.country].filter(Boolean).join(", ");
+  const parts: string[] = [];
+  if (categoryButton !== "All") parts.push(`${categoryButton}`);
+  if (place) parts.push(`in ${place}`);
+  if (filterState.gender) parts.push(`gender: ${filterState.gender}`);
+  if (filterState.searchQuery) parts.push(`name: "${filterState.searchQuery}"`);
+  if (filterState.ageMin || filterState.ageMax) parts.push("age range");
+  return (
+    <>
+      <span style={{ display: "block", fontWeight: 600 }}>No creators found</span>
+      <span style={{ display: "block", marginTop: 6, fontSize: 13, opacity: 0.8 }}>
+        {parts.length > 0
+          ? `Nothing matches ${parts.join(" · ")}. Try a different location or clear a filter.`
+          : "Check back soon, new creators join every day."}
+      </span>
+    </>
+  );
+})()}
         </div>
       );
     }

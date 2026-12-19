@@ -233,7 +233,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
           <div>
             <h2 className="text-lg font-extrabold tracking-tight text-white">Filters</h2>
             <p className="text-xs text-slate-500">
-              {activeCount > 0 ? `${activeCount} active` : `${totalCreators} creators available`}
+              {activeCount > 0 ? `${activeCount} ${activeCount === 1 ? "filter" : "filters"} selected` : `${totalCreators} creators available`}
             </p>
           </div>
           <button

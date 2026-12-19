@@ -195,13 +195,26 @@ const CreatorVIPPage = () => {
           <Section title="Stand out" icon="🦁">
             <Perk title="Golden Lion badge" text="On your profile, portfolio, messages, and comments." />
             <Perk title="Lion entrance effect" text="A golden lion animation when you step into VIP chats and profiles." />
-            <Perk title="Travel Mode" text="Heading somewhere new? Put your tour on your portfolio so fans in that city know when you're coming." />
+            
           </Section>
           <Section title="Get through faster" icon="🚀">
             <Perk title="Priority messaging" text="Your chats rise to the top of the inbox." />
             <Perk title="Archive on your terms" text="You choose what stays and what fades." />
           </Section>
         </div>
+
+        {/* ── Travel Mode ── */}
+        <Section title="Travel Mode" icon="✈️">
+          <div className="flex items-start gap-3">
+            <span className="mt-0.5 text-base">✅</span>
+            <div>
+              <p className="text-[14px] font-semibold text-white">Schedule tours</p>
+              <p className="mt-0.5 text-[13px] leading-relaxed text-slate-400">
+                Heading somewhere new? Put your tour on your portfolio so fans in that city know when you&apos;re coming.
+              </p>
+            </div>
+          </div>
+        </Section>
 
         {/* ── Support ── */}
         <Section title="Someone in your corner" icon="🛟">
