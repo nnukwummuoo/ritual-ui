@@ -396,23 +396,22 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
           String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
 
         const countryParts = String(creator.location || "").split(",").map((p) => fold(p));
-        let homeMatch = countryParts.includes(fold(filterState.country));
-        // Older portfolios have no saved state/city, so only compare what the creator has recorded
-        if (homeMatch && filterState.state && creator.state) {
-          homeMatch = fold(creator.state) === fold(filterState.state);
+       let homeMatch = countryParts.includes(fold(filterState.country));
+        // State/city were picked: the creator must have that exact state/city saved
+        if (homeMatch && filterState.state) {
+          homeMatch = !!creator.state && fold(creator.state) === fold(filterState.state);
         }
-        if (homeMatch && filterState.city && creator.city) {
-          homeMatch = fold(creator.city) === fold(filterState.city);
+        if (homeMatch && filterState.city) {
+          homeMatch = !!creator.city && fold(creator.city) === fold(filterState.city);
         }
 
         const tourMatch = (creator.tours || []).some((t: any) => {
           if (!selectedCountryIso || String(t.countryCode || "").toUpperCase() !== selectedCountryIso) return false;
           if (t.endDate && new Date(t.endDate) < today) return false;
-          if (filterState.state && t.state && fold(t.state) !== fold(filterState.state)) return false;
-          if (filterState.city && t.city && fold(t.city) !== fold(filterState.city)) return false;
+          if (filterState.state && fold(t.state) !== fold(filterState.state)) return false;
+          if (filterState.city && fold(t.city) !== fold(filterState.city)) return false;
           return true;
         });
-
         matchesRegion = homeMatch || tourMatch;
       }
 
@@ -617,40 +616,40 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
 
     if (!list.length) {
       return (
-        <div className="mt-10 text-sm text-slate-400 text-center bg-[#111624] border border-white/[0.06] rounded-xl py-10 px-4">
-          {user?.session?._id ? "No portfolio yet." : "No creators found."}
+        <div className="mt-8 flex flex-col items-center rounded-3xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-white/[0.01] px-6 py-16 text-center">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6c63ff]/15 text-2xl">✨</div>
+          <p className="text-lg font-bold text-white">
+            {user?.session?._id ? "No portfolio yet" : "No creators found"}
+          </p>
+          <p className="mt-1 max-w-xs text-sm text-slate-400">
+            {user?.session?._id ? "Create your portfolio to start appearing here." : "Check back soon, new creators join every day."}
+          </p>
         </div>
       );
     }
 
     if (!sortedList.length && list.length > 0) {
+      const place = [filterState.city, filterState.state, filterState.country].filter(Boolean).join(", ");
+      const parts: string[] = [];
+      if (categoryButton !== "All") parts.push(`${categoryButton}`);
+      if (place) parts.push(`in ${place}`);
+      if (filterState.gender) parts.push(`${filterState.gender}`);
+      if (filterState.searchQuery) parts.push(`"${filterState.searchQuery}"`);
       return (
-        <div className="mt-10 text-sm text-slate-400 text-center bg-[#111624] border border-white/[0.06] rounded-xl py-10 px-4">
-        {(() => {
-  const place = [filterState.city, filterState.state, filterState.country].filter(Boolean).join(", ");
-  const parts: string[] = [];
-  if (categoryButton !== "All") parts.push(`${categoryButton}`);
-  if (place) parts.push(`in ${place}`);
-  if (filterState.gender) parts.push(`gender: ${filterState.gender}`);
-  if (filterState.searchQuery) parts.push(`name: "${filterState.searchQuery}"`);
-  if (filterState.ageMin || filterState.ageMax) parts.push("age range");
-  return (
-    <>
-      <span style={{ display: "block", fontWeight: 600 }}>No creators found</span>
-      <span style={{ display: "block", marginTop: 6, fontSize: 13, opacity: 0.8 }}>
-        {parts.length > 0
-          ? `Nothing matches ${parts.join(" · ")}. Try a different location or clear a filter.`
-          : "Check back soon, new creators join every day."}
-      </span>
-    </>
-  );
-})()}
+        <div className="mt-8 flex flex-col items-center rounded-3xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-white/[0.01] px-6 py-16 text-center">
+          <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6c63ff]/15 text-2xl">🔍</div>
+          <p className="text-lg font-bold text-white">No creators found</p>
+          <p className="mt-1 max-w-sm text-sm leading-relaxed text-slate-400">
+            {parts.length > 0
+              ? `Nothing matches ${parts.join(" · ")}. Try a different location or clear a filter.`
+              : "Try changing your filters."}
+          </p>
         </div>
       );
     }
 
     return (
-      <ul className="grid grid-cols-2 gap-3 mt-4 mb-12 md:grid-cols-3 md:gap-4">
+      <ul className="mb-14 mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 md:mt-8 md:grid-cols-3 md:gap-6">
         {/* CRITICAL FIX: Use paginatedList instead of sortedList */}
         {paginatedList.map((value: CreatorCardProps) => (
           <li key={value.creator_portfolio_id || Math.random().toString(36)} className="relative">
@@ -669,38 +668,62 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
 
 
 
-  return (
-    <div className="px-4 mt-2 sm:mx-4 relative">
-      {/* Filter Button - Fixed position like in the image */}
+ return (
+    <div className="relative mx-auto w-full max-w-6xl px-4 pb-24 pt-8 sm:px-6 md:pt-14">
+      {/* Soft ambient glow behind the header */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 -top-10 -z-10 h-72 opacity-70"
+        style={{
+          background:
+            "radial-gradient(60% 60% at 25% 0%, rgba(108,99,255,0.22) 0%, transparent 70%), radial-gradient(40% 50% at 85% 10%, rgba(236,72,153,0.12) 0%, transparent 70%)",
+        }}
+      />
+
+      {/* Filter button */}
       <button
         onClick={() => setShowFilterModal(true)}
-        className="fixed bottom-32 right-4 z-50 bg-gradient-to-br from-[#6c63ff] to-[#9b59f5] text-white rounded-full w-16 h-16 flex flex-col items-center justify-center shadow-[0_10px_30px_-8px_rgba(108,99,255,0.7)] transition-all duration-200 hover:scale-110 border border-white/10"
+        className="fixed bottom-28 right-4 z-50 flex items-center gap-2 rounded-full border border-white/15 bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] px-5 py-3.5 text-sm font-bold text-white shadow-[0_14px_34px_-10px_rgba(108,99,255,0.8)] transition-all duration-200 hover:scale-105 hover:brightness-110 active:scale-95 md:right-8"
         aria-label="Open filter"
       >
-        <svg
-          className="w-6 h-6 mb-1"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
+        <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"
-            strokeWidth={2}
+            strokeWidth={2.2}
             d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
           />
         </svg>
-        <span className="text-xs font-semibold">Filter</span>
+        Filter
       </button>
 
-      <div className="text-slate-200 sm:w-1/2 sm:ml-16 md:w-full md:ml-0 md:mt-10 md:overflow-auto">
+      <div className="text-slate-200">
+        {/* Page header */}
+        <header className="mb-7 md:mb-10">
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#a89cff]">Discover</p>
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+            <h1 className="text-[2.6rem] font-extrabold leading-none tracking-tight text-white sm:text-5xl md:text-6xl">
+              Creators
+            </h1>
+            {!loading && sortedList.length > 0 && (
+              <span className="mb-1 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-[12.5px] font-semibold text-slate-300 backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                {sortedList.length} {sortedList.length === 1 ? "creator" : "creators"}
+              </span>
+            )}
+          </div>
+          <p className="mt-3 max-w-xl text-[14.5px] leading-relaxed text-slate-400 md:text-base">
+            Book a call, a meet or a date with verified creators.
+          </p>
+        </header>
+
         <CategoryButtonComponent
           buttons={buttonData}
           selected={categoryButton}
           onButtonClick={handleCategorybutton}
         />
 
-        <div className="pb-11">
+        <div className="pt-2">
           {renderCreators()}
 
           {/* Pagination Controls */}
