@@ -382,7 +382,7 @@ function PaymentAccountPageInner() {
                   </div>
                   <div>
                     <p className="text-white text-[13px] font-semibold leading-tight">New to crypto?</p>
-                    <p className="text-[#8b8fa3] text-[11px] mt-0.5">We'll help you pick the right stablecoin and network</p>
+                    <p className="text-[#8b8fa3] text-[11px] mt-0.5">We'll walk you through it, step by step</p>
                   </div>
                 </div>
                 <span className="text-[#c9c4ff] text-[11px] font-semibold whitespace-nowrap flex-shrink-0">

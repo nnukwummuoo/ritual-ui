@@ -20,6 +20,8 @@ import {
 import ContentFilterModal from "./ContentFilterModal";
 import UploadChoiceModal from "./UploadChoiceModal";
 import { usePathname } from "next/navigation";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/store/store";
 
 export default function MobileSidebar() {
   const sidebarRef = useRef<HTMLElement>(null);
@@ -28,6 +30,7 @@ export default function MobileSidebar() {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const [showUploadModal, setShowUploadModal] = useState(false);
+  const isCreatorVerified = useSelector((s: RootState) => s.profile.creator_verified) === true;
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -60,7 +63,7 @@ export default function MobileSidebar() {
     { route: "/",              name: "For You",    icon: <FaHeart size={20} /> },
     { route: "/creators",      name: "Creators",   icon: <FaCamera size={20} /> },
     { route: "/discover",      name: "Discover",   icon: <FaCompass size={20} /> },
-    { route: "/upload",        name: "Upload",     icon: <FaUpload size={20} />, isUpload: true },
+    ...(isCreatorVerified ? [{ route: "/upload", name: "Upload", icon: <FaUpload size={20} />, isUpload: true }] : []),
     { route: "/refer-and-earn",name: "Refer & Earn", icon: <FaUserPlus size={20} /> },
     { route: "/settings",      name: "Settings",   icon: <FaCog size={20} /> },
     { route: "/support",       name: "Support",    icon: <FaQuestionCircle size={20} /> },

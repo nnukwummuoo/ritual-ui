@@ -73,8 +73,7 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
 
   const u = ritual.user || {};
   const creatorVerified = !!u.creator_verified;
-  const fanVerified = !!u.fan_verified;
-  const isVerified = creatorVerified || fanVerified;
+  const isVerified = creatorVerified;
   const displayName = u.username || `${u.firstname || ""} ${u.lastname || ""}`.trim() || "User";
   const initials =
     `${(u.firstname || displayName)[0] || ""}${(u.lastname || "")[0] || ""}`.toUpperCase() || "?";
@@ -201,11 +200,7 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
                 Creator
               </span>
             )}
-            {!creatorVerified && fanVerified && (
-              <span className="rounded-full border border-[#2dd4bf]/25 bg-[#0f2a22] px-2 py-0.5 text-[10px] font-semibold text-[#2dd4bf]">
-                Fan
-              </span>
-            )}
+           
             <span className="text-[11px] text-slate-500">{timeAgo(ritual.createdAt)}</span>
           </div>
         </div>

@@ -203,17 +203,12 @@ const CreatorVIPPage = () => {
           </Section>
         </div>
 
-        {/* ── Travel Mode ── */}
+       {/* ── Travel Mode ── */}
         <Section title="Travel Mode" icon="✈️">
-          <div className="flex items-start gap-3">
-            <span className="mt-0.5 text-base">✅</span>
-            <div>
-              <p className="text-[14px] font-semibold text-white">Schedule tours</p>
-              <p className="mt-0.5 text-[13px] leading-relaxed text-slate-400">
-                Heading somewhere new? Put your tour on your portfolio so fans in that city know when you&apos;re coming.
-              </p>
-            </div>
-          </div>
+          <Perk
+            title="Schedule tours"
+            text="Heading somewhere new? Put your tour on your portfolio so fans in that city know when you're coming."
+          />
         </Section>
 
         {/* ── Support ── */}

@@ -385,11 +385,13 @@ const Sidemenu = () => {
 <div className="sb-sec">Creator</div>
 <div className="sb-menu">
   {getCreatorButton()}
-  <div className="sb-item" onClick={() => { router.push("upload-ritual"); handleMenubar(); }}>
-    <div className="si-icon ic-gr">🔥</div>
-    <div><div className="si-label">Upload Ritual</div><div className="si-sub">Post your daily 15-panel story</div></div>
-    <div className="si-arr">›</div>
-  </div>
+ {verified && (
+    <div className="sb-item" onClick={() => { router.push("/upload-ritual"); handleMenubar(); }}>
+      <div className="si-icon ic-gr">🔥</div>
+      <div><div className="si-label">Upload Ritual</div><div className="si-sub">Post your daily 15-panel story</div></div>
+      <div className="si-arr">›</div>
+    </div>
+  )}
 </div>
 
           <div className="sb-div" />

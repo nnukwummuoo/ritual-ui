@@ -581,7 +581,7 @@ const TopupInner: React.FC = () => {
               <HelpCircle className="w-4 h-4 text-[#9b8dff]" />
             </div>
             <div>
-              <p className="text-white text-sm font-semibold leading-tight">No crypto?</p>
+              <p className="text-white text-sm font-semibold leading-tight">New to crypto?</p>
               <p className="text-[#8b8fa3] text-xs mt-0.5">We'll walk you through it, step by step</p>
             </div>
           </div>

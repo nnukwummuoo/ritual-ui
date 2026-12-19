@@ -220,17 +220,13 @@ useEffect(() => {
                 {/* Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
 
-               {/* Tag: only for verified creators / fans */}
+               {/* Tag: verified creators only */}
                 {story.user?.creator_verified && (
                   <div className="absolute top-2 left-2 rounded-full border border-[#f5c451]/30 bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-[#f5c451] backdrop-blur-md">
                     Creator
                   </div>
                 )}
-                {!story.user?.creator_verified && story.user?.fan_verified && (
-                  <div className="absolute top-2 left-2 rounded-full border border-[#2dd4bf]/30 bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-[#2dd4bf] backdrop-blur-md">
-                    Fan
-                  </div>
-                )}
+                
 
                 {/* Content */}
                 <div className="absolute bottom-0 left-0 right-0 p-3 text-white">

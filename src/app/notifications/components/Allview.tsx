@@ -8,7 +8,7 @@ import { getNotifications, markNotificationsSeen, getprofile } from "@/store/pro
 import { RootState, AppDispatch } from "@/store/store";
 import { useAuth } from "@/lib/context/auth-context";
 import PacmanLoader from "react-spinners/RingLoader";
-import { CheckCircle, XCircle, Clock, Star, Phone, Heart, Handshake, MessageCircle, ShoppingCart, Wallet, UserPlus, Eye, Bell, ArrowRight } from "lucide-react";
+import { CheckCircle, XCircle, Clock, Crown, Star, Phone, Heart, Handshake, MessageCircle, ShoppingCart, Wallet, UserPlus, Eye, Bell, ArrowRight } from "lucide-react";
 import GoldCoin from "@/app/message/_components/GoldCoin";
 import Link from "next/link";
 import Image from "next/image";
@@ -417,6 +417,10 @@ function NotificationIcon({
         />
       </div>
     );
+  }
+
+ if (/vip/i.test(title)) {
+    return <div className={`${bubble} bg-amber-400/10 ring-1 ring-amber-400/30`}><Crown className="text-amber-400 w-5 h-5 fill-current" /></div>;
   }
 
   switch (title) {

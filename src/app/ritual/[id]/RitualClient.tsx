@@ -63,7 +63,7 @@ const [creatorPhoto, setCreatorPhoto] = useState<string | null>(null);
   const [creatorUser, setCreatorUser] = useState<any>(null);
   const poster = story.user || creatorUser || {};
   const posterVerified = !!(poster.creator_verified || poster.fan_verified);
-  const posterTag = poster.creator_verified ? 'Creator' : poster.fan_verified ? 'Fan' : null;
+  const posterTag = poster.creator_verified ? 'Creator' : null;
 
   // ── Ritual music playback ────────────────────────────────────────────
   const musicRef = useRef<HTMLAudioElement | null>(null);
@@ -416,11 +416,7 @@ const handleLike = async (e: React.MouseEvent) => {
           Creator
         </span>
       )}
-      {posterTag === 'Fan' && (
-        <span className="rounded-full border border-[#2dd4bf]/30 bg-black/50 px-2 py-0.5 text-[9px] font-semibold text-[#2dd4bf] backdrop-blur-md">
-          Fan
-        </span>
-      )}
+     
     </motion.div>
   )}
 
