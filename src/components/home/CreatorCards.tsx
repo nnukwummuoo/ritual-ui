@@ -99,15 +99,15 @@ const CreatorCard: React.FC<CreatorCardProps> = ({
         )}
 
       {/* VIP Badge — resized down and pinned to the corner instead of overlapping the online pill */}
-        {isVip && (
-          <div className="absolute top-1 right-1">
+       {isVip && (
+          <div className={`absolute right-1 transition-all duration-300 ${isNew ? "bottom-1" : "top-1"}`}>
             <VIPBadge size="lg" isVip={isVip} vipEndDate={vipEndDate} />
           </div>
         )}
 
         {/* "New" badge — server-computed, permanent, same source as the /creators page */}
         {isNew && (
-          <div className={`absolute top-1 ${isVip ? "right-14" : "right-1"}`}>
+          <div className="absolute top-1 right-1">
             <span className="px-2 py-0.5 text-[10px] font-bold text-white bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] rounded-full shadow-[0_2px_8px_-2px_rgba(108,99,255,0.6)]">
               New
             </span>

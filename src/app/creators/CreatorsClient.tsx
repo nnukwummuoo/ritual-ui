@@ -655,9 +655,13 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
           <li key={value.creator_portfolio_id || Math.random().toString(36)} className="relative">
             <CreatorCard {...value} />
             {/* VIP Badge - positioned at page level on top of verified creators */}
-            {value.isVip && (
-              <div className="absolute top-2 left-12 ">
-                <VIPBadge size="xl" isVip={value.isVip} vipEndDate={value.vipEndDate} />
+          {value.isVip && (
+              <div
+                className={`pointer-events-none absolute right-1 transition-all duration-300 ${
+                  value.isNew ? "bottom-1" : "top-1"
+                }`}
+              >
+                <VIPBadge size="lg" isVip={value.isVip} vipEndDate={value.vipEndDate} />
               </div>
             )}
           </li>
