@@ -485,6 +485,9 @@ const TermsAndConditions = () => {
         <p className="mb-6">
           VIP does not affect creator rankings. Rankings cannot be bought, and there is no paid boost, advertising or paid placement on Mmeko. VIP also does not guarantee that a creator will accept a booking request.
         </p>
+      <p className="mb-6">
+          VIP can only be paid for with Gold you have purchased and hold in your account balance. Creator earnings cannot be used to pay for VIP. Creator earnings are converted to USD and paid out to your USDT or USDC wallet when you request a payout.
+        </p>
         <p className="mb-6">
           VIP fees for a period that has already started are not refundable.
         </p>

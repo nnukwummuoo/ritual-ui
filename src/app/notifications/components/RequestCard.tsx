@@ -337,6 +337,38 @@ const formatTimer = (seconds: number) => {
   const [viewerCanSeeReviews, setViewerCanSeeReviews] = useState(false);
   const [showVipLock, setShowVipLock] = useState(false);
 
+  const [showFanReviews, setShowFanReviews] = useState(false);
+  const [showFanReviewsLock, setShowFanReviewsLock] = useState(false);
+  const [fanReviews, setFanReviews] = useState<any[]>([]);
+  const [fanReviewsLoading, setFanReviewsLoading] = useState(false);
+  const [fanReviewsError, setFanReviewsError] = useState("");
+
+  const handleOpenFanReviews = async () => {
+    if (!viewerCanSeeReviews) {
+      setShowFanReviewsLock(true);
+      return;
+    }
+    setShowFanReviews(true);
+    setFanReviewsLoading(true);
+    setFanReviewsError("");
+    try {
+      const r = await fetch(`${API_BASE}/review/user/${userid}/creator-to-fan`, {
+        headers: { Authorization: `Bearer ${getAuthToken()}` },
+      });
+      const j = await r.json();
+      if (j?.locked) {
+        setShowFanReviews(false);
+        setShowFanReviewsLock(true);
+        return;
+      }
+      setFanReviews(Array.isArray(j?.ratings) ? j.ratings : []);
+    } catch {
+      setFanReviewsError("Couldn't load reviews. Please try again.");
+    } finally {
+      setFanReviewsLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (!currentUserId) { setViewerCanSeeReviews(false); return; }
     let cancelled = false;
@@ -1565,10 +1597,131 @@ const getAuthToken = (): string => {
                   </>
                 )}
               </div>
+          {type === "creator" && (
+                <button
+                  type="button"
+                  onClick={handleOpenFanReviews}
+                  className="w-full rounded-xl border border-amber-400/25 bg-amber-400/[0.06] px-4 py-3 text-[13.5px] font-bold text-amber-300 transition-colors hover:bg-amber-400/10"
+                >
+                  ⭐ Reviews
+                </button>
+              )}
             </>
           )}
         </div>
       </div>
+
+      {/* Fan reviews pop-up (VIP) */}
+      {showFanReviews && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+          onClick={() => setShowFanReviews(false)}
+        >
+          <div
+            className="flex max-h-[85vh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-white/10 bg-[#0d1220] shadow-2xl sm:rounded-3xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {(() => {
+              const count = fanReviews.length;
+              const avg = count ? fanReviews.reduce((s, r) => s + (Number(r.rating) || 0), 0) / count : 0;
+              const who = firstNameOnly || "This fan";
+              return (
+                <>
+                  <div className="relative bg-gradient-to-b from-amber-400/10 to-transparent px-6 pb-4 pt-6 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowFanReviews(false)}
+                      aria-label="Close"
+                      className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-slate-400 hover:text-white"
+                    >
+                      ✕
+                    </button>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">What creators say about</p>
+                    <h2 className="mt-1 text-xl font-extrabold text-white">{who}</h2>
+                    {!fanReviewsLoading && !fanReviewsError && count > 0 && (
+                      <div className="mt-3 flex items-center justify-center gap-2">
+                        <span className="text-3xl font-extrabold text-amber-300">{avg.toFixed(1)}</span>
+                        <span className="text-lg text-amber-300">★</span>
+                        <span className="text-[13px] text-slate-400">
+                          · {count} {count === 1 ? "review" : "reviews"}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex-1 overflow-y-auto px-5 pb-6">
+                    {fanReviewsLoading ? (
+                      <p className="py-10 text-center text-sm text-slate-400">Loading reviews…</p>
+                    ) : fanReviewsError ? (
+                      <p className="py-10 text-center text-sm text-rose-300">{fanReviewsError}</p>
+                    ) : count < 1 ? (
+                      <div className="py-10 text-center">
+                        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-400/10 text-2xl">🌱</div>
+                        <p className="text-lg font-extrabold text-white">New to booking</p>
+                        <p className="mt-1 text-[13px] text-slate-400">No creator has reviewed {who} yet.</p>
+                      </div>
+                    ) : (
+                      <ul className="space-y-3">
+                        {fanReviews.map((r: any) => (
+                          <li key={r._id} className="rounded-2xl border border-white/[0.07] bg-white/[0.03] p-4">
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="text-[15px] tracking-wider text-amber-300">
+                                {"★".repeat(Math.round(Number(r.rating) || 0))}
+                                <span className="text-slate-600">{"★".repeat(5 - Math.round(Number(r.rating) || 0))}</span>
+                              </span>
+                              <span className="text-[11px] text-slate-500">
+                                {r.createdAt ? new Date(r.createdAt).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : ""}
+                              </span>
+                            </div>
+                            {r.feedback && <p className="mt-2 text-[13.5px] leading-relaxed text-slate-300">{r.feedback}</p>}
+                            <p className="mt-2 text-[11px] font-semibold text-slate-500">
+                              {(r.creatorName || "A creator").split(" ")[0]}
+                              {r.hostType ? ` · ${r.hostType}` : ""}
+                            </p>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
+
+      {/* Upgrade pop-up for non-VIP creators */}
+      {showFanReviewsLock && (
+        <div
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          onClick={() => setShowFanReviewsLock(false)}
+        >
+          <div
+            className="w-full max-w-sm overflow-hidden rounded-3xl border border-amber-400/20 bg-[#0d1220] p-6 text-center shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#ec4899] text-2xl">🔒</div>
+            <h2 className="text-lg font-extrabold text-white">Reviews are a VIP perk</h2>
+            <p className="mt-2 text-[13.5px] leading-relaxed text-slate-400">
+              See what other creators say about a fan before you accept. Upgrade to VIP to unlock fan reviews.
+            </p>
+            <button
+              type="button"
+              onClick={() => { setShowFanReviewsLock(false); router.push("/vip/creator"); }}
+              className="mt-5 w-full rounded-xl bg-gradient-to-r from-[#f59e0b] to-[#ec4899] py-3 text-sm font-extrabold text-white hover:brightness-110"
+            >
+              Upgrade to VIP
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowFanReviewsLock(false)}
+              className="mt-2 w-full py-2 text-[13px] font-semibold text-slate-500 hover:text-slate-300"
+            >
+              Not now
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Details Modal */}
       {showDetails && (

@@ -612,6 +612,11 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           answer:
             "Tap Upgrade Account in the side menu. Verified creators see the creator VIP page.",
         },
+        {
+          question: "Can I pay for VIP with the Gold I earn?",
+          answer:
+            "No. VIP is paid from your purchased Gold balance, not from your earnings. Your earnings are converted to USD automatically and paid out to your USDT or USDC wallet when you request a payout. If you want VIP, add Gold to your balance first.",
+        },
       ],
     },
     {

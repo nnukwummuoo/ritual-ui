@@ -410,7 +410,7 @@ const handleLike = async (e: React.MouseEvent) => {
         {posterVerified && <BadgeCheck size={13} fill="#6c63ff" className="text-white shrink-0" />}
       </span>
 
-      {/* creator / fan tag */}
+      {/* creator tag */}
       {posterTag === 'Creator' && (
         <span className="rounded-full border border-[#f5c451]/30 bg-black/50 px-2 py-0.5 text-[9px] font-semibold text-[#f5c451] backdrop-blur-md">
           Creator

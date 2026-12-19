@@ -304,6 +304,10 @@ const CreatorVIPPage = () => {
           )}
         </div>
 
+        <p className="text-center text-[12.5px] leading-relaxed text-slate-400">
+          VIP is paid from your purchased Gold balance, not your earnings. Your earnings are converted to USD and paid out to your USDT or USDC wallet when you request a payout.
+        </p>
+
         <p className="text-center text-xs text-slate-500">
           Looking for the fan perks?{" "}
           <button onClick={() => router.push("/vip")} className="font-semibold text-[#a89cff] hover:underline">
