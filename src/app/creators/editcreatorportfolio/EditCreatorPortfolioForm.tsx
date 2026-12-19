@@ -937,7 +937,7 @@ if (matched?.isoCode && creator.state) {
         <div className="fg" style={{ marginBottom: 24 }}>
           {!canAddTour && (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 12, padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(251,191,36,.25)", background: "rgba(251,191,36,.1)", color: "#fde68a", fontSize: 12.5 }}>
-              <span><b style={{ marginRight: 6, padding: "2px 6px", borderRadius: 4, background: "rgba(251,191,36,.2)", fontSize: 10, letterSpacing: ".08em" }}>👑 VIP</b>Schedule Tour is a VIP feature. You can still remove tours you already have.</span>
+              <span><b style={{ marginRight: 6, padding: "2px 6px", borderRadius: 4, background: "rgba(251,191,36,.2)", fontSize: 10, letterSpacing: ".08em" }}>👑 VIP</b>Upgrade to VIP to schedule tours and reach fans in new cities.</span>
               <button type="button" onClick={() => router.push(vipPath)} style={{ flexShrink: 0, fontWeight: 700, color: "#fcd34d", background: "none", border: "none", textDecoration: "underline", cursor: "pointer" }}>Upgrade</button>
             </div>
           )}
