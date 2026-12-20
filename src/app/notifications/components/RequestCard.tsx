@@ -17,6 +17,7 @@ import { RootState } from "@/store/store";
 import { URL as API_BASE } from "@/api/config";
 import { BadgeCheck } from 'lucide-react';
 import { useVipPath } from '@/hooks/useVipPath';
+import { createPortal } from "react-dom";
 
 const cardStates = {
   request: "Request sent",
@@ -1611,6 +1612,7 @@ const getAuthToken = (): string => {
         </div>
       </div>
 
+     {typeof document !== "undefined" && createPortal(<>
       {/* Fan reviews pop-up (VIP) */}
       {showFanReviews && (
         <div
@@ -1722,6 +1724,8 @@ const getAuthToken = (): string => {
           </div>
         </div>
       )}
+
+      </>, document.body)}
 
       {/* Details Modal */}
       {showDetails && (
@@ -2052,7 +2056,7 @@ const formatTimer = (seconds: number) => {
 
   if (!details) {
     return (
-      <div className="fixed inset-0 z-[9999] bg-[#070a13] overflow-y-auto flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-[10050] bg-[#070a13] overflow-y-auto flex items-center justify-center p-4">
         <div className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#0d1220] p-6 shadow-2xl">
           <h2 className="text-lg font-bold text-white mb-2">{getDetailsTitle(hosttype || "Fan Meet")}</h2>
           {bookingRef && <p className="text-xs font-mono text-slate-500 mb-3">Booking ID: {bookingRef}</p>}
@@ -2120,7 +2124,7 @@ const formatTimer = (seconds: number) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-[#070a13] overflow-y-auto text-slate-200">
+    <div className="fixed inset-0 z-[10050] bg-[#070a13] overflow-y-auto text-slate-200">
       {/* ── Top bar ─────────────────────────────────────────────── */}
       <div className="sticky top-0 z-20 border-b border-white/[0.06] bg-[#070a13]/85 backdrop-blur-xl">
         <div className="mx-auto max-w-2xl px-4 h-14 flex items-center justify-between">

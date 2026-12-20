@@ -215,7 +215,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
     setSuggestions(Array.from(new Set(found)));
   };
 
-  const sortOptions = ["New Creators", "Most Views", "Most Request"];
+  const sortOptions = ["New Creators", "Most Booked", "Fastest Replies", "Online Now"];
   const genderOptions = [
     { label: "Women", value: "Female" },
     { label: "Men", value: "Male" },

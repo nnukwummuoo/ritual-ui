@@ -23,6 +23,8 @@ export interface CreatorCardProps {
    state?: string;
   city?: string;
   tours?: any[];
+  rankScore?: number;
+  rankStats?: { completed?: number; responsiveness?: number; replySample?: number };
   interest: string[];
   amount: number;
   creator_portfolio_id: string;

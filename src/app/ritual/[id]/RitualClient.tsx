@@ -13,6 +13,10 @@ import type { RootState } from '@/store/store';
 import CommentModal from '@/components/CommentModal';
 import VIPBadge from '@/components/VIPBadge';
 import { BadgeCheck } from 'lucide-react';
+import GoldCoin from '@/app/message/_components/GoldCoin';
+import SendGoldModal from '@/app/message/_components/SendGoldModal';
+import { createPortal } from 'react-dom';
+import { URL as API_URL } from '@/api/config';
 
 interface Panel { panel_number: number; text: string; imageUrl: string | null; }
 interface Story {
@@ -20,11 +24,126 @@ interface Story {
   _id: string; story_number: number; title: string; emotional_core: string;
   panels: Panel[]; coverImage: string | null; views: number; likes: number;
   likedBy?: string[];
+   goldTotal?: number;
   comments?: Array<{ userId: string; username: string; text: string; createdAt: string; }>;
   createdAt: string;
   isCreatorRitual?: boolean;
   song?: string | null;
   user?: any;
+}
+
+// ── Gifter avatar (anonymous gets a generic silhouette) ──────────────────────
+function GifterAvatar({ g, size }: { g: any; size: number }) {
+  const showPhoto = !g.anonymous && g.photolink;
+  return (
+    <span
+      className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-slate-700 to-slate-900"
+      style={{ width: size, height: size }}
+    >
+      {showPhoto ? (
+        <img
+          src={getImageSource(g.photolink, 'profile').src}
+          alt={g.name}
+          className="h-full w-full object-cover"
+          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+        />
+      ) : (
+        <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="#94a3b8">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+// ── Everyone who gifted this ritual ──────────────────────────────────────────
+function GiftersModal({
+  open, onClose, gifters, isOwner, onGo,
+}: { open: boolean; onClose: () => void; gifters: any[]; isOwner: boolean; onGo: (userid: string) => void }) {
+  if (!open || typeof document === 'undefined') return null;
+  return createPortal(
+    <div
+      className="fixed inset-0 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
+      style={{ zIndex: 10050 }}
+      onClick={onClose}
+    >
+      <div
+        className="relative flex max-h-[80vh] w-full max-w-sm flex-col overflow-hidden rounded-t-3xl border border-amber-400/25 bg-[#0d1220] shadow-2xl sm:rounded-3xl"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="pointer-events-none absolute -top-16 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-amber-400/15 blur-3xl" />
+        <div className="relative flex items-center gap-3 px-5 pb-3 pt-5">
+          <GoldCoin size={34} />
+          <div className="min-w-0 flex-1">
+            <h3 className="text-base font-bold text-white">Gold gifters</h3>
+            <p className="text-xs text-slate-400">{gifters.length} {gifters.length === 1 ? 'person' : 'people'} supported this ritual</p>
+          </div>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-slate-400 hover:text-white"
+          >
+            ✕
+          </button>
+        </div>
+
+        <ul className="relative flex-1 space-y-1 overflow-y-auto px-3 pb-5">
+          {gifters.map((g, i) => {
+            const clickable = !g.anonymous && g.userid;
+            return (
+              <li key={`${g.userid || 'anon'}-${i}`}>
+                <button
+                  type="button"
+                  disabled={!clickable}
+                  onClick={() => clickable && onGo(g.userid)}
+                  className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition ${clickable ? 'hover:bg-white/[0.05]' : 'cursor-default'}`}
+                >
+                  <span className="w-5 text-center text-[12px] font-bold text-slate-500">{i + 1}</span>
+                  <span className="relative">
+                    <GifterAvatar g={g} size={44} />
+                    {!g.anonymous && g.isVip && (
+                      <VIPBadge size="sm" isVip={true} vipEndDate={g.vipEndDate || undefined} />
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-white">{g.name}</span>
+                  {isOwner && typeof g.amount === 'number' && (
+                    <span className="flex items-center gap-1 text-[13px] font-bold text-amber-300">
+                      <GoldCoin size={16} /> {g.amount.toLocaleString()}
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+// ── Sleek round action button used in the right rail ──────────────────────────
+function RailBtn({
+  onClick, label, children, gold = false,
+}: { onClick: (e: React.MouseEvent) => void; label?: string; children: React.ReactNode; gold?: boolean }) {
+  return (
+    <motion.button whileTap={{ scale: 0.88 }} onClick={onClick} aria-label={label} className="group flex flex-col items-center gap-1">
+      <span
+        className={`flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-xl transition-all duration-200 group-hover:scale-105 ${
+          gold
+            ? 'border-amber-400/40 bg-gradient-to-br from-amber-400/25 to-amber-600/10 shadow-[0_0_18px_rgba(251,191,36,0.3)]'
+            : 'border-white/15 bg-black/35 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7)] group-hover:bg-white/15'
+        }`}
+      >
+        {children}
+      </span>
+      {label !== undefined && (
+        <span className="text-[11px] font-semibold tracking-wide text-white/90 drop-shadow">{label}</span>
+      )}
+    </motion.button>
+  );
 }
 
 // ── Per-ritual state (panel index + like count) ───────────────────────────────
@@ -50,6 +169,35 @@ function RitualRow({
   username: string; 
 }) {
   const [panelIndex, setPanelIndex] = useState(0);
+  const [showGold, setShowGold] = useState(false);
+  const [goldTotal, setGoldTotal] = useState(story.goldTotal || 0);
+  const [gifters, setGifters] = useState<any[]>([]);
+  const [giftersOwner, setGiftersOwner] = useState(false);
+  const [showGifters, setShowGifters] = useState(false);
+
+  const loadGifters = () => {
+    let token = '';
+    try {
+      const d = JSON.parse(localStorage.getItem('login') || '{}');
+      token = d?.accesstoken || d?.user?.accesstoken || '';
+    } catch {}
+    axios
+      .get(`${API_URL}/api/ritual-gold/gifters/${story._id}`, token ? { headers: { Authorization: `Bearer ${token}` } } : undefined)
+      .then((res) => {
+        setGifters(Array.isArray(res.data?.gifters) ? res.data.gifters : []);
+        setGiftersOwner(res.data?.isOwner === true);
+      })
+      .catch(() => {});
+  };
+
+  useEffect(() => {
+    if (isActive) loadGifters();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isActive, story._id]);
+  const fmtGold = (n: number) =>
+    n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`
+    : n >= 1_000 ? `${(n / 1_000).toFixed(1).replace(/\.0$/, '')}K`
+    : String(n);
   const [likeCount, setLikeCount]   = useState(story.likes || 0);
   const trackRef   = useRef<HTMLDivElement>(null);
   const touchStartX = useRef(0);
@@ -225,6 +373,18 @@ const handleLike = async (e: React.MouseEvent) => {
 
 
 
+      {/* PROGRESS SEGMENTS */}
+      {isActive && story.panels.length > 1 && (
+        <div className="pointer-events-none absolute left-4 right-4 top-[88px] z-20 mx-auto flex max-w-2xl gap-1">
+          {story.panels.map((p, i) => (
+            <span
+              key={p.panel_number}
+              className={`h-[3px] flex-1 rounded-full transition-all duration-300 ${i <= panelIndex ? 'bg-white' : 'bg-white/25'}`}
+            />
+          ))}
+        </div>
+      )}
+
       {/* HORIZONTAL PANELS */}
      <div
   ref={trackRef}
@@ -263,17 +423,13 @@ const handleLike = async (e: React.MouseEvent) => {
                     e.currentTarget.src = 'https://images.unsplash.com/photo-1469122312224-c5846569af2c?q=80&w=2000&auto=format&fit=crop';
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-black/60" />
               </div>
             ) : (
               <div className="absolute inset-0 z-0 bg-gradient-to-br from-purple-900/20 to-pink-900/20" />
             )}
 
-            <div className="absolute top-28 left-1/2 -translate-x-1/2 z-10">
-              <span className="px-3 py-1.5 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-xs font-medium">
-                Scene {panel.panel_number} / {story.panels.length}
-              </span>
-            </div>
+           
 
             <div className="relative z-10 h-full flex flex-col justify-end pb-36 px-6 text-center max-w-2xl mx-auto w-full">
               <motion.p
@@ -281,7 +437,7 @@ const handleLike = async (e: React.MouseEvent) => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: index === panelIndex ? 1 : 0.4, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="text-lg md:text-xl lg:text-2xl leading-relaxed drop-shadow-2xl"
+                className="text-[1.15rem] md:text-2xl font-medium leading-[1.55] tracking-[0.005em] text-white/95 drop-shadow-[0_2px_14px_rgba(0,0,0,0.65)]"
               >
                 {panel.text}
               </motion.p>
@@ -376,110 +532,124 @@ const handleLike = async (e: React.MouseEvent) => {
         ))}
       </div>
 
-      {/* ACTION BAR — right side */}
-<div className="absolute right-4 md:right-6 bottom-48 md:bottom-1/3 z-20 flex flex-col gap-6">
-        {/* CREATOR AVATAR — now inside action bar */}
-  {isActive && (
-    <motion.div
-      className="flex flex-col items-center gap-1 cursor-pointer"
-      onClick={(e) => { e.stopPropagation(); router.push(`/${story.userId}`); }}
-    >
-      <div className="relative w-12 h-12 rounded-full p-[2px]"
-        style={{ background: 'linear-gradient(135deg,#6c63ff,#9b59f5)' }}>
-        <div className="w-full h-full rounded-full overflow-hidden bg-black">
-          {(creatorPhoto || poster.photolink) ? (
-            <img
-              src={getImageSource(creatorPhoto || poster.photolink, 'profile').src}
-              alt="Creator"
-              className="w-full h-full object-cover"
-              onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center text-white text-sm font-bold"
-              style={{ background: 'linear-gradient(135deg,#1a0830,#0a0418)' }}>
-              {creatorName?.[0]?.toUpperCase() || story.title?.[0]?.toUpperCase() || '?'}
-            </div>
-          )}
-        </div>
-        <VIPBadge size="md" className="absolute -top-2 -right-2 z-10" isVip={!!poster.isVip} vipEndDate={poster.vipEndDate || undefined} />
-      </div>
-
-      {/* name + verified badge */}
-      <span className="flex max-w-[84px] items-center justify-center gap-0.5 text-white text-[11px] font-semibold leading-tight drop-shadow">
-        <span className="truncate">{poster.username || 'Profile'}</span>
-        {posterVerified && <BadgeCheck size={13} fill="#6c63ff" className="text-white shrink-0" />}
-      </span>
-
-      {/* creator tag */}
-      {posterTag === 'Creator' && (
-        <span className="rounded-full border border-[#f5c451]/30 bg-black/50 px-2 py-0.5 text-[9px] font-semibold text-[#f5c451] backdrop-blur-md">
-          Creator
-        </span>
-      )}
-     
-    </motion.div>
-  )}
-
-        <motion.button whileTap={{ scale: 0.9 }} onClick={handleLike} className="flex flex-col items-center gap-1">
-    <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
-       {localLiked ? (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-        <defs>
-            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#6c63ff" />
-                <stop offset="100%" stopColor="#9b59f5" />
-            </linearGradient>
-        </defs>
-        <path
-            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-            fill="url(#heartGrad)"
-        />
-    </svg>
-) : (
-    <IoHeartOutline className="w-6 h-6 text-white" />
-)}
-    </div>
-    <span className="text-xs text-white">{likeCount}</span>
-</motion.button>
-
-        <motion.button whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); onComment(story); }} className="flex flex-col items-center gap-1">
-          <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
-            <IoChatbubbleOutline className="w-6 h-6 text-white" />
-          </div>
-          <span className="text-xs text-white">{commentCounts.get(story._id) || story.comments?.length || 0}</span>
-        </motion.button>
-
-        <motion.button whileTap={{ scale: 0.9 }} onClick={(e) => { e.stopPropagation(); onMore(story); }} className="flex flex-col items-center gap-1">
-  <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
-    <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
-      <circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/>
-    </svg>
-  </div>
-</motion.button>
-
-{story.song && (
-          <motion.button
-            whileTap={{ scale: 0.9 }}
-            onClick={(e) => { e.stopPropagation(); setMuted(m => !m); }}
-            className="flex flex-col items-center gap-1"
+     {/* ACTION RAIL — right side */}
+      <div className="absolute right-3 md:right-6 bottom-24 md:bottom-1/4 z-20 flex flex-col items-center gap-3.5">
+        {isActive && (
+          <motion.div
+            className="flex cursor-pointer flex-col items-center gap-1"
+            onClick={(e) => { e.stopPropagation(); router.push(`/${story.userId}`); }}
           >
-            <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
-              {muted ? (
-                <IoVolumeMuteOutline className="w-6 h-6 text-white" />
-              ) : (
-                <IoVolumeHighOutline className="w-6 h-6 text-white" />
-              )}
+            <div className="relative h-12 w-12 rounded-full p-[2px]" style={{ background: 'linear-gradient(135deg,#6c63ff,#9b59f5)' }}>
+              <div className="h-full w-full overflow-hidden rounded-full bg-black">
+                {(creatorPhoto || poster.photolink) ? (
+                  <img
+                    src={getImageSource(creatorPhoto || poster.photolink, 'profile').src}
+                    alt="Creator"
+                    className="h-full w-full object-cover"
+                    onError={e => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-sm font-bold text-white"
+                    style={{ background: 'linear-gradient(135deg,#1a0830,#0a0418)' }}>
+                    {creatorName?.[0]?.toUpperCase() || story.title?.[0]?.toUpperCase() || '?'}
+                  </div>
+                )}
+              </div>
+              <VIPBadge size="md" className="absolute -top-2 -right-2 z-10" isVip={!!poster.isVip} vipEndDate={poster.vipEndDate || undefined} />
             </div>
-          </motion.button>
+            <span className="flex max-w-[84px] items-center justify-center gap-0.5 text-[11px] font-semibold leading-tight text-white drop-shadow">
+              <span className="truncate">{poster.username || 'Profile'}</span>
+              {posterVerified && <BadgeCheck size={13} fill="#6c63ff" className="shrink-0 text-white" />}
+            </span>
+            {posterTag === 'Creator' && (
+              <span className="rounded-full border border-[#f5c451]/30 bg-black/50 px-2 py-0.5 text-[9px] font-semibold text-[#f5c451] backdrop-blur-md">
+                Creator
+              </span>
+            )}
+          </motion.div>
         )}
 
-        <motion.button whileTap={{ scale: 0.9 }} onClick={handleShare} className="flex flex-col items-center gap-1">
-          <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center">
-            <IoShareSocialOutline className="w-6 h-6 text-white" />
-          </div>
-          <span className="text-xs text-white">Share</span>
-        </motion.button>
+        <RailBtn onClick={handleLike} label={String(likeCount)}>
+          {localLiked ? (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#6c63ff" />
+                  <stop offset="100%" stopColor="#9b59f5" />
+                </linearGradient>
+              </defs>
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#heartGrad)" />
+            </svg>
+          ) : (
+            <IoHeartOutline className="h-[22px] w-[22px] text-white" />
+          )}
+        </RailBtn>
+
+        <RailBtn onClick={(e) => { e.stopPropagation(); onComment(story); }} label={String(commentCounts.get(story._id) || story.comments?.length || 0)}>
+          <IoChatbubbleOutline className="h-[22px] w-[22px] text-white" />
+        </RailBtn>
+
+       <div className="flex flex-col items-center gap-1.5">
+          <RailBtn gold label={goldTotal > 0 ? fmtGold(goldTotal) : 'Gold'} onClick={(e) => { e.stopPropagation(); setShowGold(true); }}>
+            <GoldCoin size={26} />
+          </RailBtn>
+          {gifters.length > 0 && (
+            <button
+              type="button"
+              aria-label="See who gifted Gold"
+              onClick={(e) => { e.stopPropagation(); setShowGifters(true); }}
+              className="flex items-center rounded-full bg-black/35 px-1.5 py-1 backdrop-blur-xl"
+            >
+              {gifters.slice(0, 3).map((g, i) => (
+                <span
+                  key={`${g.userid || 'anon'}-${i}`}
+                  className={`rounded-full border-2 border-[#0b0f1c] ring-1 ring-amber-400/50 ${i > 0 ? '-ml-2' : ''}`}
+                  style={{ zIndex: 3 - i }}
+                >
+                  <GifterAvatar g={g} size={22} />
+                </span>
+              ))}
+            </button>
+          )}
+        </div>
+
+        <RailBtn onClick={handleShare} label="Share">
+          <IoShareSocialOutline className="h-[22px] w-[22px] text-white" />
+        </RailBtn>
+
+        {story.song && (
+          <RailBtn onClick={(e) => { e.stopPropagation(); setMuted(m => !m); }} label={muted ? 'Muted' : 'Sound'}>
+            {muted ? <IoVolumeMuteOutline className="h-[22px] w-[22px] text-white" /> : <IoVolumeHighOutline className="h-[22px] w-[22px] text-white" />}
+          </RailBtn>
+        )}
+
+        <RailBtn onClick={(e) => { e.stopPropagation(); onMore(story); }}>
+          <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" />
+          </svg>
+        </RailBtn>
       </div>
+
+      <SendGoldModal
+        open={showGold}
+        onClose={() => setShowGold(false)}
+        mode="ritual"
+        ritualId={story._id}
+        toid={story.userId || ''}
+        toName={creatorUser?.firstname || creatorName || poster.username || 'this creator'}
+     onSent={(m: any) => {
+          setGoldTotal((t) => (typeof m?.goldTotal === 'number' ? m.goldTotal : t + (m?.amount || 0)));
+          loadGifters();
+        }}
+      />
+
+      <GiftersModal
+        open={showGifters}
+        onClose={() => setShowGifters(false)}
+        gifters={gifters}
+        isOwner={giftersOwner}
+        onGo={(id) => { setShowGifters(false); router.push(`/${id}`); }}
+      />
     </div>
   );
 }
@@ -550,6 +720,7 @@ let creatorRituals: Story[] = creatorRes[0].status === 'fulfilled'
       views: r.views || 0,
       likes: r.likes || 0,
       likedBy: r.likedBy || [],
+      goldTotal: r.goldTotal || 0,
       comments: r.comments || [],
       createdAt: r.createdAt,
       isCreatorRitual: true,
@@ -581,6 +752,7 @@ if (!foundInFeed) {
         views: r.views || 0,
         likes: r.likes || 0,
         likedBy: r.likedBy || [],
+        goldTotal: r.goldTotal || 0,
         comments: r.comments || [],
         createdAt: r.createdAt,
         isCreatorRitual: true,
@@ -722,26 +894,32 @@ setStories(all);
   return (
     <div className="h-screen bg-black text-white overflow-hidden relative">
 
-      {/* FIXED HEADER */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/80 to-transparent backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-<button onClick={() => router.push('/ritual?view=grid')} aria-label="Grid view">
-            <FaThLarge className="w-8 h-8 text-gray-400" />
+     {/* FIXED HEADER */}
+      <div className="fixed left-0 right-0 top-0 z-50 bg-gradient-to-b from-black/85 via-black/40 to-transparent">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 pb-6 pt-4">
+          <button
+            onClick={() => router.push('/ritual?view=grid')}
+            aria-label="All rituals"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/35 backdrop-blur-xl transition hover:bg-white/15 active:scale-95"
+          >
+            <FaThLarge className="h-[17px] w-[17px] text-white" />
           </button>
-          <div className="flex-1 mx-4 text-center">
-            <h1 className="text-lg font-bold line-clamp-1">
-              {activeStory?.title || 'Rituals'}
-            </h1>
+          <div className="mx-4 min-w-0 flex-1 text-center">
+            <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#a89cff]">Rituals</p>
+            <h1 className="mt-0.5 line-clamp-1 text-[15px] font-bold text-white">{activeStory?.title || 'Rituals'}</h1>
             {activeStory && activeStory.story_number > 0 && (
-              <p className="text-sm text-gray-400">Episode {activeStory.story_number}</p>
+              <p className="text-xs text-gray-400">Episode {activeStory.story_number}</p>
             )}
           </div>
-          <button onClick={() => router.push('/')} aria-label="Home">
-            <IoHome className="w-8 h-8 text-gray-400" />
+          <button
+            onClick={() => router.push('/')}
+            aria-label="Home"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/35 backdrop-blur-xl transition hover:bg-white/15 active:scale-95"
+          >
+            <IoHome className="h-[18px] w-[18px] text-white" />
           </button>
         </div>
       </div>
-
       {/* VERTICAL SNAP CONTAINER — one full-screen row per ritual */}
      <div
   ref={verticalRef}

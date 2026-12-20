@@ -106,6 +106,36 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
     setNameSearchQuery("");
   };
 
+  // ── Remember the filters (and host-type tab) until the user clears them ──
+  const FILTER_STORAGE_KEY = "mmeko_creators_filters_v1";
+  const [filtersLoaded, setFiltersLoaded] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(FILTER_STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved?.filterState) {
+          setFilterState((prev) => ({ ...prev, ...saved.filterState }));
+          setGenderSearchQuery(saved.filterState.gender ?? null);
+          setNameSearchQuery(saved.filterState.searchQuery ?? "");
+        }
+        if (saved?.categoryButton) {
+          setCategoryButton(saved.categoryButton);
+          setHosttypeSearchQuery(saved.categoryButton === "All" ? "" : saved.categoryButton);
+        }
+      }
+    } catch {}
+    setFiltersLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!filtersLoaded) return;
+    try {
+      localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({ filterState, categoryButton }));
+    } catch {}
+  }, [filterState, categoryButton, filtersLoaded]);
+
   const toggleFullPageModal = () => setModalOpen(!isModalOpen);
 
   const filteredCountries = displayedCountries.filter((country) =>
@@ -313,6 +343,8 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
       isFollowing: m.isFollowing || m.following || m.followingUser || m.is_following || m.following_status || m.followedBy || m.followed_by || false,
       // "New" badge — permanent, server-computed, tied to first-ever portfolio
       isNew: m.isNew || false,
+      rankScore: Number(m.rankScore || 0),
+      rankStats: m.rankStats || {},
     };
 
     return cardData;
@@ -457,7 +489,16 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
         matchesSearch = creatorName.includes(activeSearchQuery.toLowerCase());
       }
 
-      return matchesCategory && matchesRegion && matchesGender && matchesAge && matchesSearch;
+      const sortBy = filterState.sortBy;
+      const stats: any = (creator as any).rankStats || {};
+      const matchesSort =
+        sortBy === "New Creators" ? creator.isNew === true
+        : sortBy === "Most Booked" ? (stats.completed || 0) > 0
+        : sortBy === "Fastest Replies" ? (stats.replySample || 0) >= 5
+        : sortBy === "Online Now" ? creator.isOnline === true
+        : true;
+
+      return matchesCategory && matchesRegion && matchesGender && matchesAge && matchesSearch && matchesSort;
     });
   }, [list, categoryButton, filterState, regionFilter, genderSearchQuery, nameSearchQuery]);
 
@@ -475,31 +516,26 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
       const sortByOption = filterState.sortBy || "";
 
       switch (sortByOption) {
-        case "Most Views":
-          // Sort by views (highest first)
-          const viewsA = a.views || 0;
-          const viewsB = b.views || 0;
-          return viewsB - viewsA;
+        case "Most Booked": {
+          const ca = (a as any).rankStats?.completed || 0;
+          const cb = (b as any).rankStats?.completed || 0;
+          return cb - ca || ((b as any).rankScore || 0) - ((a as any).rankScore || 0);
+        }
 
-        case "Most Request":
-          // For now, sort by views as a proxy for popularity/requests
-          // TODO: Replace with actual request count when available
-          const requestViewsA = a.views || 0;
-          const requestViewsB = b.views || 0;
-          // Secondary sort by creation date (newer first) to break ties
-          if (requestViewsA === requestViewsB) {
-            const requestDateA = new Date(a.createdAt || 0).getTime();
-            const requestDateB = new Date(b.createdAt || 0).getTime();
-            return requestDateB - requestDateA;
-          }
-          return requestViewsB - requestViewsA;
+        case "Fastest Replies": {
+          const ra = (a as any).rankStats?.responsiveness || 0;
+          const rb = (b as any).rankStats?.responsiveness || 0;
+          return rb - ra || ((b as any).rankScore || 0) - ((a as any).rankScore || 0);
+        }
 
-        case "New Creators":
-          // Sort by creation date (newest first)
+        case "Online Now":
+          return ((b as any).rankScore || 0) - ((a as any).rankScore || 0);
+
+        case "New Creators": {
           const defaultDateA = new Date(a.createdAt || 0).getTime();
           const defaultDateB = new Date(b.createdAt || 0).getTime();
           return defaultDateB - defaultDateA;
-
+        }
         default:
           // Default: Return as-is (preserves backend order)
           return 0;
@@ -721,11 +757,38 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
           </p>
         </header>
 
-        <CategoryButtonComponent
+<CategoryButtonComponent
           buttons={buttonData}
           selected={categoryButton}
           onButtonClick={handleCategorybutton}
         />
+
+        {(() => {
+          const labels = [
+            filterState.sortBy,
+            filterState.gender,
+            [filterState.city, filterState.state, filterState.country].filter(Boolean).join(", "),
+            filterState.ageMin !== null || filterState.ageMax !== null ? "Age range" : "",
+            filterState.searchQuery ? `"${filterState.searchQuery}"` : "",
+          ].filter(Boolean) as string[];
+          if (labels.length === 0) return null;
+          return (
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              {labels.map((l) => (
+                <span key={l} className="rounded-full border border-[#6c63ff]/30 bg-[#6c63ff]/10 px-3 py-1 text-[12px] font-semibold text-[#c9c4ff]">
+                  {l}
+                </span>
+              ))}
+              <button
+                type="button"
+                onClick={handleFilterClear}
+                className="rounded-full border border-white/10 px-3 py-1 text-[12px] font-semibold text-slate-400 hover:text-white"
+              >
+                Clear filters
+              </button>
+            </div>
+          );
+        })()}
 
         <div className="pt-2">
           {renderCreators()}

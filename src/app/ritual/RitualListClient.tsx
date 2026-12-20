@@ -166,33 +166,31 @@ useEffect(() => {
     <div className="h-screen bg-black text-white overflow-hidden relative">
 
       {/* Header */}
-      <div className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/90 to-transparent backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
+      <div className="fixed left-0 right-0 top-0 z-50 bg-gradient-to-b from-black/90 via-black/50 to-transparent">
+        <div className="mx-auto max-w-7xl px-4 pb-6 pt-5">
+          <div className="flex items-end justify-between gap-4">
             <div>
-              <h1 className="text-2xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent">
-                Daily Rituals
-              </h1>
-              <p className="text-gray-400 text-sm mt-0.5">Tap any ritual to start watching</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-[#a89cff]">Mmeko</p>
+              <h1 className="text-3xl font-extrabold leading-none tracking-tight text-white md:text-5xl">Daily Rituals</h1>
+              <p className="mt-2 text-sm text-slate-400">Fresh stories from creators. Tap one to watch.</p>
             </div>
-            {/* Start random button */}
             <button
               onClick={() => {
                 const story = stories[Math.floor(Math.random() * stories.length)];
                 const type = story.isCreatorRitual ? 'creator' : 'ai';
                 router.push(`/ritual/${story._id}?type=${type}`);
               }}
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 text-white text-sm font-semibold hover:opacity-90 transition-all"
+              className="flex shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_28px_-10px_rgba(108,99,255,0.9)] transition hover:brightness-110 active:scale-95"
             >
-              ▶ Watch
+              <span className="text-[11px]">▶</span> Watch
             </button>
           </div>
         </div>
       </div>
 
       {/* Grid */}
-      <div className="h-screen overflow-y-auto pt-24 pb-20 px-3 sm:px-4">
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4 max-w-7xl mx-auto">
+      <div className="h-screen overflow-y-auto pt-36 pb-28 px-3 sm:px-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 max-w-7xl mx-auto">
           {stories.map((story) => (
             <motion.div
               key={story._id}
@@ -200,7 +198,7 @@ useEffect(() => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35 }}
-              className="relative overflow-hidden rounded-xl cursor-pointer group"
+              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1220] shadow-[0_12px_32px_-16px_rgba(0,0,0,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20"
               onClick={() => handleStoryClick(story)}
             >
               <div className="relative aspect-[3/4] overflow-hidden">
@@ -218,7 +216,7 @@ useEffect(() => {
                 )}
 
                 {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-transparent" />
 
                {/* Tag: verified creators only */}
                 {story.user?.creator_verified && (
@@ -274,7 +272,7 @@ useEffect(() => {
           onClick={() => router.push('/')}
           aria-label="Home"
         >
-          <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-black/40 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-all hover:bg-white/15">
             <IoHome className="w-6 h-6" />
           </div>
         </motion.button>

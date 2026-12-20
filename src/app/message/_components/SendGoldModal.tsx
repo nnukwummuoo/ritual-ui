@@ -5,7 +5,7 @@ import axios from "axios";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
-import { X } from "lucide-react";
+import { X, Check } from "lucide-react";
 import { URL as API_URL } from "@/api/config";
 import GoldCoin from "./GoldCoin";
 
@@ -17,6 +17,8 @@ type Props = {
   toid: string;
   toName: string;
   onSent: (message: SentMessage) => void;
+  mode?: "chat" | "ritual";
+  ritualId?: string;
 };
 
 const QUICK = [10, 50, 100, 500];
@@ -32,17 +34,19 @@ const getToken = () => {
   return "";
 };
 
-export default function SendGoldModal({ open, onClose, toid, toName, onSent }: Props) {
+export default function SendGoldModal({ open, onClose, toid, toName, onSent, mode = "chat", ritualId }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [balance, setBalance] = useState(0);
   const [isCreator, setIsCreator] = useState(false);
   const [amount, setAmount] = useState("");
   const [sending, setSending] = useState(false);
+  const [anonymous, setAnonymous] = useState(false);
 
   useEffect(() => {
     if (!open) return;
     setAmount("");
+    setAnonymous(false);
     setSending(false);
     setLoading(true);
     let cancelled = false;
@@ -75,14 +79,14 @@ export default function SendGoldModal({ open, onClose, toid, toName, onSent }: P
     if (!canSend) return;
     setSending(true);
     try {
-      const res = await axios.post(
-        `${API_URL}/api/chat-gold/send`,
-        { toid, amount: value },
+const res = await axios.post(
+        mode === "ritual" ? `${API_URL}/api/ritual-gold/send` : `${API_URL}/api/chat-gold/send`,
+        mode === "ritual" ? { toid, amount: value, ritualId, anonymous } : { toid, amount: value },
         { headers: { Authorization: `Bearer ${getToken()}` } }
       );
       if (res.data?.ok) {
         toast.success(`${value} Gold sent to ${toName}`);
-        onSent(res.data.message);
+        onSent(mode === "ritual" ? ({ goldTotal: res.data.goldTotal, amount: value } as any) : res.data.message);
         onClose();
       }
     } catch (err: any) {
@@ -127,8 +131,9 @@ export default function SendGoldModal({ open, onClose, toid, toName, onSent }: P
             <>
               <h3 className="mt-4 text-lg font-bold text-white">Gold gifts come from fans</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                Only fans can send Gold in chat. If you&apos;d like to be tipped, ask your fan to send you some Gold.
-                It goes straight to your earnings.
+               {mode === "ritual"
+                  ? "Only fans can send Gold on rituals. When a fan loves your ritual, they can tip you right here, and it goes straight to your earnings."
+                  : "Only fans can send Gold in chat. If you'd like to be tipped, ask your fan to send you some Gold. It goes straight to your earnings."}
               </p>
               <button
                 onClick={onClose}
@@ -177,6 +182,28 @@ export default function SendGoldModal({ open, onClose, toid, toName, onSent }: P
                   ))}
                 </div>
               </div>
+
+              {mode === "ritual" && (
+                <button
+                  type="button"
+                  onClick={() => setAnonymous((a) => !a)}
+                  className="mt-4 flex w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-left transition hover:bg-white/[0.06]"
+                >
+                  <span
+                    className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition ${
+                      anonymous ? "border-amber-400 bg-amber-400 text-[#2a1800]" : "border-white/25"
+                    }`}
+                  >
+                    {anonymous && <Check size={14} strokeWidth={3} />}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[13px] font-semibold text-slate-200">Gift anonymously</span>
+                    {anonymous && (
+                      <span className="block text-[11px] text-slate-500">Your name and photo stay hidden.</span>
+                    )}
+                  </span>
+                </button>
+              )}
 
               {insufficient ? (
                 <div className="mt-5 w-full rounded-2xl border border-red-500/30 bg-red-500/10 p-4">
