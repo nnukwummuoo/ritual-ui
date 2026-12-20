@@ -190,6 +190,9 @@ const CreatorVIPPage = () => {
           <Perk title="Know your fans" text="Read the reviews creators have left on a fan before you accept." />
         </Section>
 
+        <Perk title="VIP filters" text="Sort creators by Most Booked and Fastest Replies." />
+          <Perk title="Change location any time" text="Free accounts can change country, state or city once every 30 days. VIP has no limit." />
+
         {/* ── Badge & presence ── */}
         <div className="grid md:grid-cols-2 gap-5">
           <Section title="Stand out" icon="🦁">
@@ -207,7 +210,7 @@ const CreatorVIPPage = () => {
         <Section title="Travel Mode" icon="✈️">
           <Perk
             title="Schedule tours"
-            text="Heading somewhere new? Put your tour on your portfolio so fans in that city know when you're coming."
+            text="Heading somewhere new? Put your tour on your portfolio so fans in that city know when you're coming. Old tour dates that have passed won&apos;t be seen by fans in that city."
           />
         </Section>
 

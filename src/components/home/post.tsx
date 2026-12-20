@@ -197,7 +197,12 @@ const [feedRituals, setFeedRituals] = React.useState<FeedRitual[]>([]);
         });
         const list = res?.data?.rituals;
         if (!cancelled && Array.isArray(list)) {
-          setFeedRituals(list.filter((r: FeedRitual) => r?.panels?.length && r?.user));
+          setFeedRituals(
+            list.filter(
+              (r: FeedRitual) =>
+                r?.panels?.length && r?.user && (!r.expiresAt || new Date(r.expiresAt).getTime() > Date.now())
+            )
+          );
         }
       } catch {
         /* rituals are optional, ignore */

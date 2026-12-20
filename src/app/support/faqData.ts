@@ -114,6 +114,62 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
       ],
     },
     {
+      icon: "🪙",
+      title: "Rituals & Gold Gifts",
+      items: [
+        {
+          question: "What are Rituals?",
+          answer:
+            "Rituals are short, swipeable visual stories that verified creators post. They show on the home feed and on the Rituals page for 30 days, then move to the creator's profile archive.",
+        },
+        {
+          question: "How do I tip Gold to a creator?",
+          answer:
+            "You can send Gold directly on a creator's Rituals to support their creative content and show appreciation. Tap the gold coin next to the like and comment buttons, choose an amount and send. The Gold comes from your purchased Gold balance.",
+        },
+        {
+          question: "Can I send Gold without anyone seeing my name?",
+          answer:
+            "Yes. Tick \"Gift anonymously\" before you send. Your name and photo are hidden from everyone, including the creator, and you show up as \"Anonymous gifter\".",
+        },
+        {
+          question: "Who can see who sent Gold on a Ritual?",
+          answer:
+            "Everyone can see the top gifters and the full list of gifters, with their photo and first name. Only the creator who posted the Ritual can see how much each person sent. Anonymous gifters never show their identity.",
+        },
+        {
+          question: "Where does the Gold go?",
+          answer:
+            "Straight to the creator's earnings. Creators can later request a payout, converted to USD and paid to their USDT or USDC wallet.",
+        },
+        {
+          question: "Can creators send Gold on Rituals?",
+          answer:
+            "No. Gold gifts come from fans. If you are a creator and tap the gold coin, you'll see a short note explaining this.",
+        },
+        {
+          question: "Where do I see my Gold gifts?",
+          answer:
+            "In your Gold history. Fans see \"Gold gift sent to … on a ritual\" and creators see \"Gold gift received from … on your ritual\". Creators also get a notification, and anonymous gifts show as \"Someone\".",
+        },
+        {
+          question: "Can I take back a Gold gift?",
+          answer:
+            "Gold gifts are sent instantly and can't be taken back, so double-check the amount before you send.",
+        },
+        {
+          question: "Who can post Rituals?",
+          answer:
+            "Only verified creators can post Rituals. Fans can watch, like, comment and send Gold.",
+        },
+        {
+          question: "What happens to a Ritual after 30 days?",
+          answer:
+            "It leaves the home feed and the Rituals page and is archived on the creator's profile, where it can still be viewed.",
+        },
+      ],
+    },
+    {
       icon: "🚫",
       title: "Safety & Rules",
       items: [
@@ -248,12 +304,32 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What does VIP give me as a fan?",
           answer:
-            "👑 A lion badge, priority chats, creator reliability insights (reply speed, completion rate and reviews), the reviews creators have left on you, and a 1-on-1 support concierge with dispute protection.",
+        "👑 A golden lion badge, a lion entrance effect in VIP chats and profiles, priority chats, creator insights (reply speed, completion rate and reviews), the reviews creators have left on you, the Most Booked and Fastest Replies filters on the Creators page, and a 1-on-1 support concierge with dispute protection.",
         },
         {
           question: "How much is VIP?",
           answer:
             "150 Gold for 30 days. Auto-renewal is on by default, and you can turn it off any time. Your VIP stays active until the end of the period you paid for.",
+        },
+       {
+          question: "Can I see the reviews creators leave about me?",
+          answer:
+            "Yes, with VIP. You can read the reviews creators have left on your profile, so you always know where you stand and how to keep your booking reputation strong. Without VIP these reviews are hidden.",
+        },
+        {
+          question: "Can I see a creator's reviews and reply stats before I book?",
+          answer:
+            "Yes, with VIP. You can read what other fans say about a creator and see how often and how fast they reply and how reliably they show up for bookings.",
+        },
+        {
+          question: "Which filters are VIP-only?",
+          answer:
+            "On the Creators page, \"Most Booked\" and \"Fastest Replies\" are for VIP members. They use the same booking and reply records as the ranking. All other filters are free for everyone.",
+        },
+        {
+          question: "What do the lion badge and priority messaging do?",
+          answer:
+            "The golden lion badge shows next to your name on your profile, messages, comments and requests. Priority messaging moves your chats to the top of a creator's inbox, and the lion effect plays when you enter VIP chats and profiles. None of this changes whether a creator accepts you.",
         },
         {
           question: "Does VIP help me get accepted by creators?",
@@ -589,6 +665,27 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
       ],
     },
     {
+     icon: "✈️",
+      title: "Tours (Travel Mode)",
+      items: [
+        {
+          question: "How do tours work?",
+          answer:
+            "A tour is a trip you plan to a city, with start and end dates. Fans searching for creators in that city can find you while your tour is current or upcoming. Adding tours is part of VIP.",
+        },
+        {
+          question: "What happens when my tour ends?",
+          answer:
+            "Old tour dates that have passed won't be seen by fans in that city. Once the end date is behind you, you stop appearing in that city's search because of that tour.",
+        },
+        {
+          question: "Can I remove a tour?",
+          answer:
+            "Yes, any time, even if your VIP has ended. Adding a new tour needs an active VIP.",
+        },
+      ],
+    },
+    {
       icon: "👑",
       title: "VIP for Creators",
       items: [
@@ -600,7 +697,27 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What does VIP give me as a creator?",
           answer:
-            "A \"Your stats\" card on your earnings page (response rate, completion rate and reviews), full access to the reviews on your own profile and other creators' reviews and reputation tags, a lion badge, priority chats and a 1-on-1 support concierge with dispute protection.",
+          "A \"Your stats\" card on your earnings page (response rate, completion rate and reviews), full access to the reviews on your own profile and other creators' reviews and reputation tags, the reviews creators have left on a fan before you accept their request, the Most Booked and Fastest Replies filters, Travel Mode (schedule tours), changing your location any time, a golden lion badge with an entrance effect, priority chats and a 1-on-1 support concierge with dispute protection.",
+        },
+       {
+          question: "Can I see a fan's reviews before I accept a request?",
+          answer:
+            "Yes, with VIP. On a new request card, tap \"Reviews\" to see what other creators have said about that fan. If the fan has no reviews yet, it shows \"New to booking\". Without VIP, tapping it shows the upgrade page.",
+        },
+        {
+          question: "Can I change my location any time?",
+          answer:
+            "With VIP, yes. Without VIP, you can change your country, state or city once every 30 days. VIP members have no limit.",
+        },
+        {
+          question: "Which filters are VIP-only?",
+          answer:
+            "On the Creators page, \"Most Booked\" and \"Fastest Replies\" are for VIP members. All other filters are free.",
+        },
+        {
+          question: "What is Travel Mode?",
+          answer:
+            "Travel Mode lets VIP creators schedule tours. Heading somewhere new? Put your tour on your portfolio so fans in that city know when you're coming. Anyone can remove a tour at any time, but adding new tours needs VIP.",
         },
         {
           question: "How much is VIP and can I cancel?",

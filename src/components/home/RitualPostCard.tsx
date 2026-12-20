@@ -7,6 +7,9 @@ import VIPBadge from "@/components/VIPBadge";
 import CommentModal from "@/components/CommentModal";
 import { StoryProvider } from "@/contexts/StoryContext";
 import { getImageSource } from "@/lib/imageUtils";
+import GoldCoin from "@/app/message/_components/GoldCoin";
+import SendGoldModal from "@/app/message/_components/SendGoldModal";
+import { GifterAvatar, GiftersModal, fmtGold, useRitualGifters } from "@/components/RitualGifters";
 
 export interface FeedRitual {
   _id: string;
@@ -16,6 +19,7 @@ export interface FeedRitual {
   coverImage?: string | null;
   song?: string | null;
   likes: number;
+  goldTotal?: number;
   views: number;
   commentCount?: number;
   likedByMe?: boolean;
@@ -69,6 +73,14 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
   const [deleted, setDeleted] = useState(false);
   const [commentsOpen, setCommentsOpen] = useState(false);
   const [commentTotal, setCommentTotal] = useState(ritual.commentCount ?? 0);
+  const [goldTotal, setGoldTotal] = useState(ritual.goldTotal || 0);
+  const [showGold, setShowGold] = useState(false);
+  const [showGifters, setShowGifters] = useState(false);
+  // Only ask the server for gifters when this ritual has actually received Gold
+  const { gifters, isOwner: giftersOwner, reload: reloadGifters } = useRitualGifters(
+    ritual._id,
+    (ritual.goldTotal || 0) > 0
+  );
   const isOwner = !!loggedInUserId && String(ritual.userId) === String(loggedInUserId);
 
   const u = ritual.user || {};
@@ -170,6 +182,8 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
  const photo = u.photolink ? getImageSource(u.photolink, "profile").src : "";
 
   if (deleted) return null;
+  // Past its 30 days: drop it from the feed even if the page has been open a long time
+  if (ritual.expiresAt && new Date(ritual.expiresAt).getTime() <= Date.now()) return null;
 
   return (
     <div className="mx-auto w-full max-w-[30rem] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d1220]">
@@ -241,7 +255,7 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
                 className="h-full w-full object-cover"
               />
               {p.subtitle ? (
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-10">
+                <div className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-10 ${gifters.length ? "pl-[5rem]" : ""}`}>
                   <p className="text-sm font-medium leading-snug text-white">{p.subtitle}</p>
                 </div>
               ) : null}
@@ -260,6 +274,26 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
         <div className="pointer-events-none absolute left-3 top-5 rounded-full bg-black/50 px-2.5 py-1 text-[11px] font-semibold text-white">
           {Math.min(panelIndex + 1, panels.length)}/{panels.length}
         </div>
+
+        {/* Top gifters */}
+        {gifters.length > 0 && (
+          <button
+            type="button"
+            aria-label="See who gifted Gold"
+            onClick={(e) => { e.stopPropagation(); setShowGifters(true); }}
+            className="absolute bottom-3 left-3 z-10 flex items-center rounded-full bg-black/55 px-1.5 py-1 backdrop-blur-md"
+          >
+            {gifters.slice(0, 3).map((g, i) => (
+              <span
+                key={`${g.userid || "anon"}-${i}`}
+                className={`rounded-full border-2 border-[#0b0f1c] ring-1 ring-amber-400/50 ${i > 0 ? "-ml-2" : ""}`}
+                style={{ zIndex: 3 - i }}
+              >
+                <GifterAvatar g={g} size={26} />
+              </span>
+            ))}
+          </button>
+        )}
 
         {/* Mute / unmute */}
         {ritual.song && (
@@ -308,6 +342,10 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
             <MessageCircle size={18} />
             {commentTotal}
           </button>
+          <button type="button" onClick={() => setShowGold(true)} aria-label="Send Gold" className="flex items-center gap-1.5 text-sm">
+            <GoldCoin size={20} />
+            <span className={goldTotal > 0 ? "font-semibold text-amber-300" : ""}>{goldTotal > 0 ? fmtGold(goldTotal) : "Gold"}</span>
+          </button>
           <span className="flex items-center gap-1.5 text-sm">
             <Eye size={18} />
             {ritual.views || 0}
@@ -343,6 +381,27 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
           isCreatorRitual={true}
         />
       </StoryProvider>
+
+      <SendGoldModal
+        open={showGold}
+        onClose={() => setShowGold(false)}
+        mode="ritual"
+        ritualId={ritual._id}
+        toid={ritual.userId}
+        toName={u.firstname || u.username || "this creator"}
+        onSent={(m: any) => {
+          setGoldTotal((t) => (typeof m?.goldTotal === "number" ? m.goldTotal : t + (m?.amount || 0)));
+          reloadGifters();
+        }}
+      />
+
+      <GiftersModal
+        open={showGifters}
+        onClose={() => setShowGifters(false)}
+        gifters={gifters}
+        isOwner={giftersOwner}
+        onGo={(id) => { setShowGifters(false); router.push(`/${id}`); }}
+      />
 
       {confirmOpen && (
         <div

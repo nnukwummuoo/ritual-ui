@@ -11,8 +11,9 @@ interface FilterModalProps {
   onClear: () => void;
   totalCreators: number;
   filteredCount: number;
-  initialFilters?: FilterState;
+ initialFilters?: FilterState;
   creators?: any[];
+  canUseVipSorts?: boolean;
 }
 
 export interface FilterState {
@@ -146,6 +147,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
   onClose,
   onApply,
   onClear,
+  canUseVipSorts = false,
   totalCreators,
   initialFilters,
   creators = [],
@@ -290,11 +292,28 @@ const FilterModal: React.FC<FilterModalProps> = ({
           {/* Sort */}
           <Section title="Sort by">
             <div className="flex flex-wrap gap-2">
-              {sortOptions.map((o) => (
-                <Chip key={o} active={sortBy === o} onClick={() => setSortBy(sortBy === o ? "" : o)}>
-                  {o}
-                </Chip>
-              ))}
+             {sortOptions.map((o) => {
+                const locked = (o === "Most Booked" || o === "Fastest Replies") && !canUseVipSorts;
+                if (locked) {
+                  return (
+                    <span
+                      key={o}
+                      title="Available to VIP members"
+                      className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-full border border-white/[0.06] bg-white/[0.02] px-3.5 py-2 text-[13px] font-semibold text-slate-600"
+                    >
+                      {o}
+                      <span className="rounded-full bg-gradient-to-r from-[#f59e0b] to-[#ec4899] px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-white">
+                        VIP
+                      </span>
+                    </span>
+                  );
+                }
+                return (
+                  <Chip key={o} active={sortBy === o} onClick={() => setSortBy(sortBy === o ? "" : o)}>
+                    {o}
+                  </Chip>
+                );
+              })}
             </div>
           </Section>
 

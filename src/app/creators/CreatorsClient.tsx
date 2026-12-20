@@ -14,6 +14,7 @@ import VIPBadge from "@/components/VIPBadge";
 import FilterModal, { FilterState } from "./_components/FilterModal";
 import { Pagination } from "./_components/Pagination"
  import { Country } from "country-state-city";
+ import { URL as API_BASE } from "@/api/config";
 
 export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }) {
   // const login = useSelector((state: any) => state.register.logedin);
@@ -105,6 +106,38 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
     setGenderSearchQuery(null);
     setNameSearchQuery("");
   };
+
+  // Who may use the VIP-only sorts (active VIP or admin)
+  const [canUseVipSorts, setCanUseVipSorts] = useState(false);
+  useEffect(() => {
+    const uid = user?.session?._id;
+    if (!uid) { setCanUseVipSorts(false); return; }
+    let cancelled = false;
+    (async () => {
+      try {
+        let token = "";
+        try { token = JSON.parse(localStorage.getItem("login") || "{}")?.accesstoken || ""; } catch {}
+        const r = await fetch(`${API_BASE}/vip/status`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ userid: uid }),
+        });
+        const j = await r.json();
+        const s = j?.vipStatus;
+        if (!cancelled) setCanUseVipSorts(!!(s?.canViewVipContent ?? s?.isVip));
+      } catch {
+        if (!cancelled) setCanUseVipSorts(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user?.session?._id]);
+
+  // A remembered VIP sort must not survive after VIP ends
+  useEffect(() => {
+    if (!canUseVipSorts && (filterState.sortBy === "Most Booked" || filterState.sortBy === "Fastest Replies")) {
+      setFilterState((prev) => ({ ...prev, sortBy: "" }));
+    }
+  }, [canUseVipSorts, filterState.sortBy]);
 
   // ── Remember the filters (and host-type tab) until the user clears them ──
   const FILTER_STORAGE_KEY = "mmeko_creators_filters_v1";
@@ -813,7 +846,8 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
         totalCreators={myCreators.length}
         filteredCount={filteredList.length}
         initialFilters={filterState}
-        creators={myCreators}
+       creators={myCreators}
+        canUseVipSorts={canUseVipSorts}
       />
 
       <Modal

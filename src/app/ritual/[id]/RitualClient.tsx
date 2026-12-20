@@ -17,6 +17,7 @@ import GoldCoin from '@/app/message/_components/GoldCoin';
 import SendGoldModal from '@/app/message/_components/SendGoldModal';
 import { createPortal } from 'react-dom';
 import { URL as API_URL } from '@/api/config';
+import { GifterAvatar, GiftersModal, fmtGold as fmtGoldShared } from '@/components/RitualGifters';
 
 interface Panel { panel_number: number; text: string; imageUrl: string | null; }
 interface Story {
@@ -30,98 +31,6 @@ interface Story {
   isCreatorRitual?: boolean;
   song?: string | null;
   user?: any;
-}
-
-// ── Gifter avatar (anonymous gets a generic silhouette) ──────────────────────
-function GifterAvatar({ g, size }: { g: any; size: number }) {
-  const showPhoto = !g.anonymous && g.photolink;
-  return (
-    <span
-      className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-slate-700 to-slate-900"
-      style={{ width: size, height: size }}
-    >
-      {showPhoto ? (
-        <img
-          src={getImageSource(g.photolink, 'profile').src}
-          alt={g.name}
-          className="h-full w-full object-cover"
-          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-        />
-      ) : (
-        <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="#94a3b8">
-          <circle cx="12" cy="8" r="4" />
-          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" />
-        </svg>
-      )}
-    </span>
-  );
-}
-
-// ── Everyone who gifted this ritual ──────────────────────────────────────────
-function GiftersModal({
-  open, onClose, gifters, isOwner, onGo,
-}: { open: boolean; onClose: () => void; gifters: any[]; isOwner: boolean; onGo: (userid: string) => void }) {
-  if (!open || typeof document === 'undefined') return null;
-  return createPortal(
-    <div
-      className="fixed inset-0 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-4"
-      style={{ zIndex: 10050 }}
-      onClick={onClose}
-    >
-      <div
-        className="relative flex max-h-[80vh] w-full max-w-sm flex-col overflow-hidden rounded-t-3xl border border-amber-400/25 bg-[#0d1220] shadow-2xl sm:rounded-3xl"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="pointer-events-none absolute -top-16 left-1/2 h-40 w-64 -translate-x-1/2 rounded-full bg-amber-400/15 blur-3xl" />
-        <div className="relative flex items-center gap-3 px-5 pb-3 pt-5">
-          <GoldCoin size={34} />
-          <div className="min-w-0 flex-1">
-            <h3 className="text-base font-bold text-white">Gold gifters</h3>
-            <p className="text-xs text-slate-400">{gifters.length} {gifters.length === 1 ? 'person' : 'people'} supported this ritual</p>
-          </div>
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-slate-400 hover:text-white"
-          >
-            ✕
-          </button>
-        </div>
-
-        <ul className="relative flex-1 space-y-1 overflow-y-auto px-3 pb-5">
-          {gifters.map((g, i) => {
-            const clickable = !g.anonymous && g.userid;
-            return (
-              <li key={`${g.userid || 'anon'}-${i}`}>
-                <button
-                  type="button"
-                  disabled={!clickable}
-                  onClick={() => clickable && onGo(g.userid)}
-                  className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition ${clickable ? 'hover:bg-white/[0.05]' : 'cursor-default'}`}
-                >
-                  <span className="w-5 text-center text-[12px] font-bold text-slate-500">{i + 1}</span>
-                  <span className="relative">
-                    <GifterAvatar g={g} size={44} />
-                    {!g.anonymous && g.isVip && (
-                      <VIPBadge size="sm" isVip={true} vipEndDate={g.vipEndDate || undefined} />
-                    )}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-[14px] font-semibold text-white">{g.name}</span>
-                  {isOwner && typeof g.amount === 'number' && (
-                    <span className="flex items-center gap-1 text-[13px] font-bold text-amber-300">
-                      <GoldCoin size={16} /> {g.amount.toLocaleString()}
-                    </span>
-                  )}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </div>,
-    document.body
-  );
 }
 
 // ── Sleek round action button used in the right rail ──────────────────────────
