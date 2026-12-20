@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState, useCallback } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
 import { BadgeCheck, Volume2, VolumeX, Heart, Eye, MessageCircle, ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
@@ -9,9 +9,7 @@ import { StoryProvider } from "@/contexts/StoryContext";
 import { getImageSource } from "@/lib/imageUtils";
 import GoldCoin from "@/app/message/_components/GoldCoin";
 import SendGoldModal from "@/app/message/_components/SendGoldModal";
-import { GifterAvatar, GiftersModal, fmtGold } from "@/components/RitualGifters";
-// ... keep your other imports ...
-import { URL as API_URL } from "@/api/config";
+import { GifterAvatar, GiftersModal, fmtGold, useRitualGifters } from "@/components/RitualGifters";
 
 export interface FeedRitual {
   _id: string;
@@ -78,31 +76,11 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
   const [goldTotal, setGoldTotal] = useState(ritual.goldTotal || 0);
   const [showGold, setShowGold] = useState(false);
   const [showGifters, setShowGifters] = useState(false);
-  const [gifters, setGifters] = useState<any[]>([]);
-  const [giftersOwner, setGiftersOwner] = useState(false);
-
-  const reloadGifters = useCallback(() => {
-    if (!ritual._id) return;
-    let token = "";
-    try {
-      const d = JSON.parse(localStorage.getItem("login") || "{}");
-      token = d?.accesstoken || d?.user?.accesstoken || "";
-    } catch {}
-    axios
-      .get(
-        `${API_URL}/api/ritual-gold/gifters/${ritual._id}`,
-        token ? { headers: { Authorization: `Bearer ${token}` } } : undefined
-      )
-      .then((res) => {
-        setGifters(Array.isArray(res.data?.gifters) ? res.data.gifters : []);
-        setGiftersOwner(res.data?.isOwner === true);
-      })
-      .catch(() => {});
-  }, [ritual._id]);
-
-  useEffect(() => {
-    if (goldTotal > 0) reloadGifters();
-  }, [goldTotal, reloadGifters]);
+  // Only ask the server for gifters when this ritual has actually received Gold
+  const { gifters, isOwner: giftersOwner, reload: reloadGifters } = useRitualGifters(
+    ritual._id,
+    (ritual.goldTotal || 0) > 0
+  );
   const isOwner = !!loggedInUserId && String(ritual.userId) === String(loggedInUserId);
 
   const u = ritual.user || {};
