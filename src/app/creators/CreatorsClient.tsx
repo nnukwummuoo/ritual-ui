@@ -107,37 +107,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
     setNameSearchQuery("");
   };
 
-  // Who may use the VIP-only sorts (active VIP or admin)
-  const [canUseVipSorts, setCanUseVipSorts] = useState(false);
-  useEffect(() => {
-    const uid = user?.session?._id;
-    if (!uid) { setCanUseVipSorts(false); return; }
-    let cancelled = false;
-    (async () => {
-      try {
-        let token = "";
-        try { token = JSON.parse(localStorage.getItem("login") || "{}")?.accesstoken || ""; } catch {}
-        const r = await fetch(`${API_BASE}/vip/status`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-          body: JSON.stringify({ userid: uid }),
-        });
-        const j = await r.json();
-        const s = j?.vipStatus;
-        if (!cancelled) setCanUseVipSorts(!!(s?.canViewVipContent ?? s?.isVip));
-      } catch {
-        if (!cancelled) setCanUseVipSorts(false);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [user?.session?._id]);
-
-  // A remembered VIP sort must not survive after VIP ends
-  useEffect(() => {
-    if (!canUseVipSorts && (filterState.sortBy === "Most Booked" || filterState.sortBy === "Fastest Replies")) {
-      setFilterState((prev) => ({ ...prev, sortBy: "" }));
-    }
-  }, [canUseVipSorts, filterState.sortBy]);
+  
 
   // ── Remember the filters (and host-type tab) until the user clears them ──
   const FILTER_STORAGE_KEY = "mmeko_creators_filters_v1";
@@ -239,6 +209,37 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
   }, []);
 
   const user = useAuth();
+
+  // Who may use the VIP-only sorts (active VIP or admin)
+  const [canUseVipSorts, setCanUseVipSorts] = useState(false);
+  useEffect(() => {
+    const uid = user?.session?._id;
+    if (!uid) { setCanUseVipSorts(false); return; }
+    let cancelled = false;
+    (async () => {
+      try {
+        let token = "";
+        try { token = JSON.parse(localStorage.getItem("login") || "{}")?.accesstoken || ""; } catch {}
+        const r = await fetch(`${API_BASE}/vip/status`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ userid: uid }),
+        });
+        const j = await r.json();
+        const s = j?.vipStatus;
+        if (!cancelled) setCanUseVipSorts(!!(s?.canViewVipContent ?? s?.isVip));
+      } catch {
+        if (!cancelled) setCanUseVipSorts(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user?.session?._id]);
+
+  // A saved VIP sort is only applied while the user can actually use it
+  const isVipSort = filterState.sortBy === "Most Booked" || filterState.sortBy === "Fastest Replies";
+  const activeSortBy = isVipSort && !canUseVipSorts ? "" : filterState.sortBy;
+
+  // VIP status is now included directly from backend, no need for separate API calls
 
   // VIP status is now included directly from backend, no need for separate API calls
 
@@ -522,7 +523,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
         matchesSearch = creatorName.includes(activeSearchQuery.toLowerCase());
       }
 
-      const sortBy = filterState.sortBy;
+      const sortBy = activeSortBy;
       const stats: any = (creator as any).rankStats || {};
       const matchesSort =
         sortBy === "New Creators" ? creator.isNew === true
@@ -533,12 +534,12 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
 
       return matchesCategory && matchesRegion && matchesGender && matchesAge && matchesSearch && matchesSort;
     });
-  }, [list, categoryButton, filterState, regionFilter, genderSearchQuery, nameSearchQuery]);
+  }, [list, categoryButton, filterState, activeSortBy, regionFilter, genderSearchQuery, nameSearchQuery]);
 
   // Step 4: Sort creators based on USER'S selected sort option (final sorting)
   const sortedList = useMemo(() => {
     // If no sort option is selected, return the default sorted list (preserves backend order)
-    if (!filterState.sortBy) {
+   if (!activeSortBy) {
       return filteredList;
     }
 
@@ -546,7 +547,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
     const sorted = [...filteredList];
 
     return sorted.sort((a, b) => {
-      const sortByOption = filterState.sortBy || "";
+      const sortByOption = activeSortBy;
 
       switch (sortByOption) {
         case "Most Booked": {
@@ -574,7 +575,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
           return 0;
       }
     });
-  }, [filteredList, filterState.sortBy]);
+  }, [filteredList, activeSortBy]);
   const paginatedList = useMemo(() => {
     const startIndex = (currentPage - 1) * itemsPerPage;
     return sortedList.slice(startIndex, startIndex + itemsPerPage);
@@ -798,7 +799,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
 
         {(() => {
           const labels = [
-            filterState.sortBy,
+           activeSortBy,
             filterState.gender,
             [filterState.city, filterState.state, filterState.country].filter(Boolean).join(", "),
             filterState.ageMin !== null || filterState.ageMax !== null ? "Age range" : "",

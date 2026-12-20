@@ -27,7 +27,7 @@ const WhatsNewPage: React.FC = () => {
        {
           icon: <FaGem className="w-5 h-5 text-amber-400" />,
           title: "🪙 Send Gold on Rituals",
-          description: "Loved a Ritual? Tap the gold coin to tip the creator right there. See the running total, the top gifters on the home feed, and send your gift anonymously if you prefer.",
+          description: "Loved a Ritual? Tap the gold coin to gift the creator right there. See the running total, the top gifters on the home feed, and send your gift anonymously if you prefer.",
           type: "feature",
           hasButton: true,
           buttonText: "Watch Rituals",

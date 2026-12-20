@@ -933,8 +933,11 @@ if (matched?.isoCode && creator.state) {
         <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.07)", margin: "28px 0", height: 0, background: "none" }} />
 
          {/* SCHEDULE TOUR */}
-       <div className="sec-label">Schedule Tour (optional)</div>
+      <div className="sec-label">Schedule Tour (optional)</div>
         <div className="fg" style={{ marginBottom: 24 }}>
+          <p style={{ margin: "0 0 12px", fontSize: 12.5, lineHeight: 1.5, color: "#64748b" }}>
+            Old tour dates that have passed won&apos;t be seen by fans in that city.
+          </p>
           {!canAddTour && (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 12, padding: "10px 14px", borderRadius: 10, border: "1px solid rgba(251,191,36,.25)", background: "rgba(251,191,36,.1)", color: "#fde68a", fontSize: 12.5 }}>
               <span><b style={{ marginRight: 6, padding: "2px 6px", borderRadius: 4, background: "rgba(251,191,36,.2)", fontSize: 10, letterSpacing: ".08em" }}>👑 VIP</b>Upgrade to VIP to schedule tours and reach fans in new cities.</span>

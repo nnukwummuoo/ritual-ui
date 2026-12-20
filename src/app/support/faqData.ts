@@ -123,7 +123,7 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
             "Rituals are short, swipeable visual stories that verified creators post. They show on the home feed and on the Rituals page for 30 days, then move to the creator's profile archive.",
         },
         {
-          question: "How do I tip Gold to a creator?",
+          question: "How do I gift Gold to a creator?",
           answer:
             "You can send Gold directly on a creator's Rituals to support their creative content and show appreciation. Tap the gold coin next to the like and comment buttons, choose an amount and send. The Gold comes from your purchased Gold balance.",
         },
@@ -585,7 +585,7 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "Can fans send me Gold in chat?",
           answer:
-            "🪙 Yes. Fans with a fan account can send you a Gold gift from your chat. It appears as a Gold message, you get a notification, and the full amount is added to your earnings with no fees. You can withdraw it like any other earnings.\n\nCreator accounts can't send Gold gifts, so if you'd like to be tipped, you can ask a fan to send you some. A gift doesn't oblige you to provide any service, and you're never required to meet or reply in return.",
+            "🪙 Yes. Fans with a fan account can send you a Gold gift from your chat. It appears as a Gold message, you get a notification, and the full amount is added to your earnings with no fees. You can withdraw it like any other earnings.\n\nCreator accounts can't send Gold gifts, so if you'd like to be gifted, you can ask a fan to send you some. A gift doesn't oblige you to provide any service, and you're never required to meet or reply in return.",
         },
         {
           question: "Can my profile show up on Google?",
@@ -673,10 +673,10 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
           answer:
             "A tour is a trip you plan to a city, with start and end dates. Fans searching for creators in that city can find you while your tour is current or upcoming. Adding tours is part of VIP.",
         },
-        {
+       {
           question: "What happens when my tour ends?",
           answer:
-            "Old tour dates that have passed won't be seen by fans in that city. Once the end date is behind you, you stop appearing in that city's search because of that tour.",
+            "Old tour dates that have passed won't be seen by fans in that city. Once your tour's end date has passed, your portfolio no longer shows up for fans searching that city, unless you live there.",
         },
         {
           question: "Can I remove a tour?",

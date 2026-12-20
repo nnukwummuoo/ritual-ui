@@ -832,6 +832,9 @@ setStateQuery("");
 
           <SectionLabel>Schedule Tour (optional)</SectionLabel>
 <div className="mb-6">
+  <p className="mb-3 text-[12.5px] leading-relaxed text-slate-500">
+    Old tour dates that have passed won&apos;t be seen by fans in that city.
+  </p>
   {!canAddTour && (
     <div className="mb-3 flex items-center justify-between gap-3 rounded-[10px] border border-amber-400/25 bg-amber-400/10 px-3.5 py-2.5 text-[12.5px] text-amber-200">
       <span><span className="mr-1.5 rounded bg-amber-400/20 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider">👑 VIP</span>Upgrade to VIP to schedule tours and reach fans in new cities.</span>

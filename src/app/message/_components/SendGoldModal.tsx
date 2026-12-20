@@ -132,8 +132,8 @@ const res = await axios.post(
               <h3 className="mt-4 text-lg font-bold text-white">Gold gifts come from fans</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">
                {mode === "ritual"
-                  ? "Only fans can send Gold on rituals. When a fan loves your ritual, they can tip you right here, and it goes straight to your earnings."
-                  : "Only fans can send Gold in chat. If you'd like to be tipped, ask your fan to send you some Gold. It goes straight to your earnings."}
+                  ? "Only fans can send Gold on rituals. When a fan loves your ritual, they can gift you right here, and it goes straight to your earnings."
+                  : "Only fans can send Gold in chat. If you'd like to be gifted, ask your fan to send you some Gold. It goes straight to your earnings."}
               </p>
               <button
                 onClick={onClose}

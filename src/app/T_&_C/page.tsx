@@ -479,9 +479,28 @@ const TermsAndConditions = () => {
         <p className="mb-6">
           VIP is an optional paid membership for fans and verified creators. It costs 150 Gold for 30 days and renews automatically unless you turn auto-renewal off. You can turn it off at any time, and your VIP stays active until the end of the period you paid for.
         </p>
-        <p className="mb-6">
-          VIP gives access to extra features such as a badge, priority messaging, reliability insights, reviews and dedicated support. Features may change over time.
+       <p className="mb-3">
+          While your VIP is active, it gives you access to the following features. Features may change over time.
         </p>
+        <p className="mb-2 font-semibold text-gray-300">For fans</p>
+        <ul className="mb-6 list-disc space-y-1.5 pl-6">
+          <li>A golden lion badge and entrance effect on your profile, messages, comments and requests.</li>
+          <li>Priority messaging in creators&apos; inboxes.</li>
+          <li>Creator insights, including reply speed, completion rate and the reviews other fans have left on a creator.</li>
+          <li>The reviews that creators have left on your profile.</li>
+          <li>The &quot;Most Booked&quot; and &quot;Fastest Replies&quot; filters on the Creators page.</li>
+          <li>A dedicated support concierge and dispute protection.</li>
+        </ul>
+        <p className="mb-2 font-semibold text-gray-300">For verified creators</p>
+        <ul className="mb-6 list-disc space-y-1.5 pl-6">
+          <li>A &quot;Your stats&quot; card on your earnings page, covering response rate, completion rate and reviews.</li>
+          <li>Access to the reviews on your own profile and other creators&apos; reviews and reputation tags.</li>
+          <li>The reviews that creators have left on a fan, shown on the fan&apos;s request card before you accept.</li>
+          <li>Travel Mode, which lets you schedule tours. Tours that have passed are no longer shown to fans in that city.</li>
+          <li>Changing your country, state or city at any time. Without VIP, location can be changed once every 30 days.</li>
+          <li>The &quot;Most Booked&quot; and &quot;Fastest Replies&quot; filters on the Creators page.</li>
+          <li>A golden lion badge and entrance effect, priority messaging, and a dedicated support concierge with dispute protection.</li>
+        </ul>
         <p className="mb-6">
           VIP does not affect creator rankings. Rankings cannot be bought, and there is no paid boost, advertising or paid placement on Mmeko. VIP also does not guarantee that a creator will accept a booking request.
         </p>
