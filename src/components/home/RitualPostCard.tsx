@@ -2,7 +2,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import axios from "axios";
-import { BadgeCheck, Volume2, VolumeX, Heart, Eye, MessageCircle, ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
+import { BadgeCheck, Volume2, VolumeX, Heart, MessageCircle, ChevronLeft, ChevronRight, Trash2 } from "lucide-react";
 import VIPBadge from "@/components/VIPBadge";
 import CommentModal from "@/components/CommentModal";
 import { StoryProvider } from "@/contexts/StoryContext";
@@ -346,10 +346,7 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
             <GoldCoin size={20} />
             <span className={goldTotal > 0 ? "font-semibold text-amber-300" : ""}>{goldTotal > 0 ? fmtGold(goldTotal) : "Gold"}</span>
           </button>
-          <span className="flex items-center gap-1.5 text-sm">
-            <Eye size={18} />
-            {ritual.views || 0}
-          </span>
+         
         </div>
         <button
           type="button"

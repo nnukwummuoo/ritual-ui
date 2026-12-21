@@ -235,7 +235,9 @@ const VIPPage = () => {
           </p>
         </VipSection>
 
-        <VipBenefit title="VIP Filters" text="Sort creators by Most Booked and Fastest Replies" />
+        <VipSection title="Smarter Discovery" icon="🧭">
+          <VipBenefit title="VIP Filters" text="Sort creators by Most Booked and Fastest Replies" />
+        </VipSection>
 
         <VipSection title="Dedicated Support Benefits" icon="🛟">
           <div className="grid sm:grid-cols-3 gap-4">

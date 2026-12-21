@@ -11,6 +11,14 @@ import type { RootState } from '@/store/store';
 export default function RitualEmptyState() {
   const router = useRouter();
   const isCreator = useSelector((s: RootState) => (s.profile as any).creator_verified === true);
+  const showFan = !isCreator;
+
+  const fanTips = [
+    { icon: '📅', bg: 'rgba(108,99,255,.12)', title: 'Fresh daily moments from verified creators', desc: 'Creators share daily 15-photo stories set to music — get a real feel for their vibe before you book.', badge: 'Updated daily', badgeBg: 'rgba(108,99,255,.1)', badgeColor: '#a89cff' },
+    { icon: '🔥', bg: 'rgba(212,168,83,.1)', title: 'Send Gold to show love & stand out', desc: 'Tap to send Gold directly inside any Ritual to support your favorite creators and get noticed first.', badge: 'Instant Gold tipping', badgeBg: 'rgba(212,168,83,.1)', badgeColor: '#d4a853' },
+    { icon: '💬', bg: 'rgba(45,212,191,.1)', title: 'Real recaps from actual Fan Meets', desc: 'See behind-the-scenes reactions and stories from real meets so you can book with total confidence.', badge: 'Verified meet recaps', badgeBg: 'rgba(45,212,191,.1)', badgeColor: '#2dd4bf' },
+    { icon: '⏰', bg: 'rgba(244,114,182,.1)', title: '30-day window — catch them before they\'re gone', desc: 'Every Ritual disappears after 30 days, so check back often before exclusive moments expire.', badge: '30-day exclusivity', badgeBg: 'rgba(34,197,94,.1)', badgeColor: '#22c55e' },
+  ];
 
   return (
     <div style={{
@@ -144,12 +152,18 @@ export default function RitualEmptyState() {
                 </svg>
               </div>
               <div>
-                <div style={{ fontSize: 15, fontWeight: 800, marginBottom: 3 }}>Are you a creator?</div>
-                <div style={{ fontSize: 12, color: '#8888a8', lineHeight: 1.5 }}>Be the first to post today — early Rituals get the most views from fans waiting right now.</div>
+                <div style={{ fontSize: 15, fontWeight: 800, marginBottom: 3 }}>
+                  {showFan ? "Today's Rituals haven't dropped yet" : 'Are you a creator?'}
+                </div>
+                <div style={{ fontSize: 12, color: '#8888a8', lineHeight: 1.5 }}>
+                  {showFan
+                    ? 'Creators post daily moments throughout the day — browse verified profiles now or book a Fan Meet while you wait.'
+                    : 'Be the first to post today — early Rituals get the most views from fans waiting right now.'}
+                </div>
               </div>
             </div>
             <button
-              onClick={() => router.push(isCreator ? '/upload-ritual' : '/be-a-creator/apply')}
+            onClick={() => router.push(isCreator ? '/upload-ritual' : '/creators')}
               style={{
                 width: '100%', padding: 15, background: 'linear-gradient(135deg,#6c63ff,#9b59f5)',
                 border: 'none', borderRadius: 12, color: 'white', fontSize: 14, fontWeight: 700,
@@ -158,8 +172,14 @@ export default function RitualEmptyState() {
                 position: 'relative', zIndex: 1,
               }}
             >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" strokeWidth="2.5" strokeLinecap="round"/></svg>
-              Post Today's Ritual
+             {showFan ? (
+                'Explore Creators →'
+              ) : (
+                <>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="white" strokeWidth="2.5" strokeLinecap="round"/></svg>
+                  Post Today's Ritual
+                </>
+              )}
             </button>
           </div>
 
@@ -167,14 +187,14 @@ export default function RitualEmptyState() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: '#44445a', marginBottom: 14 }}>
               <div style={{ width: 16, height: 2, background: '#6c63ff', borderRadius: 2 }} />
-              Why creators post daily
+              {isCreator ? 'Why creators post daily' : 'Why watch daily Rituals'}
             </div>
-            {[
+            {(isCreator ? [
               { icon: '📅', bg: 'rgba(108,99,255,.12)', title: 'Daily Rituals = more fan meet requests', desc: 'Creators who post a Ritual every day receive significantly more fan meet requests.', badge: '↑ More fan meet requests', badgeBg: 'rgba(108,99,255,.1)', badgeColor: '#a89cff' },
               { icon: '🔥', bg: 'rgba(212,168,83,.1)',   title: 'Streaks boost your profile visibility',  desc: 'A 7-day streak puts you at the top of your fans\' feed every morning.', badge: '7-day streak = top of discovery', badgeBg: 'rgba(212,168,83,.1)', badgeColor: '#d4a853' },
               { icon: '💬', bg: 'rgba(45,212,191,.1)',   title: 'Ritual watchers are 3× more likely to book', desc: 'A fan who sees how your meet went is far more likely to want to experience it themselves.', badge: '3× higher request rate', badgeBg: 'rgba(45,212,191,.1)', badgeColor: '#2dd4bf' },
               { icon: '⏰', bg: 'rgba(244,114,182,.1)',  title: 'The 30-day window keeps fans coming back', desc: 'Because Rituals disappear after 30 days, that FOMO keeps fans opening mmeko every day.', badge: 'Fans return daily', badgeBg: 'rgba(34,197,94,.1)', badgeColor: '#22c55e' },
-            ].map((tip, i) => (
+            ] : fanTips).map((tip: any, i: number) => (
               <div key={i} style={{ background: '#0e1018', border: '1px solid rgba(255,255,255,.06)', borderRadius: 14, padding: '16px 18px', display: 'flex', alignItems: 'flex-start', gap: 13, marginBottom: 10 }}>
                 <div style={{ width: 36, height: 36, borderRadius: 10, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17, background: tip.bg }}>{tip.icon}</div>
                 <div>

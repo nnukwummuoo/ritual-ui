@@ -2,7 +2,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { IoHeartOutline, IoEyeOutline } from "react-icons/io5";
+import { IoHeart, IoHeartOutline, IoChatbubbleOutline } from "react-icons/io5";
 import axios from "axios";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/store/store";
@@ -16,7 +16,10 @@ interface Ritual {
   panels: any[];
   coverImage: string | null;
   views: number;
-  likes: number;
+ likes: number;
+  commentCount?: number;
+  likedByMe?: boolean;
+  user?: any;
   createdAt: string;
   isCreatorRitual?: boolean;
 }
@@ -24,6 +27,7 @@ interface Ritual {
 const RitualsCard: React.FC = () => {
   const router = useRouter();
   const isCreator = useSelector((s: RootState) => (s.profile as any).creator_verified === true);
+  const showFan = !isCreator;
   const [rituals, setRituals] = useState<Ritual[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -40,7 +44,10 @@ const RitualsCard: React.FC = () => {
         panels:     r.panels || [],
         coverImage: r.coverImage || null,
         views:      r.views  || 0,
-        likes:      r.likes  || 0,
+       likes:      r.likes  || 0,
+        commentCount: r.commentCount || 0,
+        likedByMe:  !!r.likedByMe,
+        user:       r.user || null,
         createdAt:  r.createdAt,
         isCreatorRitual: true,
       }));
@@ -151,12 +158,16 @@ const RitualsCard: React.FC = () => {
         {/* Creator nudge footer */}
         <div style={{ padding: '12px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <div style={{ fontSize: 11.5, color: '#475569', lineHeight: 1.4 }}>
-            Are you a creator? <strong style={{ color: '#94a3b8', fontWeight: 600 }}>Be the first today.</strong>
+          {showFan ? (
+              <>No Rituals posted yet today. <strong style={{ color: '#94a3b8', fontWeight: 600 }}>Explore active creators.</strong></>
+            ) : (
+              <>Are you a creator? <strong style={{ color: '#94a3b8', fontWeight: 600 }}>Be the first today.</strong></>
+            )}
           </div>
           <button
-            onClick={() => router.push(isCreator ? '/upload-ritual' : '/be-a-creator/apply')}
+            onClick={() => router.push(isCreator ? '/upload-ritual' : '/creators')}
             style={{ padding: '7px 14px', borderRadius: 8, background: 'linear-gradient(135deg,#6c63ff,#9b59f5)', color: 'white', fontSize: 11.5, fontWeight: 700, border: 'none', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0, boxShadow: '0 3px 12px rgba(108,99,255,.3)', fontFamily: 'inherit' }}>
-            Post Ritual →
+            {showFan ? 'Browse Creators →' : 'Post Ritual →'}
           </button>
         </div>
 
@@ -205,22 +216,26 @@ const RitualsCard: React.FC = () => {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
 
-              {/* Creator badge */}
-              <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-bold tracking-wider uppercase bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-                🔥 Creator
-              </div>
+             {/* Creator tag: verified creators only */}
+              {ritual.user?.creator_verified && (
+                <div className="absolute top-2 left-2 rounded-full border border-[#f5c451]/30 bg-black/55 px-2.5 py-1 text-[10px] font-semibold text-[#f5c451] backdrop-blur-md">
+                  Creator
+                </div>
+              )}
 
               <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
                 <h3 className="text-sm font-bold mb-1 line-clamp-2">{ritual.title}</h3>
                 <p className="text-xs text-gray-300 mb-2">{ritual.panels?.length || 0} panels</p>
-                <div className="flex items-center gap-3 text-xs">
+               <div className="flex items-center gap-3 text-xs mt-1">
                   <div className="flex items-center gap-1">
-                    <IoHeartOutline className="w-4 h-4" />
+                    {ritual.likedByMe
+                      ? <IoHeart className="w-3.5 h-3.5 text-red-500" />
+                      : <IoHeartOutline className="w-3.5 h-3.5" />}
                     <span>{ritual.likes || 0}</span>
                   </div>
                   <div className="flex items-center gap-1">
-                    <IoEyeOutline className="w-4 h-4" />
-                    <span>{ritual.views || 0}</span>
+                    <IoChatbubbleOutline className="w-3.5 h-3.5" />
+                    <span>{ritual.commentCount || 0}</span>
                   </div>
                 </div>
               </div>

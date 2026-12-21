@@ -190,8 +190,13 @@ const CreatorVIPPage = () => {
           <Perk title="Know your fans" text="Read the reviews creators have left on a fan before you accept." />
         </Section>
 
-        <Perk title="VIP filters" text="Sort creators by Most Booked and Fastest Replies." />
-          <Perk title="Change location any time" text="Free accounts can change country, state or city once every 30 days. VIP has no limit." />
+       {/* ── Discovery & location ── */}
+        <Section title="Discovery & location" icon="🧭">
+          <div className="grid sm:grid-cols-2 gap-4">
+            <Perk title="VIP filters" text="Sort creators by Most Booked and Fastest Replies." />
+            <Perk title="Change location any time" text="Free accounts can change country, state or city once every 30 days. VIP has no limit." />
+          </div>
+        </Section>
 
         {/* ── Badge & presence ── */}
         <div className="grid md:grid-cols-2 gap-5">
