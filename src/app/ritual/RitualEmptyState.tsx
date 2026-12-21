@@ -15,7 +15,7 @@ export default function RitualEmptyState() {
 
   const fanTips = [
     { icon: '📅', bg: 'rgba(108,99,255,.12)', title: 'Fresh daily moments from verified creators', desc: 'Creators share daily 15-photo stories set to music — get a real feel for their vibe before you book.', badge: 'Updated daily', badgeBg: 'rgba(108,99,255,.1)', badgeColor: '#a89cff' },
-    { icon: '🔥', bg: 'rgba(212,168,83,.1)', title: 'Send Gold to show love & stand out', desc: 'Tap to send Gold directly inside any Ritual to support your favorite creators and get noticed first.', badge: 'Instant Gold tipping', badgeBg: 'rgba(212,168,83,.1)', badgeColor: '#d4a853' },
+    { icon: '🔥', bg: 'rgba(212,168,83,.1)', title: 'Send Gold to show love & stand out', desc: 'Tap to send Gold directly inside any Ritual to support your favorite creators and get noticed first.', badge: 'Instant Gold gifting', badgeBg: 'rgba(212,168,83,.1)', badgeColor: '#d4a853' },
     { icon: '💬', bg: 'rgba(45,212,191,.1)', title: 'Real recaps from actual Fan Meets', desc: 'See behind-the-scenes reactions and stories from real meets so you can book with total confidence.', badge: 'Verified meet recaps', badgeBg: 'rgba(45,212,191,.1)', badgeColor: '#2dd4bf' },
     { icon: '⏰', bg: 'rgba(244,114,182,.1)', title: '30-day window — catch them before they\'re gone', desc: 'Every Ritual disappears after 30 days, so check back often before exclusive moments expire.', badge: '30-day exclusivity', badgeBg: 'rgba(34,197,94,.1)', badgeColor: '#22c55e' },
   ];
