@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { URL as API_URL } from '@/api/config';
@@ -71,6 +71,20 @@ export default function UploadRitualPage() {
   const router = useRouter();
   const reduxUserId = useSelector((s: RootState) => s.register.userID);
   const reduxToken  = useSelector((s: RootState) => s.register.accesstoken);
+
+  // Only verified creators may use this page
+  const profileLoaded = useSelector((s: RootState) => !!(s.profile as any).firstname);
+  const isCreator = useSelector((s: RootState) => (s.profile as any).creator_verified === true);
+  const [gateTimedOut, setGateTimedOut] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setGateTimedOut(true), 5000);
+    return () => clearTimeout(t);
+  }, []);
+  useEffect(() => {
+    if ((profileLoaded && !isCreator) || (!profileLoaded && gateTimedOut)) {
+      router.replace('/be-a-creator/apply');
+    }
+  }, [profileLoaded, isCreator, gateTimedOut, router]);
 
   const [title, setTitle]   = useState('');
   const [panels, setPanels] = useState<PanelData[]>(Array.from({ length: 15 }, EMPTY_PANEL));
@@ -322,12 +336,16 @@ const handlePreview = (song: typeof SONGS[0]) => {
       : null;
 
   // ── Render ───────────────────────────────────────────────────────────────
+ if (!profileLoaded || !isCreator) {
+    return <div style={{ background: '#080b14', minHeight: '100vh' }} />;
+  }
+
   return (
     <div style={{ background: '#080b14', minHeight: '100vh', color: '#f1f5f9', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
 
       {/* TOP NAV */}
 <div style={{
-  position: 'sticky', top: 0, zIndex: 100,
+ position: 'sticky', top: 0, zIndex: 40,
   background: 'rgba(8,11,20,.95)', backdropFilter: 'blur(20px)',
   borderBottom: '1px solid rgba(255,255,255,.07)',
   padding: '0 24px', height: 60,

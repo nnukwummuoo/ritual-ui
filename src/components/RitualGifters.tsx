@@ -44,24 +44,31 @@ export function useRitualGifters(ritualId: string, enabled = true) {
 }
 
 export function GifterAvatar({ g, size }: { g: any; size: number }) {
-  const showPhoto = !g.anonymous && g.photolink;
+  const [broken, setBroken] = useState(false);
+  const showPhoto = !g.anonymous && g.photolink && !broken;
+  const initial = String(g.name || '?').trim().charAt(0).toUpperCase() || '?';
+
   return (
     <span
-      className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-slate-700 to-slate-900"
+      className="relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#161b2e]"
       style={{ width: size, height: size }}
     >
-      {showPhoto ? (
-        <img
-          src={getImageSource(g.photolink, 'profile').src}
-          alt={g.name}
-          className="h-full w-full object-cover"
-          onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-        />
-      ) : (
+      {g.anonymous ? (
         <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="#94a3b8">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" />
         </svg>
+      ) : showPhoto ? (
+        <img
+          src={getImageSource(g.photolink, 'profile').src}
+          alt={g.name}
+          className="h-full w-full object-cover"
+          onError={() => setBroken(true)}
+        />
+      ) : (
+        <span className="font-bold text-white" style={{ fontSize: size * 0.42, lineHeight: 1 }}>
+          {initial}
+        </span>
       )}
     </span>
   );

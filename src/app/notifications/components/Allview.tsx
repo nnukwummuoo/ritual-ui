@@ -223,7 +223,8 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
         const isAdminNotification = !!note.adminNotification;
 
         // determine status from message
-       const isGoldGift = message.includes("sent you") && message.includes("gold");
+       const isRitualGold = message.includes("gold") && message.includes("on your ritual");
+       const isGoldGift = message.includes("sent you") && message.includes("gold") && !isRitualGold;
         let status: "approved" | "rejected" | "pending" = "pending";
         if (isGoldGift) status = "approved";
         else if (message.includes("approve")) status = "approved";
@@ -236,7 +237,9 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
         // use it directly instead of guessing one from the message text.
         let title = "MMEKO"; // Default fallback
         if (isAdminNotification) {
-          title = note.title || "Admin Notification";
+         title = note.title || "Admin Notification";
+       } else if (isRitualGold) {
+          title = "Gold on your ritual";
        } else if (isGoldGift) {
           title = "Gold Received";
         } else if (note.title) {
@@ -394,6 +397,16 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
   );
 };
 
+function RitualCandle({ size = 22 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 512 512" fill="none">
+      <rect x="60" y="310" width="392" height="60" rx="30" fill="#a89cff" opacity=".7" />
+      <rect x="60" y="390" width="392" height="60" rx="30" fill="#a89cff" />
+      <path d="M256 50C256 50 196 130 196 200C196 234 224 262 256 262C288 262 316 234 316 200C316 130 256 50 256 50Z" fill="#a89cff" />
+    </svg>
+  );
+}
+
 function NotificationIcon({
   title,
   status,
@@ -449,6 +462,8 @@ function NotificationIcon({
       return <div className={`${bubble} bg-green-500/10`}><ShoppingCart className="text-green-400 w-5 h-5" /></div>;
    case "Withdrawal Notification":
       return <div className={`${bubble} bg-green-500/10`}><Wallet className="text-green-400 w-5 h-5" /></div>;
+    case "Gold on your ritual":
+      return <div className={`${bubble} bg-[#6c63ff]/15 ring-1 ring-[#6c63ff]/30`}><RitualCandle size={20} /></div>;
     case "Gold Received":
       return <div className={`${bubble} bg-amber-400/10 ring-1 ring-amber-400/30`}><GoldCoin size={22} /></div>;
   }

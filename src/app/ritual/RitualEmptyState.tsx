@@ -1,6 +1,8 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useSelector } from 'react-redux';
+import type { RootState } from '@/store/store';
 
 /**
  * Empty state shown on /ritual when there are no active rituals.
@@ -8,6 +10,7 @@ import { useRouter } from 'next/navigation';
  */
 export default function RitualEmptyState() {
   const router = useRouter();
+  const isCreator = useSelector((s: RootState) => (s.profile as any).creator_verified === true);
 
   return (
     <div style={{
@@ -17,7 +20,7 @@ export default function RitualEmptyState() {
 
       {/* NAV */}
       <nav style={{
-        position: 'sticky', top: 0, zIndex: 100,
+       position: 'sticky', top: 0, zIndex: 40,
         background: 'rgba(7,8,15,.92)', backdropFilter: 'blur(24px)',
         borderBottom: '1px solid rgba(255,255,255,.06)',
         padding: '0 24px', height: 54,
@@ -40,7 +43,7 @@ export default function RitualEmptyState() {
             <span style={{ fontSize: 15, fontWeight: 700, color: '#f0f0f8', fontFamily: 'Syne, sans-serif' }}>mmeko</span>
           </div>
         </div>
-        <div style={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)', fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7, fontFamily: 'Syne, sans-serif', letterSpacing: '.04em' }}>
+        <div style={{ fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7, fontFamily: 'Syne, sans-serif', letterSpacing: '.04em', color: '#f0f0f8' }}>
           <svg width="14" height="14" viewBox="0 0 512 512" fill="none">
             <rect x="60" y="310" width="392" height="60" rx="30" fill="#a89cff" opacity=".7"/>
             <rect x="60" y="390" width="392" height="60" rx="30" fill="#a89cff"/>
@@ -48,7 +51,7 @@ export default function RitualEmptyState() {
           </svg>
           Rituals
         </div>
-        <div style={{ width: 60 }} />
+      
       </nav>
 
       <div style={{ minHeight: 'calc(100vh - 54px)', display: 'flex', flexDirection: 'column' }}>
@@ -146,7 +149,7 @@ export default function RitualEmptyState() {
               </div>
             </div>
             <button
-              onClick={() => router.push('/upload-ritual')}
+              onClick={() => router.push(isCreator ? '/upload-ritual' : '/be-a-creator/apply')}
               style={{
                 width: '100%', padding: 15, background: 'linear-gradient(135deg,#6c63ff,#9b59f5)',
                 border: 'none', borderRadius: 12, color: 'white', fontSize: 14, fontWeight: 700,

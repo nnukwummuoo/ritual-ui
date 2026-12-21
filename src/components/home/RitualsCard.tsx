@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { IoHeartOutline, IoEyeOutline } from "react-icons/io5";
 import axios from "axios";
+import { useSelector } from "react-redux";
+import type { RootState } from "@/store/store";
 import { getImageSource } from "@/lib/imageUtils";
 import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
@@ -21,6 +23,7 @@ interface Ritual {
 
 const RitualsCard: React.FC = () => {
   const router = useRouter();
+  const isCreator = useSelector((s: RootState) => (s.profile as any).creator_verified === true);
   const [rituals, setRituals] = useState<Ritual[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -151,7 +154,7 @@ const RitualsCard: React.FC = () => {
             Are you a creator? <strong style={{ color: '#94a3b8', fontWeight: 600 }}>Be the first today.</strong>
           </div>
           <button
-            onClick={() => router.push('/upload-ritual')}
+            onClick={() => router.push(isCreator ? '/upload-ritual' : '/be-a-creator/apply')}
             style={{ padding: '7px 14px', borderRadius: 8, background: 'linear-gradient(135deg,#6c63ff,#9b59f5)', color: 'white', fontSize: 11.5, fontWeight: 700, border: 'none', cursor: 'pointer', whiteSpace: 'nowrap', flexShrink: 0, boxShadow: '0 3px 12px rgba(108,99,255,.3)', fontFamily: 'inherit' }}>
             Post Ritual →
           </button>

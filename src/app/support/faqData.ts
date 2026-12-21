@@ -118,9 +118,19 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
       title: "Rituals & Gold Gifts",
       items: [
         {
-          question: "What are Rituals?",
+question: "What is a Ritual?",
           answer:
-            "Rituals are short, swipeable visual stories that verified creators post. They show on the home feed and on the Rituals page for 30 days, then move to the creator's profile archive.",
+            "A Ritual is a creator's daily story, told in 15 panels with subtitles. Creators share the before, during and after of a fan meet or date, post reaction photos, or go behind the scenes: anything real, anything yours. Rituals live for 30 days and are archived to the creator's profile forever, keeping fans coming back every day.",
+        },
+        {
+          question: "What does a Ritual need before it can be posted?",
+          answer:
+            "Exactly 15 panels, a subtitle on every panel and a title of up to 30 characters. Adding a song is optional. Only verified creators can post Rituals.",
+        },
+        {
+          question: "What can a creator share in a Ritual?",
+          answer:
+            "Fan meets: how your fan meet or date went, where you met, how it felt and what you talked about. Reactions: photos with subtitles that capture fan reactions, your reactions, the venue and the vibe.",
         },
         {
           question: "How do I gift Gold to a creator?",
@@ -165,7 +175,7 @@ export const FAQ_DATA: Record<CategoryKey, FAQSection[]> = {
         {
           question: "What happens to a Ritual after 30 days?",
           answer:
-            "It leaves the home feed and the Rituals page and is archived on the creator's profile, where it can still be viewed.",
+            "It leaves the home feed and the Rituals page and is archived on the creator's profile forever, where it can still be viewed.",
         },
       ],
     },
