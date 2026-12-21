@@ -12,6 +12,7 @@ import { useSelector } from 'react-redux';
 import type { RootState } from '@/store/store';
 import CommentModal from '@/components/CommentModal';
 import VIPBadge from '@/components/VIPBadge';
+import FollowAuthorButton from '@/components/FollowAuthorButton';
 import { BadgeCheck } from 'lucide-react';
 import GoldCoin from '@/app/message/_components/GoldCoin';
 import SendGoldModal from '@/app/message/_components/SendGoldModal';
@@ -478,26 +479,6 @@ const handleLike = async (e: React.MouseEvent) => {
           </motion.div>
         )}
 
-        <RailBtn onClick={handleLike} label={String(likeCount)}>
-          {localLiked ? (
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-              <defs>
-                <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#6c63ff" />
-                  <stop offset="100%" stopColor="#9b59f5" />
-                </linearGradient>
-              </defs>
-              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#heartGrad)" />
-            </svg>
-          ) : (
-            <IoHeartOutline className="h-[22px] w-[22px] text-white" />
-          )}
-        </RailBtn>
-
-        <RailBtn onClick={(e) => { e.stopPropagation(); onComment(story); }} label={String(commentCounts.get(story._id) || story.comments?.length || 0)}>
-          <IoChatbubbleOutline className="h-[22px] w-[22px] text-white" />
-        </RailBtn>
-
        <div className="flex flex-col items-center gap-1.5">
           <RailBtn gold label={goldTotal > 0 ? fmtGold(goldTotal) : 'Gold'} onClick={(e) => { e.stopPropagation(); setShowGold(true); }}>
             <GoldCoin size={26} />
@@ -522,15 +503,27 @@ const handleLike = async (e: React.MouseEvent) => {
           )}
         </div>
 
-        <RailBtn onClick={handleShare} label="Share">
-          <IoShareSocialOutline className="h-[22px] w-[22px] text-white" />
+        <RailBtn onClick={(e) => { e.stopPropagation(); onComment(story); }} label={String(commentCounts.get(story._id) || story.comments?.length || 0)}>
+          <IoChatbubbleOutline className="h-[22px] w-[22px] text-white" />
         </RailBtn>
 
-        {story.song && (
-          <RailBtn onClick={(e) => { e.stopPropagation(); setMuted(m => !m); }} label={muted ? 'Muted' : 'Sound'}>
-            {muted ? <IoVolumeMuteOutline className="h-[22px] w-[22px] text-white" /> : <IoVolumeHighOutline className="h-[22px] w-[22px] text-white" />}
-          </RailBtn>
-        )}
+        <RailBtn onClick={handleLike} label={String(likeCount)}>
+          {localLiked ? (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <defs>
+                <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#6c63ff" />
+                  <stop offset="100%" stopColor="#9b59f5" />
+                </linearGradient>
+              </defs>
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="url(#heartGrad)" />
+            </svg>
+          ) : (
+            <IoHeartOutline className="h-[22px] w-[22px] text-white" />
+          )}
+        </RailBtn>
+
+        <FollowAuthorButton authorId={story.userId} variant="rail" />
 
         <RailBtn onClick={(e) => { e.stopPropagation(); onMore(story); }}>
           <svg className="h-5 w-5 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -577,7 +570,17 @@ export default function StoryViewPage({ fallback }: { fallback?: React.ReactNode
   const [commentModalOpen, setCommentModalOpen] = useState(false);
   const [commentStory, setCommentStory] = useState<Story | null>(null);
 
-  const [moreMenuStory, setMoreMenuStory] = useState<Story | null>(null);
+ const [moreMenuStory, setMoreMenuStory] = useState<Story | null>(null);
+
+  const shareStory = async (s: Story) => {
+    const url = `${window.location.origin}/ritual/${s._id}?type=${s.isCreatorRitual ? 'creator' : 'ai'}`;
+    if (navigator.share) {
+      try { await navigator.share({ title: s.title, url }); } catch {}
+    } else {
+      try { await navigator.clipboard.writeText(url); alert('Link copied!'); } catch {}
+    }
+    setMoreMenuStory(null);
+  };
 
   // Vertical snap container
   const verticalRef = useRef<HTMLDivElement>(null);
@@ -886,6 +889,20 @@ setStories(all);
         <p className="text-white font-semibold text-sm line-clamp-1">{moreMenuStory.title}</p>
       </div>
 
+      {/* Share */}
+      <button
+        className="w-full flex items-center gap-3 px-5 py-4 hover:bg-white/5 transition-colors text-left"
+        onClick={() => shareStory(moreMenuStory)}
+      >
+        <div className="w-9 h-9 rounded-full flex items-center justify-center" style={{ background: 'rgba(108,99,255,.15)' }}>
+          <IoShareSocialOutline className="h-4 w-4 text-[#a89cff]" />
+        </div>
+        <div>
+          <p className="text-white font-semibold text-sm">Share</p>
+          <p className="text-gray-500 text-xs">Send this ritual to someone</p>
+        </div>
+      </button>
+
       {/* Delete option — only show if it's the user's own ritual */}
       {moreMenuStory.userId === userId ? (
         <button
@@ -912,9 +929,7 @@ setStories(all);
             <p className="text-gray-500 text-xs">Permanently remove this ritual</p>
           </div>
         </button>
-      ) : (
-        <div className="px-5 py-4 text-gray-500 text-sm">No actions available</div>
-      )}
+     ) : null}
 
       {/* Cancel */}
       <div className="px-4 pb-4 pt-1">

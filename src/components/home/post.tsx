@@ -139,12 +139,12 @@ const formatRelativeTime = (timestamp: string | number | Date): string => {
       return `${diffInWeeks}w ago`;
     }
 
-    const diffInMonths = Math.round(diffInDays / 30);
+    const diffInMonths = Math.floor(diffInDays / 30);
     if (diffInMonths < 12) {
       return `${diffInMonths}mo ago`;
     }
 
-    const diffInYears = Math.floor(diffInDays / 365);
+    const diffInYears = Math.max(1, Math.floor(diffInDays / 365));
     return `${diffInYears}y ago`;
   } catch (error) {
     return 'recently'; // More user-friendly fallback

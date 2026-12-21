@@ -284,7 +284,7 @@ const formatRelativeTime = (timestamp: string | number | Date): string => {
 
 
 
-    const diffInMonths = Math.round(diffInDays / 30);
+    const diffInMonths = Math.floor(diffInDays / 30);
 
     if (diffInMonths < 12) {
 
@@ -294,7 +294,7 @@ const formatRelativeTime = (timestamp: string | number | Date): string => {
 
 
 
-    const diffInYears = Math.floor(diffInDays / 365);
+    const diffInYears = Math.max(1, Math.floor(diffInDays / 365));
 
     return `${diffInYears}y ago`;
 

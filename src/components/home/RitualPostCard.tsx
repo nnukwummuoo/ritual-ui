@@ -8,6 +8,7 @@ import CommentModal from "@/components/CommentModal";
 import { StoryProvider } from "@/contexts/StoryContext";
 import { getImageSource } from "@/lib/imageUtils";
 import GoldCoin from "@/app/message/_components/GoldCoin";
+import FollowAuthorButton from "@/components/FollowAuthorButton";
 import SendGoldModal from "@/app/message/_components/SendGoldModal";
 import { GifterAvatar, GiftersModal, fmtGold, useRitualGifters } from "@/components/RitualGifters";
 
@@ -333,7 +334,8 @@ const RitualPostCard: React.FC<Props> = ({ ritual, loggedInUserId, username }) =
         <p className="text-sm font-semibold text-white">{ritual.title}</p>
       </div>
       <div className="flex items-center justify-between gap-3 px-4 pb-3 pt-2">
-        <div className="flex items-center gap-4 text-slate-400">
+       <div className="flex items-center gap-4 text-slate-400">
+          <FollowAuthorButton authorId={ritual.userId} variant="bar" />
           <button type="button" onClick={handleLike} className="flex items-center gap-1.5 text-sm">
             <Heart size={18} className={liked ? "text-[#9b59f5]" : ""} fill={liked ? "#9b59f5" : "none"} />
             <span>{likeCount}</span>
