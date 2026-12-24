@@ -515,12 +515,14 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
         }
       }
 
-      // Filter by search query (name)
+     // Filter by search query (name): ignores case, accents, extra spaces and word order
       let matchesSearch = true;
-      const activeSearchQuery = filterState.searchQuery || nameSearchQuery;
+      const norm = (v: any) =>
+        String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+      const activeSearchQuery = norm(filterState.searchQuery || nameSearchQuery);
       if (activeSearchQuery) {
-        const creatorName = (creator.name || "").toLowerCase();
-        matchesSearch = creatorName.includes(activeSearchQuery.toLowerCase());
+        const creatorName = norm(creator.name);
+        matchesSearch = activeSearchQuery.split(" ").every((w) => creatorName.includes(w));
       }
 
       const sortBy = activeSortBy;
@@ -582,71 +584,11 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
   }, [sortedList, currentPage]);
 
   const totalPages = Math.ceil(sortedList.length / itemsPerPage);
-  // const renderCreators = () => {
-  //   if (loading) {
-  //     return (
-  //       <SkeletonTheme baseColor="#202020" highlightColor="#444">
-  //         <div className="w-full p-4 space-y-4">
-  //           <div className="grid grid-cols-2 gap-2 mt-4 mb-12 md:grid-cols-3">
-  //             {Array(8)
-  //               .fill(0)
-  //               .map((_, index) => (
-  //                 <div
-  //                   key={index}
-  //                   className="relative overflow-hidden rounded"
-  //                 >
-  //                   <Skeleton
-  //                     width="100%"
-  //                     height={256}
-  //                     className="rounded h-64 sm:h-80 md:h-96"
-  //                   />
-  //                   <div className="absolute bottom-1 left-1 space-y-1">
-  //                     <Skeleton width={60} height={20} className="rounded-lg" />
-  //                     <Skeleton width={80} height={20} className="rounded-lg" />
-  //                     <Skeleton width={50} height={20} className="rounded-lg" />
-  //                   </div>
-  //                 </div>
-  //               ))}
-  //           </div>
-  //         </div>
-  //       </SkeletonTheme>
-  //     );
-  //   }
 
-  //   if (!list.length) {
-  //     return (
-  //       <div className="mt-6 text-sm text-slate-400">
-  //         {user?.session?._id ? "No portfolio yet." : "No creators found."}
-  //       </div>
-  //     );
-  //   }
-
-  //   if (!sortedList.length && list.length > 0) {
-  //     return (
-  //       <div className="mt-6 text-sm text-slate-400">
-  //         No creators found for {categoryButton !== "All" ? `"${categoryButton}" category` : ""} {regionFilter && regionFilter !== "All" ? `in "${regionFilter}" region` : ""}.
-  //       </div>
-  //     );
-  //   }
-
-  //   return (
-  //     <ul className="grid grid-cols-2 gap-2 mt-4 mb-12 md:grid-cols-3">
-  //       {sortedList.map((value: CreatorCardProps) => (
-  //         <li key={value.creator_portfolio_id || Math.random().toString(36)} className="relative">
-  //           <CreatorCard {...value} />
-  //           {/* VIP Badge - positioned at page level on top of verified creators */}
-  //           {value.isVip && (
-  //             <div className="absolute -top-1 left-20 ">
-  //               <VIPBadge size="xxl" isVip={value.isVip} vipEndDate={value.vipEndDate} />
-  //             </div>
-  //           )}
-  //         </li>
-  //       ))}
-  //     </ul>
-  //   );
-  // };
-
-
+  // Any new filter or search starts again from page 1
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [categoryButton, filterState, nameSearchQuery]);
 
 
 

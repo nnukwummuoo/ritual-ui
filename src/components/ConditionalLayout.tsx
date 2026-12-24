@@ -11,7 +11,6 @@ import ShouldRenderPopUp from "@/components/ShouldRenderPopUp";
 import CreatorCards from "@/components/home/CreatorCards";
 import RitualsCard from "@/components/home/RitualsCard";
 import UnauthenticatedPromoModal from "@/components/UnauthenticatedPromoModal";
-import PromotionalBanner from "@/components/home/PromotionalBanner";
 import { FaSignInAlt } from "react-icons/fa";
 
 interface ConditionalLayoutProps {

@@ -403,8 +403,25 @@ const handlePreview = (song: typeof SONGS[0]) => {
             real, anything yours. Rituals live for <strong style={{ color: '#f1f5f9' }}>30 days</strong>, and are archived to your profile forever, keeping your fans coming back every day.
           </p>
 
+          <div style={{
+            display: 'flex', alignItems: 'center', gap: 14, maxWidth: 620, marginBottom: 20,
+            background: 'linear-gradient(135deg, rgba(212,168,83,.12), rgba(212,168,83,.04))',
+            border: '1px solid rgba(212,168,83,.28)', borderRadius: 14, padding: '14px 16px',
+          }}>
+            <span style={{
+              width: 38, height: 38, borderRadius: 11, flexShrink: 0,
+              background: 'rgba(212,168,83,.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19,
+            }}>🪙</span>
+            <div>
+              <div style={{ fontSize: 14, fontWeight: 700, color: '#f5d98b', marginBottom: 2 }}>Earn Gold from your Rituals</div>
+              <div style={{ fontSize: 12.5, color: '#94a3b8', lineHeight: 1.55 }}>
+                Fans can send you Gold right on any Ritual. Every gift goes straight to your earnings, and you can request a payout to your USDT or USDC wallet.
+              </div>
+            </div>
+          </div>
+
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            {[['🖼', 'Exactly 15 panels'], ['📝', 'Each panel has a subtitle'], ['⏰', 'Lives for 30 days'], ['🎵', 'Add a song']].map(([icon, label]) => (
+            {[['🖼', 'Exactly 15 panels'], ['📝', 'Each panel has a subtitle'], ['⏰', 'Lives for 30 days'], ['🎵', 'Add a song'], ['🪙', 'Earn Gold']].map(([icon, label]) => (
               <div key={label} style={{
                 display: 'flex', alignItems: 'center', gap: 8,
                 background: '#0e1220', border: '1px solid rgba(255,255,255,.07)',

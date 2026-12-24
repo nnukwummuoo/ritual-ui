@@ -18,6 +18,34 @@ self.addEventListener('push', (event) => {
   console.log('Push SW: Push event received', event);
   console.log('Push SW: Event data:', event.data ? event.data.text() : 'No data');
 
+  // Declarative Web Push payload (W3C): pass the nested notification straight to showNotification()
+  if (event.data) {
+    let declarative = null;
+    try {
+      const p = event.data.json();
+      if (p && p.web_push === 8030 && p.notification) declarative = p.notification;
+    } catch (e) {}
+
+    if (declarative) {
+      const { title, navigate, ...rest } = declarative;
+      event.waitUntil(
+        self.registration.showNotification(title || 'Mmeko', {
+          icon: '/icons/m-logo.png',
+          badge: '/icons/m-logo.png',
+          requireInteraction: true,
+          vibrate: [200, 100, 200],
+          actions: [
+            { action: 'open', title: 'Open App', icon: '/icons/m-logo.png' },
+            { action: 'close', title: 'Close', icon: '/icons/m-logo.png' },
+          ],
+          ...rest,
+          data: { ...(rest.data || {}), url: navigate || '/', timestamp: Date.now() },
+        })
+      );
+      return;
+    }
+  }
+
   let notificationData = {
     title: 'Mmeko',
     body: 'You have a new notification',

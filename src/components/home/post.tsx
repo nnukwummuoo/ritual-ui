@@ -31,8 +31,7 @@ import RitualsCard from "./RitualsCard";
 import NewRitualCard from "./NewRitualCard";
 import TopCreators from "./TopCreators";
 import TopFans from "./TopFans";
-import SafetyRulesBanner from "./SafetyRulesBanner";
-import PromotionalBanner from "./PromotionalBanner";
+import InstallBanner from "./InstallBanner";
 import HowItWorksCard from "./HowItWorksCard";
 import StartGettingRequestsBanner from "./StartGettingRequestsBanner";
 import axios from "axios";
@@ -708,7 +707,7 @@ const [feedRituals, setFeedRituals] = React.useState<FeedRitual[]>([]);
   return (
     <div className="flex flex-col gap-4">
   {/* Promotional Banner - At the top before first post */}
-<div className="mx-auto max-w-[30rem] w-full"><PromotionalBanner /></div>
+<div className="mx-auto max-w-[30rem] w-full"><InstallBanner /></div>
 <div className="mx-auto max-w-[30rem] w-full"><StartGettingRequestsBanner /></div>
 
      {firstRituals.length > 0 && (

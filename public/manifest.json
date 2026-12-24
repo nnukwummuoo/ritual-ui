@@ -8,6 +8,11 @@
   "theme_color": "#080b14",
   "orientation": "portrait-primary",
   "scope": "/",
+  "id": "/",
+  "prefer_related_applications": false,
+  "related_applications": [
+    { "platform": "webapp", "url": "https://mmeko.com/manifest.json" }
+  ],
   "lang": "en",
   "categories": [
     "social",

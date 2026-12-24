@@ -195,22 +195,13 @@ const [likeCounts, setLikeCounts] = useState<Record<string, number>>({});
 
             {/* Bottom info — visible on hover */}
 <div className="absolute bottom-0 left-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-  <p className="text-white text-[9px] font-semibold line-clamp-1 mb-0.5">{ritual.title}</p>
-  <div className="flex items-center gap-2 text-[8px] text-gray-300">
-    <button
-      onClick={(e) => handleLike(e, ritual._id)}
-      className="flex items-center gap-0.5 transition-colors"
-      style={{ color: likedIds.has(ritual._id) ? '#ef4444' : undefined }}
-    >
-      <IoHeartOutline className="w-2.5 h-2.5" />
-      {likeCounts[ritual._id] ?? ritual.likes ?? 0}
-    </button>
+  
     <span className="flex items-center gap-0.5">
       <IoEyeOutline className="w-2.5 h-2.5" />
       {ritual.views || 0}
     </span>
     <span>{ritual.panels?.length || 0} panels</span>
-  </div>
+
 </div>
 
             {/* Hover tint */}
