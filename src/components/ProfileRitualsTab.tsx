@@ -196,12 +196,14 @@ const [likeCounts, setLikeCounts] = useState<Record<string, number>>({});
             {/* Bottom info — visible on hover */}
 <div className="absolute bottom-0 left-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
   
+  <div className="flex items-center gap-2 text-[8px] text-gray-300">
+    
     <span className="flex items-center gap-0.5">
       <IoEyeOutline className="w-2.5 h-2.5" />
       {ritual.views || 0}
     </span>
-    <span>{ritual.panels?.length || 0} panels</span>
-
+    
+  </div>
 </div>
 
             {/* Hover tint */}
