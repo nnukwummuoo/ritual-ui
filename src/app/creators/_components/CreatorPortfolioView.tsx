@@ -910,7 +910,18 @@ const [urlCopied, setUrlCopied] = useState(false);
     className="mcp-btn-rq"
     onClick={() => {
       if (!Cantchat()) { toast.info("This action is meant for fans", { autoClose: 2000 }); return; }
-      if (!userid) { toast.info("login to access this operation", { autoClose: 2000 }); return; }
+     if (!userid) { toast.info("login to access this operation", { autoClose: 2000 }); return; }
+      const have = parseFloat(profile.balance) || 0;
+      const need = parseFloat(creator.price) || 0;
+      if (have < need) {
+        toast.error(
+          creator.hosttype?.toLowerCase() === "fan call"
+            ? `Insufficient gold! You need at least ${need} gold (1 minute) to request a call but only have ${have} gold.`
+            : `Insufficient gold! You need ${need} gold but only have ${have} gold.`
+        );
+        setTimeout(() => navigate("/buy-gold"), 1500);
+        return;
+      }
       setShowRequestDetails(true);
     }}
   >
@@ -1260,7 +1271,7 @@ const [urlCopied, setUrlCopied] = useState(false);
         )}
 
         {showRequestDetails && (
-          <RequestDetailsForm onDone={handleRequestDetailsSubmit} onCancel={() => setShowRequestDetails(false)} creatorName={creator.name} creatorType={creator.hosttype} price={parseFloat(creator.price) || 0} creatorPhoto={creator.userPhotolink || ""} creatorActive={creator.active || false} userBalance={parseFloat(profile.balance) || 0} isFanVerified={isFanVerified} preferredLocation={creator.preferredLocation || ""} locationFixed={creator.locationFixed === true} />
+          <RequestDetailsForm onDone={handleRequestDetailsSubmit} onCancel={() => setShowRequestDetails(false)} creatorName={creator.name} creatorType={creator.hosttype} price={parseFloat(creator.price) || 0} creatorPhoto={creator.userPhotolink || ""} creatorActive={creator.active || false} userBalance={parseFloat(profile.balance) || 0} isFanVerified={isFanVerified} onInsufficientGold={() => navigate("/buy-gold")} preferredLocation={creator.preferredLocation || ""} locationFixed={creator.locationFixed === true} />
         )}
 
         {showSharePopup && (

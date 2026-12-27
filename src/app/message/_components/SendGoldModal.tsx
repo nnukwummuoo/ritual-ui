@@ -19,6 +19,7 @@ type Props = {
   onSent: (message: SentMessage) => void;
   mode?: "chat" | "ritual";
   ritualId?: string;
+  recipientIsCreator?: boolean; // false = the person being chatted with isn't a verified creator
 };
 
 const QUICK = [10, 50, 100, 500];
@@ -34,7 +35,7 @@ const getToken = () => {
   return "";
 };
 
-export default function SendGoldModal({ open, onClose, toid, toName, onSent, mode = "chat", ritualId }: Props) {
+export default function SendGoldModal({ open, onClose, toid, toName, onSent, mode = "chat", ritualId, recipientIsCreator }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [balance, setBalance] = useState(0);
@@ -134,6 +135,19 @@ const res = await axios.post(
                {mode === "ritual"
                   ? "Only fans can send Gold on rituals. When a fan loves your ritual, they can gift you right here, and it goes straight to your earnings."
                   : "Only fans can send Gold in chat. If you'd like to be gifted, ask your fan to send you some Gold. It goes straight to your earnings."}
+              </p>
+              <button
+                onClick={onClose}
+                className="mt-5 w-full rounded-xl border border-white/10 bg-white/5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              >
+                Got it
+              </button>
+            </>
+         ) : recipientIsCreator === false ? (
+            <>
+              <h3 className="mt-4 text-lg font-bold text-white">Verified creators only</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                You can only send Gold gifts to verified creators.
               </p>
               <button
                 onClick={onClose}

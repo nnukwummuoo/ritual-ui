@@ -2025,9 +2025,16 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
         </div>
       </div>
 
-      <SendGoldModal
+     <SendGoldModal
         open={showGold}
         onClose={() => setShowGold(false)}
+        recipientIsCreator={
+          viewingProfile.status === "succeeded" &&
+          finalCreatorPortfolioId &&
+          viewingProfile.userId === decodeURIComponent(finalCreatorPortfolioId)
+            ? !!viewingProfile.creator_verified
+            : undefined
+        }
         toid={finalCreatorPortfolioId ? decodeURIComponent(finalCreatorPortfolioId) : ""}
         toName={chatfirstname ? `${chatfirstname}`.trim() : chatusername}
         onSent={(m) => {

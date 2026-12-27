@@ -17,6 +17,7 @@ interface RequestDetailsFormProps {
   creatorActive?: boolean;
  userBalance?: number;
   isFanVerified?: boolean;
+   onInsufficientGold?: () => void;
   preferredLocation?: string;
    locationFixed?: boolean;
 }
@@ -35,6 +36,7 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
   creatorActive = false,
  userBalance = 0,
   isFanVerified = false,
+  onInsufficientGold,
   preferredLocation = "",
    locationFixed = false,
 }) => {
@@ -50,7 +52,7 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
   const [curTimeTab, setCurTimeTab] = useState<'AM' | 'PM'>('AM');
   const [viewYear, setViewYear] = useState(new Date().getFullYear());
   const [viewMonth, setViewMonth] = useState(new Date().getMonth());
-  const [showVerifyPopup, setShowVerifyPopup] = useState(false);
+  const [showVerifyPopup, setShowVerifyPopup] = useState(!isFanVerified);
 
   const isFanCall = creatorType.toLowerCase() === "fan call";
 
@@ -487,6 +489,15 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
   className="rdf-btn-request"
   disabled={!isFormValid || loading}
   onClick={() => {
+   if (userBalance < price) {
+      toast.error(
+        isFanCall
+          ? `Insufficient gold! You need at least ${price} gold (1 minute) to request a call but only have ${userBalance} gold.`
+          : `Insufficient gold! You need ${price} gold but only have ${userBalance} gold.`
+      );
+      setTimeout(() => onInsufficientGold?.(), 1500);
+      return;
+    }
     if (!isFanVerified) {
       setShowVerifyPopup(true);
     } else {
@@ -505,8 +516,8 @@ export const RequestDetailsForm: React.FC<RequestDetailsFormProps> = ({
           </button>
           <button className="rdf-btn-cancel" onClick={onCancel}>Cancel</button>
 
-          {showVerifyPopup && (
-  <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[9999] p-4" onClick={() => setShowVerifyPopup(false)}>
+         {showVerifyPopup && (
+  <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[9999] p-4" onClick={() => { setShowVerifyPopup(false); onCancel(); }}>
     <div className="bg-[#111624] rounded-2xl p-6 max-w-sm w-full border border-white/10" onClick={e => e.stopPropagation()}>
       <div style={{ fontSize: 32, textAlign: "center", marginBottom: 16 }}>🛡️</div>
       <h3 className="text-white font-bold text-base mb-3 text-center">Universal Passport</h3>
