@@ -23,7 +23,7 @@ export default function StartGettingRequestsBanner() {
   if (isFanVerified) return null;
 
   const cleanUsername = (username || "").replace(/^@+/, "");
-  const portfolioUrl = `https://mmeko.com/portfolio/${cleanUsername}`;
+  const portfolioUrl = `https://mmeko.com/page/${cleanUsername}`;
 
   const buttonState = hasPortfolio ? "copy" : isCreatorVerified ? "create" : "become";
 
@@ -65,8 +65,8 @@ export default function StartGettingRequestsBanner() {
 
         <div className="flex flex-col gap-2.5 mb-3.5">
           {[
-            ["Set up your Fan Meet or Fan Call portfolio", "add your availability, price and location"],
-            ["Copy your portfolio link", "your unique mmeko link is ready instantly"],
+            ["Set up your Fan Meet or Fan Call page", "add your availability, price and location"],
+            ["Copy your page link", "your unique mmeko link is ready instantly"],
             ["Share it with your fans", "on your other platforms"],
           ].map(([bold, rest], i) => (
             <div key={i} className="flex items-start gap-2.5">
@@ -100,10 +100,10 @@ export default function StartGettingRequestsBanner() {
         ) : buttonState === "copy" ? (
           <>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" stroke="white" strokeWidth="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" stroke="white" strokeWidth="2" strokeLinecap="round"/></svg>
-            Copy Portfolio Link
+            Copy Page Link
           </>
         ) : buttonState === "create" ? (
-          "Create Portfolio"
+          "Create Page"
         ) : (
           "Become a Creator"
         )}

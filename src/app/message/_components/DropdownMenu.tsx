@@ -266,16 +266,16 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ creator_portfolio_id: propC
 
   const handleVideoCallClick = () => {
     console.log("🎥 [VIDEO_CALL] Clicked video call button");
-    console.log("🎥 [VIDEO_CALL] Creator Portfolio ID:", creatorPortfolioId);
-    console.log("🎥 [VIDEO_CALL] Has creator portfolio:", !!creatorPortfolioId);
+    console.log("🎥 [VIDEO_CALL] Creator Page ID:", creatorPortfolioId);
+    console.log("🎥 [VIDEO_CALL] Has creator page:", !!creatorPortfolioId);
 
     if (creatorPortfolioId) {
       const targetUrl = `/creators/${creatorPortfolioId}`;
       console.log("🎥 [VIDEO_CALL] Navigating to:", targetUrl);
       router.push(targetUrl);
     } else {
-      console.error("❌ [VIDEO_CALL] No creator portfolio ID available");
-      toast.error("Creator portfolio not found");
+      console.error("❌ [VIDEO_CALL] No creator page ID available");
+      toast.error("Creator page not found");
     }
   };
 

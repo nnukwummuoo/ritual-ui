@@ -98,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const name = encodeURIComponent(c.username);
     return [
       { url: `${SITE}/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.7 },
-      { url: `${SITE}/portfolio/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.8 },
+      { url: `${SITE}/page/${name}`, lastModified, changeFrequency: "daily" as const, priority: 0.8 },
       
     ];
   });

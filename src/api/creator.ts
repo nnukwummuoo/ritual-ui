@@ -3,10 +3,10 @@
 import backend from "@/api/backendApi";
 
 // -----------------------------
-// Create Portfolio (URLs for photolink)
+// Create Page (URLs for photolink)
 // -----------------------------
 // -----------------------------
-// Create Portfolio (photolinks always strings)
+// Create Page (photolinks always strings)
 // -----------------------------
 export async function createCreatorMultipart(params: {
   token: string;
@@ -107,7 +107,7 @@ export async function getAllCreators() {
 }
 
 // -----------------------------
-// Edit Portfolio (multipart)
+// Edit Page (multipart)
 // -----------------------------
 export async function editCreatorMultipart(params: {
   token: string;
@@ -155,7 +155,7 @@ export async function editCreatorMultipart(params: {
 }
 
 // -----------------------------
-// Check if User Has Portfolio
+// Check if User Has Page
 // -----------------------------
 export async function checkUserPortfolio(params: { userid: string; token?: string }) {
   const { userid, token } = params;

@@ -144,7 +144,7 @@ export default function VerifiedUserForm() {
       .then(r => {
         setAppStatus(r.status);
         if (r.status==="pending") setShowModal(true);
-        // Make sure we know whether they already have a portfolio before
+        // Make sure we know whether they already have a page before
         // deciding what the approved screen's CTA should say/do.
         if (r.status==="approved") dispatch(getprofile({ userid: userId, token }));
       })
@@ -314,7 +314,7 @@ export default function VerifiedUserForm() {
           <div className="expect-title">🔔 What happens when you&apos;re approved</div>
           <div className="expect-item"><div className="expect-icon ei-purple">📩</div><div className="expect-text"><strong>You&apos;ll get notified immediately</strong> — a notification the moment your application is approved or if we need anything from you.</div></div>
           <div className="expect-item"><div className="expect-icon ei-green">✅</div><div className="expect-text"><strong>Verified creator badge</strong> — your profile gets a verified badge, building instant trust with fans browsing mmeko.</div></div>
-          <div className="expect-item"><div className="expect-icon ei-teal">💸</div><div className="expect-text"><strong>Start accepting fan requests</strong> — you can set up your portfolio, price, choose your availability and start earning from fan meet &amp; greets immediately.</div></div>
+          <div className="expect-item"><div className="expect-icon ei-teal">💸</div><div className="expect-text"><strong>Start accepting fan requests</strong> — you can set up your page, price, choose your availability and start earning from fan meet &amp; greets immediately.</div></div>
           <div className="expect-item"><div className="expect-icon ei-gold">⚡</div><div className="expect-text"><strong>Instant payouts</strong> — every fan request is paid upfront. You request a cashout anytime and it&apos;s instant.</div></div>
         </div>
         <div className="dos-card">
@@ -406,33 +406,33 @@ export default function VerifiedUserForm() {
         </div>
         <div className="apr-status-tag">✓ Application Approved</div>
         <div className="apr-status-title">You&apos;re officially<br/><em>a mmeko creator</em></div>
-        <p className="apr-status-sub">Your identity has been verified and your creator application is approved. You&apos;re ready to build your portfolio and start earning.</p>
+        <p className="apr-status-sub">Your identity has been verified and your creator application is approved. You&apos;re ready to build your page and start earning.</p>
         <div className="apr-badge-row">
           <span style={{ fontSize:15 }}>🛡️</span>
           Verified creator badge is now active on your profile
         </div>
         <div className="apr-next-card">
           <div className="apr-next-title">🚀 Get set up in minutes</div>
-          <div className="apr-next-item"><div className="apr-next-icon ani-purple">🖼️</div><div className="apr-next-text"><strong>Build your portfolio</strong> — add photos, a bio and pricing so fans know what to expect.</div></div>
+          <div className="apr-next-item"><div className="apr-next-icon ani-purple">🖼️</div><div className="apr-next-text"><strong>Build your page</strong> — add photos, a bio and pricing so fans know what to expect.</div></div>
           <div className="apr-next-item"><div className="apr-next-icon ani-teal">🗓️</div><div className="apr-next-text"><strong>Set your availability</strong> — choose the days and times you&apos;re open for meets, dates and calls.</div></div>
           <div className="apr-next-item"><div className="apr-next-icon ani-green">💸</div><div className="apr-next-text"><strong>Start earning</strong> — every request is paid upfront, and you can cash out instantly whenever you like.</div></div>
         </div>
         {myPortfolioId ? (
           <div className="apr-cta-card">
             <div className="apr-cta-title">✓ You&apos;re all set up</div>
-            <div className="apr-cta-text">Your portfolio is live — fans can already find and book you.</div>
+            <div className="apr-cta-text">Your page is live — fans can already find and book you.</div>
           </div>
         ) : (
           <div className="apr-cta-card">
             <div className="apr-cta-title">💡 One last step</div>
-            <div className="apr-cta-text">Your creator profile isn&apos;t live to fans yet — set up your portfolio next to start accepting requests.</div>
+            <div className="apr-cta-text">Your creator profile isn&apos;t live to fans yet — set up your page next to start accepting requests.</div>
           </div>
         )}
         <button
           className="apr-btn-primary"
           onClick={() => router.push(myPortfolioId ? `/creators/${myPortfolioId}` : "/creator/create")}
         >
-          <span style={{ fontSize:15 }}>✨</span> {myPortfolioId ? "My Portfolio" : "Set Up My Portfolio"}
+          <span style={{ fontSize:15 }}>✨</span> {myPortfolioId ? "My Page" : "Set Up My Page"}
         </button>
         <button className="apr-btn-home" onClick={() => router.push("/")}>Go to Home</button>
       </div>

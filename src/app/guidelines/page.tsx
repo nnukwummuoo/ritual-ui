@@ -36,7 +36,7 @@ const Community = () => {
            <section className="mb-6">
   <h2 className="text-xl font-semibold text-gray-300">🚫 1. No Explicit Content in Public Areas</h2>
   <ul className="mt-2 text-gray-400 list-disc list-inside space-y-2">
-    <li>No visible nipples or genitals on the homepage, ritual page, or portfolio photos.</li>
+    <li>No visible nipples or genitals on the homepage, ritual page, or page photos.</li>
     <li>No simulated sexual acts or sex toys in a sexual context in public areas.</li>
     <li>Cleavage, bikinis, and non-sexual skin exposure are allowed. Content may be suggestive, but not explicit.</li>
     <li>Explicit content is only permitted in Exclusive content sections, direct messages, and PPVs.</li>
@@ -126,7 +126,7 @@ const Community = () => {
                 <ul className="mt-2 text-gray-400 list-disc list-inside space-y-2">
                 <li>Do not misrepresent your identity, age, or intentions.</li>
                 <li>Catfishing or using stolen content will result in immediate removal.</li>
-                <li>All creators must complete ID verification before creating a portfolio. Verified identity builds trust for everyone on the platform.</li>
+                <li>All creators must complete ID verification before creating a page. Verified identity builds trust for everyone on the platform.</li>
                   <li>All fans must verify their mmeko account by uploading a government ID and a selfie holding that ID before they can book. Creators only receive booking requests from verified fans and can review the fan's ID and selfie before accepting. This ensures every meet starts with trust and safety.</li>
                 </ul>
             </section>
@@ -153,7 +153,7 @@ const Community = () => {
            <section className="mb-6">
                 <h2 className="text-xl font-semibold text-gray-300">📈 13. Fair Rankings</h2>
                 <p className="mt-2 text-gray-400">
-            Creator rankings are based on merit. They blend how reliably a creator completes bookings, how often and how quickly they reply to fans, real portfolio views from registered users, profile quality and current online status. New creators also receive a temporary visibility boost during their first weeks. Rankings cannot be bought. Cancelling a booking after accepting it, or letting an accepted booking expire, lowers your ranking. Manipulating rankings, views or reply statistics, such as using fake accounts, bots, sending empty replies, or repeatedly viewing your own portfolio, is not allowed and may result in suspension or removal.
+            Creator rankings are based on merit. They blend how reliably a creator completes bookings, how often and how quickly they reply to fans, real page views from registered users, profile quality and current online status. New creators also receive a temporary visibility boost during their first weeks. Rankings cannot be bought. Cancelling a booking after accepting it, or letting an accepted booking expire, lowers your ranking. Manipulating rankings, views or reply statistics, such as using fake accounts, bots, sending empty replies, or repeatedly viewing your own page, is not allowed and may result in suspension or removal.
                 </p>
             </section>
 
@@ -163,7 +163,7 @@ const Community = () => {
                 We review all reported content seriously and act swiftly.
                 </p>
                 <p className="mt-2 text-gray-400">
-  Severe violations — including explicit content in public areas (homepage, ritual page, or portfolio photos), underage content, threats, prostitution offers,
+  Severe violations — including explicit content in public areas (homepage, ritual page, or page photos), underage content, threats, prostitution offers,
   or illegal activity — result in an instant permanent ban with no appeal.
 </p>
             </section>

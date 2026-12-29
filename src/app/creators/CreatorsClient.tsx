@@ -375,7 +375,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
       isOnline: m.isOnline || m.online || m.is_online || m.onlineStatus || m.online_status || m.status === 'online' || false,
     // Following status for ranking - now provided by backend
       isFollowing: m.isFollowing || m.following || m.followingUser || m.is_following || m.following_status || m.followedBy || m.followed_by || false,
-      // "New" badge — permanent, server-computed, tied to first-ever portfolio
+      // "New" badge — permanent, server-computed, tied to first-ever page
       isNew: m.isNew || false,
       rankScore: Number(m.rankScore || 0),
       rankStats: m.rankStats || {},
@@ -631,10 +631,10 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
         <div className="mt-8 flex flex-col items-center rounded-3xl border border-white/[0.07] bg-gradient-to-b from-white/[0.04] to-white/[0.01] px-6 py-16 text-center">
           <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6c63ff]/15 text-2xl">✨</div>
           <p className="text-lg font-bold text-white">
-            {user?.session?._id ? "No portfolio yet" : "No creators found"}
+            {user?.session?._id ? "No page yet" : "No creators found"}
           </p>
           <p className="mt-1 max-w-xs text-sm text-slate-400">
-            {user?.session?._id ? "Create your portfolio to start appearing here." : "Check back soon, new creators join every day."}
+            {user?.session?._id ? "Create your page to start appearing here." : "Check back soon, new creators join every day."}
           </p>
         </div>
       );

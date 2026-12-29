@@ -32,7 +32,7 @@ export async function getCreatorSeo(username: string): Promise<CreatorSeo | null
   }
 }
 
-export function creatorMetadata(seo: CreatorSeo | null, username: string, kind: "portfolio" | "profile"): Metadata {
+export function creatorMetadata(seo: CreatorSeo | null, username: string, kind: "page" | "profile"): Metadata {
   // Not a verified, opted-in creator: keep it out of search engines
   if (!seo) {
     return {
@@ -40,14 +40,14 @@ export function creatorMetadata(seo: CreatorSeo | null, username: string, kind: 
       robots: { index: false, follow: false },
     };
   }
-  const path = kind === "portfolio" ? `/portfolio/${seo.username}` : `/${seo.username}`;
+  const path = kind === "page" ? `/page/${seo.username}` : `/${seo.username}`;
   const title =
-    kind === "portfolio"
+    kind === "page"
       ? `${seo.name} (@${seo.username}) | Book on Mmeko`
       : `${seo.name} (@${seo.username}) | Mmeko`;
   const description =
     ((kind === "profile" && seo.bio) || seo.description || "").replace(/\s+/g, " ").trim().slice(0, 300) ||
-    `${seo.name} is a verified creator on Mmeko${seo.location ? ` in ${seo.location}` : ""}. View the portfolio and book a Fan Call, Fan Meet or Fan Date.`;
+    `${seo.name} is a verified creator on Mmeko${seo.location ? ` in ${seo.location}` : ""}. View the page and book a Fan Call, Fan Meet or Fan Date.`;
 
   return {
     title,
@@ -71,8 +71,8 @@ export function creatorMetadata(seo: CreatorSeo | null, username: string, kind: 
   };
 }
 
-export function creatorJsonLd(seo: CreatorSeo, kind: "portfolio" | "profile") {
-  const path = kind === "portfolio" ? `/portfolio/${seo.username}` : `/${seo.username}`;
+export function creatorJsonLd(seo: CreatorSeo, kind: "page" | "profile") {
+  const path = kind === "page" ? `/page/${seo.username}` : `/${seo.username}`;
   return JSON.stringify({
     "@context": "https://schema.org",
     "@type": "ProfilePage",

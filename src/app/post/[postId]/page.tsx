@@ -70,7 +70,7 @@ export default async function Page({ params }: Props) {
           "@type": "Person",
           name: post.name,
           alternateName: `@${post.username}`,
-          url: `${SITE}/portfolio/${post.username}`,
+          url: `${SITE}/page/${post.username}`,
         },
       }).replace(/</g, "\\u003c")
     : null;

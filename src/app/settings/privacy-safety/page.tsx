@@ -90,7 +90,7 @@ const PrivacySafetyPage = () => {
               <div>
                 <h4 className="text-base font-semibold text-white">Hide from search engines</h4>
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
-                  Ask Google and other search engines not to list your profile and portfolio pages.
+                  Ask Google and other search engines not to list your profile and page pages.
                 </p>
               </div>
             </div>

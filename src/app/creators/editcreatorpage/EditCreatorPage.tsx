@@ -305,7 +305,7 @@ const tourAvailableCities = useMemo(() => {
     hosttype === "Fan call" ? "per minute" : hosttype === "Fan date" ? "per date" : "per meet";
 
   // If Redux is empty (e.g. hard refresh wiped it), try re-fetching using the
-  // portfolio id we stashed in sessionStorage right before navigating here.
+  // page id we stashed in sessionStorage right before navigating here.
   useEffect(() => {
     if (creator && creator_portfolio_id) {
       if (rehydrating) setRehydrating(false);
@@ -536,15 +536,15 @@ if (matched?.isoCode && creator.state) {
         files: filesToUpload,
       });
 
-      toast.success("Portfolio updated successfully");
+      toast.success("Page updated successfully");
       if (adminMode) {
         onSuccess?.();
         return;
       }
       window.location.href = `/creators/${creator_portfolio_id}`;
     } catch (err: any) {
-      console.error("Failed to update portfolio", err);
-      toast.error(typeof err === "string" ? err : "Failed to update portfolio");
+      console.error("Failed to update page", err);
+      toast.error(typeof err === "string" ? err : "Failed to update page");
     } finally {
       setdisablebut(false);
       setLoading(false);
@@ -598,7 +598,7 @@ if (matched?.isoCode && creator.state) {
 };
 
   return (
-    <div className="mcp-edit-portfolio" style={adminMode ? { minHeight: "auto" } : undefined}>
+    <div className="mcp-edit-page" style={adminMode ? { minHeight: "auto" } : undefined}>
     
 
       {/* NAV */}
@@ -615,8 +615,8 @@ if (matched?.isoCode && creator.state) {
 
       <div className="page">
         {/* HEADER */}
-        <div className="page-tag">✦ Edit Portfolio</div>
-        <div className="page-title">{adminMode ? "Edit User Portfolio" : "Edit Your Portfolio"}</div>
+        <div className="page-tag">✦ Edit Page</div>
+        <div className="page-title">{adminMode ? "Edit User Page" : "Edit Your Page"}</div>
         <p className="page-sub">Set up your creator profile so fans can discover and book a meet &amp; greet with you.</p>
 
         {/* PERSONAL INFO */}
@@ -1315,7 +1315,7 @@ When you request a payout, you receive the full $2 USD.
         <hr style={{ border: "none", borderTop: "1px solid rgba(255,255,255,0.07)", margin: "28px 0", height: 0, background: "none" }} />
 
         {/* PHOTOS */}
-        <div className="sec-label">Portfolio Photos</div>
+        <div className="sec-label">Page Photos</div>
         <div className="photos-grid">
           {displayedSlots.map((slot, slotIndex) => {
             if (!slot) {
@@ -1420,7 +1420,7 @@ When you request a payout, you receive the full $2 USD.
 
       <style jsx>{`
         *,*::before,*::after{box-sizing:border-box;}
-        .mcp-edit-portfolio{
+        .mcp-edit-page{
           --bg:#080b14;--bg2:#0b0f1c;--bg3:#0e1220;
           --card:#111624;--card2:#161b2e;
           --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.04);

@@ -10,7 +10,7 @@ const cleanName = (raw: string) => decodeURIComponent(raw || "").split(",")[0];
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params;
   const name = cleanName(username);
-  return creatorMetadata(await getCreatorSeo(name), name, "portfolio");
+  return creatorMetadata(await getCreatorSeo(name), name, "page");
 }
 
 export default async function Page({ params }: Props) {
@@ -21,7 +21,7 @@ export default async function Page({ params }: Props) {
       {seo && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: creatorJsonLd(seo, "portfolio") }}
+          dangerouslySetInnerHTML={{ __html: creatorJsonLd(seo, "page") }}
         />
       )}
       <PortfolioClient fallback={seo ? <PortfolioSummary seo={seo} /> : undefined} />

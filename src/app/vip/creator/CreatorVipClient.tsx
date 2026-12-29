@@ -160,7 +160,7 @@ const CreatorVIPPage = () => {
               <h2 className="text-lg sm:text-xl font-extrabold text-white">VIP never changes how you rank.</h2>
               <p className="mt-2 text-[13.5px] leading-relaxed text-slate-300">
                 There is no paid boost, no ads and no paid placement on Mmeko, and VIP is not counted anywhere in the ranking.
-                Creators rise because of real work: bookings they complete, how quickly they reply, how often their portfolio is viewed and how complete it is.
+                Creators rise because of real work: bookings they complete, how quickly they reply, how often their page is viewed and how complete it is.
                 A VIP creator and a free creator with the same record rank exactly the same.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -201,7 +201,7 @@ const CreatorVIPPage = () => {
         {/* ── Badge & presence ── */}
         <div className="grid md:grid-cols-2 gap-5">
           <Section title="Stand out" icon="🦁">
-            <Perk title="Golden Lion badge" text="On your profile, portfolio, messages, and comments." />
+            <Perk title="Golden Lion badge" text="On your profile, page, messages, and comments." />
             <Perk title="Lion entrance effect" text="A golden lion animation when you step into VIP chats and profiles." />
             
           </Section>
@@ -215,7 +215,7 @@ const CreatorVIPPage = () => {
         <Section title="Travel Mode" icon="✈️">
           <Perk
             title="Schedule tours"
-            text="Heading somewhere new? Put your tour on your portfolio so fans in that city know when you're coming. Old tour dates that have passed won&apos;t be seen by fans in that city."
+            text="Heading somewhere new? Put your tour on your page so fans in that city know when you're coming. Old tour dates that have passed won&apos;t be seen by fans in that city."
           />
         </Section>
 
@@ -240,9 +240,9 @@ const CreatorVIPPage = () => {
             {[
               ["1", "Complete what you accept", "Bookings and calls that fans mark complete are the strongest signal."],
               ["2", "Reply to your fans", "Quick, consistent replies lift your response rate and speed."],
-              ["3", "Get your portfolio seen", "Views from registered users add to your score, so share your booking page."],
+              ["3", "Get your page seen", "Views from registered users add to your score, so share your booking page."],
               ["4", "Be online", "Being online right now gives you a small live lift."],
-              ["5", "Keep your portfolio complete", "Photos, a good description and your availability all count."],
+              ["5", "Keep your page complete", "Photos, a good description and your availability all count."],
               ["6", "Don't let bookings expire", "Accepted bookings that run out, or are cancelled, lower your score."],
             ].map(([n, t, d]) => (
               <div key={n} className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">

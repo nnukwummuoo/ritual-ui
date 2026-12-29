@@ -13,7 +13,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SP }): 
   const p = Math.max(1, parseInt(page || "1", 10) || 1);
   const title = p > 1 ? `Browse Verified Creators – Page ${p} | Mmeko` : "Browse Verified Creators | Mmeko";
   const description =
-    "Browse verified creators on Mmeko and book a Fan Call, Fan Meet or Fan Date. View portfolios, rates and availability.";
+    "Browse verified creators on Mmeko and book a Fan Call, Fan Meet or Fan Date. View pages, rates and availability.";
   const url = p > 1 ? `${SITE}/creators?page=${p}` : `${SITE}/creators`;
 
   // Same cached fetch the page uses, so this adds no extra request.
@@ -44,7 +44,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
     itemListElement: creators.map((c, i) => ({
       "@type": "ListItem",
       position: (p - 1) * PAGE_SIZE + i + 1,
-      url: `${SITE}/portfolio/${c.username}`,
+      url: `${SITE}/page/${c.username}`,
       name: c.name,
     })),
   };
@@ -59,7 +59,7 @@ export default async function Page({ searchParams }: { searchParams: SP }) {
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         {creators.map((c) => (
           <li key={c.username} className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#111624]">
-            <Link href={`/portfolio/${c.username}`} className="block">
+            <Link href={`/page/${c.username}`} className="block">
               {c.photo && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={c.photo} alt={`${c.name} on Mmeko`} loading="lazy" className="h-56 w-full object-cover sm:h-72" />

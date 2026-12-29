@@ -394,7 +394,7 @@ const removeTour = (index: number) => {
     }
   }, [profile, reduxUserId, userid, dispatch, name, adminMode, targetUserName]);
 
-  // ── Check if user already has a portfolio ────────────────────────────────
+  // ── Check if user already has a page ────────────────────────────────
   useEffect(() => {
     const checkExistingPortfolio = async () => {
       const currentUserId = adminMode ? userid : (reduxUserId || userid);
@@ -402,7 +402,7 @@ const removeTour = (index: number) => {
       try {
         const response = await checkUserPortfolio({ userid: currentUserId, token });
         if (response.ok && response.hasPortfolio) {
-          toast.error("Portfolio already exists", { autoClose: false });
+          toast.error("Page already exists", { autoClose: false });
           setdisablebut(true);
         }
       } catch {}
@@ -471,7 +471,7 @@ const removeTour = (index: number) => {
       const response = await createCreatorMultipart({ token, userid, data, photolink });
       const hostid = response?.hostid || response?.data?.hostid || response?._id || response?.id || response?.data?._id;
 
-      toast.success("Portfolio created successfully", { autoClose: 3000 });
+      toast.success("Page created successfully", { autoClose: 3000 });
       try { sessionStorage.removeItem(DRAFT_KEY); } catch {}
       if (adminMode) {
         setLoading(false);
@@ -486,7 +486,7 @@ const removeTour = (index: number) => {
       const data = err?.response?.data;
       const serverMsg = data?.message || data?.msg || data?.error || err?.message;
       const detail = typeof data === "object" ? JSON.stringify(data).slice(0, 400) : String(data || "");
-      const msg = serverMsg ? String(serverMsg) : "Failed to create portfolio";
+      const msg = serverMsg ? String(serverMsg) : "Failed to create page";
       toast.error(`${status ? `[${status}]` : ""}${msg}${detail && serverMsg !== detail ? `\n${detail}` : ""}`, { autoClose: 6000 });
       setdisablebut(false);
       setLoading(false);
@@ -555,10 +555,10 @@ const removeTour = (index: number) => {
 
         {/* ── PAGE HEADER ── */}
         <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#6c63ff]/20 bg-[#6c63ff]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#a89cff]">
-          ✦ Creator Portfolio
+          ✦ Creator Page
         </div>
         <h1 className="mb-1.5 text-[22px] font-extrabold tracking-tight text-white">
-  {adminMode ? `Create Portfolio for ${targetUserName || "User"}` : "Create Your Portfolio"}
+  {adminMode ? `Create Page for ${targetUserName || "User"}` : "Create Your Page"}
 </h1>
         <p className="mb-8 text-[13px] leading-relaxed text-slate-400">
           Set up your creator profile so fans can discover and book a meet &amp; greet with you.
@@ -1228,7 +1228,7 @@ When you request a payout, you receive the full $2 USD.
         <Divider />
 
         {/* ── PORTFOLIO PHOTOS ── */}
-        <SectionLabel>Portfolio Photos</SectionLabel>
+        <SectionLabel>Page Photos</SectionLabel>
         <div className="mb-3 grid grid-cols-3 gap-[10px]">
           {displayedSlots.map((slot, index) => {
             if (!slot) {
@@ -1300,7 +1300,7 @@ When you request a payout, you receive the full $2 USD.
             opacity: disablebut || loading ? .4 : 1,
           }}
         >
-          {loading ? "Creating Portfolio..." : "Create Portfolio →"}
+          {loading ? "Creating Page..." : "Create Page →"}
         </button>
 
         <button

@@ -160,8 +160,8 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
  useEffect(() => {
     if (userId && token) {
       dispatch(getNotifications({ userid: userId, token }));
-      // Needed so an approved creator's "Create Portfolio" notification button
-      // can correctly become "My Portfolio" if they already have one.
+      // Needed so an approved creator's "Create Page" notification button
+      // can correctly become "My Page" if they already have one.
       dispatch(getprofile({ userid: userId, token }));
     }
   }, [dispatch, userId, token]);
@@ -362,16 +362,16 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
                   </div>
                 )}
 
-                {/* Application approved → portfolio */}
+                {/* Application approved → page */}
                 {status === "approved" && title === "Application Status" && (
                   <div className="mt-3">
                     {!myPortfolioId && (
                       <p className="text-slate-500 text-xs mb-2">
-                        Your creator profile isn&apos;t live to fans yet — set up your portfolio next to start accepting requests.
+                        Your creator profile isn&apos;t live to fans yet — set up your page next to start accepting requests.
                       </p>
                     )}
                     <Link href={myPortfolioId ? `/creators/${myPortfolioId}` : "/creator/create"} className={actionClass}>
-                      {myPortfolioId ? "My Portfolio" : "Create Portfolio"}
+                      {myPortfolioId ? "My Page" : "Create Page"}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

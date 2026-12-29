@@ -223,7 +223,7 @@ const [urlCopied, setUrlCopied] = useState(false);
   }, [creator?.userid, dispatch]);
 
    useEffect(() => {
-  // Only auto-show to the owner of this portfolio
+  // Only auto-show to the owner of this page
   if (!checkuser()) return;
 
   // Check if they've already seen/dismissed it before
@@ -231,7 +231,7 @@ const [urlCopied, setUrlCopied] = useState(false);
   const alreadyDismissed = localStorage.getItem(dismissedKey);
   if (alreadyDismissed) return;
 
-  // First time the owner is viewing their own portfolio — show it once
+  // First time the owner is viewing their own page — show it once
   setTimeout(() => setShowSharePopup(true), 600);
 }, [creator.hostid, userid]); // re-run once userid resolves
 
@@ -1046,7 +1046,7 @@ const [urlCopied, setUrlCopied] = useState(false);
               <div className="mcp-srule"><div className="mcp-sbullet">1</div>All {creatorServiceTitle.toLowerCase()} sessions are limited to <strong style={{ color: "var(--mcp-text)" }}>{isFanDateCreator ? "1 hour." : "30 minutes."}</strong></div>
               <div className="mcp-srule"><div className="mcp-sbullet">2</div>{creatorServiceTitle} must happen in a <strong style={{ color: "var(--mcp-text)" }}>public place only</strong> — cafés, restaurants, or similar venues.</div>
               <div className="mcp-srule"><div className="mcp-sbullet">3</div>What happens after {isFanDateCreator ? "1 hour" : "30 minutes"} is <strong style={{ color: "var(--mcp-text)" }}>outside the platform&apos;s responsibility.</strong></div>
-              <div className="mcp-sagree">{checkuser() ? "By creating this portfolio you agree to follow these rules." : "By sending a request, you agree to follow these rules."}</div>
+              <div className="mcp-sagree">{checkuser() ? "By creating this page you agree to follow these rules." : "By sending a request, you agree to follow these rules."}</div>
             </div>
           </div>
         )}
@@ -1081,7 +1081,7 @@ const [urlCopied, setUrlCopied] = useState(false);
           <div className="w-full max-w-md overflow-hidden rounded-3xl border border-red-500/20 bg-[#0d1220] shadow-2xl">
             <div className="bg-gradient-to-b from-red-500/15 to-transparent px-6 pb-4 pt-6 text-center">
               <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/15 text-2xl">⚠️</div>
-              <h2 className="text-xl font-extrabold text-white">Delete your portfolio?</h2>
+              <h2 className="text-xl font-extrabold text-white">Delete your page?</h2>
               <p className="mt-1 text-sm text-slate-400">This is permanent and can&apos;t be undone.</p>
             </div>
 
@@ -1089,7 +1089,7 @@ const [urlCopied, setUrlCopied] = useState(false);
               <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">You will lose</p>
               <ul className="space-y-2">
                 {[
-                  ["👁️", "All your portfolio views"],
+                  ["👁️", "All your page views"],
                   ["📩", "Any pending fan requests"],
                   ["🪙", "Any unclaimed gold"],
                 ].map(([icon, text]) => (
@@ -1101,7 +1101,7 @@ const [urlCopied, setUrlCopied] = useState(false);
               </ul>
 
               <div className="mt-4 rounded-xl border border-amber-400/25 bg-amber-400/10 p-3.5 text-[13px] leading-relaxed text-amber-200">
-                📉 Your booking record (completed bookings, completion rate and response rate) may not carry over, so you could rank lower when you create a new portfolio.
+                📉 Your booking record (completed bookings, completion rate and response rate) may not carry over, so you could rank lower when you create a new page.
               </div>
             </div>
 
@@ -1110,7 +1110,7 @@ const [urlCopied, setUrlCopied] = useState(false);
                 onClick={() => handleDeleteConfirm(false)}
                 className="flex-1 rounded-xl border border-white/10 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/[0.06]"
               >
-                Keep my portfolio
+                Keep my page
               </button>
               <button
                 onClick={() => handleDeleteConfirm(true)}
@@ -1298,20 +1298,20 @@ const [urlCopied, setUrlCopied] = useState(false);
         {/* icon */}
         <div style={{ width: 60, height: 60, borderRadius: "50%", background: "linear-gradient(135deg,rgba(108,99,255,.2),rgba(155,89,245,.15))", border: "1px solid rgba(108,99,255,.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, marginBottom: 18 }}>🔗</div>
 
-        <div style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-.02em", marginBottom: 8 }}>Your portfolio is live!</div>
+        <div style={{ fontSize: 19, fontWeight: 800, letterSpacing: "-.02em", marginBottom: 8 }}>Your page is live!</div>
         <div style={{ fontSize: 13.5, color: "#94a3b8", lineHeight: 1.7, marginBottom: 22 }}>
-          Share your portfolio link with fans so they can discover you and send booking requests. The more you share, <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>the more requests you get.</strong>
+          Share your page link with fans so they can discover you and send booking requests. The more you share, <strong style={{ color: "#f1f5f9", fontWeight: 600 }}>the more requests you get.</strong>
         </div>
 
         {/* URL box */}
         <div style={{ display: "flex", background: "#0d1120", border: "1px solid rgba(108,99,255,.25)", borderRadius: 11, overflow: "hidden", marginBottom: 20 }}>
           <div style={{ flex: 1, padding: "12px 14px", fontSize: 12.5, color: "#94a3b8", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-  {typeof window !== "undefined" ? window.location.host : "mmeko.com"}/portfolio/{String(creator.username || "").replace(/^@/, "")}
+  {typeof window !== "undefined" ? window.location.host : "mmeko.com"}/page/{String(creator.username || "").replace(/^@/, "")}
 </div>
           <button
             onClick={async () => {
               await navigator.clipboard.writeText(
-  `${window.location.origin}/portfolio/${String(creator.username || "").replace(/^@/, "")}`
+  `${window.location.origin}/page/${String(creator.username || "").replace(/^@/, "")}`
 ).catch(() => {});
               setUrlCopied(true);
               setTimeout(() => setUrlCopied(false), 2500);
@@ -1336,13 +1336,13 @@ const [urlCopied, setUrlCopied] = useState(false);
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <button
             onClick={async () => {
-              const url = `${window.location.origin}/portfolio/${String(creator.username || "").replace(/^@/, "")}`;
+              const url = `${window.location.origin}/page/${String(creator.username || "").replace(/^@/, "")}`;
               if (navigator.share) await navigator.share({ title: `Book a meet with me on mmeko`, url });
               else { await navigator.clipboard.writeText(url).catch(() => {}); toast.success("Link copied!", { autoClose: 2000 }); }
             }}
             style={{ width: "100%", padding: 14, borderRadius: 12, background: "linear-gradient(135deg,#6c63ff,#9b59f5)", border: "none", color: "white", fontSize: 14, fontWeight: 800, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: "0 4px 20px rgba(108,99,255,.35)" }}
           >
-            🔗 Share My Portfolio
+            🔗 Share My Page
           </button>
           <button
   onClick={() => {

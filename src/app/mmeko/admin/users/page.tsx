@@ -19,8 +19,8 @@ import { getAuthHeaders } from "@/utils/authHeaders";
 import { URL as API_BASE } from "@/api/config";
 const PROD_BASE = process.env.NEXT_PUBLIC_API || "";
 import { verifyfan, rejectfan, updateApplicationDocument, deleteApplicationDocument, adminFillDocument } from "@/store/creatorSlice";
-import CreateCreatorPortfolio from "@/app/creator/CreateCreatorPortfolio";
-import EditCreatorPortfolioForm from "@/app/creators/editcreatorportfolio/EditCreatorPortfolioForm";
+import CreateCreatorPortfolio from "@/app/creator/CreateCreatorPage";
+import EditCreatorPortfolioForm from "@/app/creators/editcreatorportfolio/EditCreatorPage";
 
 interface User {
   _id: string;
@@ -459,7 +459,7 @@ const UserDetailModal: React.FC<UserDetailModalProps> = ({ user, isOpen, onClose
   const [loading, setLoading] = useState(false);
   const [followData, setFollowData] = useState<FollowData>({ followers: [], following: [] });
   const [loadingFollows, setLoadingFollows] = useState(false);
-  const [activeTab, setActiveTab] = useState<'followers' | 'following' | 'posts' | 'portfolio' | 'requests'>('followers');
+  const [activeTab, setActiveTab] = useState<'followers' | 'following' | 'posts' | 'page' | 'requests'>('followers');
   const [showVipManager, setShowVipManager] = useState(false);
   const [vipDuration, setVipDuration] = useState<7 | 30>(30);
   const [grantingVip, setGrantingVip] = useState(false);
@@ -471,7 +471,7 @@ const UserDetailModal: React.FC<UserDetailModalProps> = ({ user, isOpen, onClose
   const [loadingPortfolio, setLoadingPortfolio] = useState(false);
   const [portfolioMode, setPortfolioMode] = useState<'view' | 'create' | 'edit'>('view');
 
-  // Reset when switching users, so the previous user's portfolio never shows
+  // Reset when switching users, so the previous user's page never shows
   useEffect(() => {
     setPortfolioMode('view');
     setCreatorPortfolio(null);
@@ -835,12 +835,12 @@ const FanDocsViewer = useMemo(() => {
         // Reset image index
         setCurrentImageIndex(0);
       } else {
-        console.error('Failed to fetch creator portfolio');
-        toast.error("Failed to fetch creator portfolio");
+        console.error('Failed to fetch creator page');
+        toast.error("Failed to fetch creator page");
       }
     } catch (error) {
-      console.error('Error fetching creator portfolio:', error);
-      toast.error("Failed to fetch creator portfolio");
+      console.error('Error fetching creator page:', error);
+      toast.error("Failed to fetch creator page");
     } finally {
       setLoadingPortfolio(false);
     }
@@ -884,7 +884,7 @@ const FanDocsViewer = useMemo(() => {
       if (activeTab === 'posts') {
         fetchUserPosts(user._id);
       }
-      if (activeTab === 'portfolio' && user.creator_portfolio_id) {
+      if (activeTab === 'page' && user.creator_portfolio_id) {
         fetchCreatorPortfolio(user.creator_portfolio_id);
       }
     }
@@ -980,7 +980,7 @@ const FanDocsViewer = useMemo(() => {
   const handleDeletePortfolio = async () => {
     if (!user?.creator_portfolio_id) return;
 
-    if (!window.confirm("Are you sure you want to delete this creator portfolio? This action cannot be undone and will refund all pending requests.")) {
+    if (!window.confirm("Are you sure you want to delete this creator page? This action cannot be undone and will refund all pending requests.")) {
       return;
     }
 
@@ -1003,8 +1003,8 @@ const FanDocsViewer = useMemo(() => {
 
       if (response.ok) {
         const data = await response.json();
-        toast.success(data.message || "Creator portfolio deleted successfully");
-        // Update user state to reflect portfolio deletion
+        toast.success(data.message || "Creator page deleted successfully");
+        // Update user state to reflect page deletion
         setCreatorPortfolio(null);
         // Update the user in parent component
         await onUpdateUser(user._id, {
@@ -1013,11 +1013,11 @@ const FanDocsViewer = useMemo(() => {
         });
       } else {
         const errorData = await response.json();
-        toast.error(errorData.message || "Failed to delete portfolio");
+        toast.error(errorData.message || "Failed to delete page");
       }
     } catch (error) {
-      console.error('Error deleting portfolio:', error);
-      toast.error("Failed to delete portfolio");
+      console.error('Error deleting page:', error);
+      toast.error("Failed to delete page");
     }
   };
 
@@ -1850,7 +1850,7 @@ const FanDocsViewer = useMemo(() => {
           </span>
         </div>
         <div className="bg-gray-700 rounded-lg p-3">
-          <label className="text-gray-400 text-xs uppercase tracking-wider block mb-1">Portfolio ID</label>
+          <label className="text-gray-400 text-xs uppercase tracking-wider block mb-1">Page ID</label>
           <p className="text-white font-mono text-xs break-all">{user.creator_portfolio_id || "N/A"}</p>
         </div>
         <div className="bg-gray-700 rounded-lg p-3">
@@ -2206,11 +2206,11 @@ const FanDocsViewer = useMemo(() => {
               </div>
             </div>
 
-            {/* Followers, Following, Posts, and Portfolio */}
+            {/* Followers, Following, Posts, and Page */}
             <div className="bg-[#111624] p-4 rounded-lg md:col-span-2">
               <h3 className="text-lg font-semibold text-yellow-500 mb-4">
                 {activeTab === 'posts' ? 'User Posts' :
-                  activeTab === 'portfolio' ? 'Creator Portfolio' :
+                  activeTab === 'page' ? 'Creator Page' :
                     'Followers & Following'}
               </h3>
 
@@ -2265,23 +2265,23 @@ const FanDocsViewer = useMemo(() => {
                 {(
                   <button
                     onClick={() => {
-                      setActiveTab('portfolio');
+                      setActiveTab('page');
                       if (user && user.creator_portfolio_id && !creatorPortfolio) {
                         fetchCreatorPortfolio(user.creator_portfolio_id);
                       }
                     }}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === 'portfolio'
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === 'page'
                       ? 'bg-yellow-500 text-black'
                       : 'bg-gray-700 text-white hover:bg-gray-600'
                       }`}
                   >
-                    Portfolio
+                    Page
                   </button>
                 )}
               </div>
 
               {/* Content */}
-              {activeTab === 'portfolio' ? (
+              {activeTab === 'page' ? (
                 <div className="max-h-[600px] overflow-y-auto">
                   {portfolioMode === 'create' ? (
                     <CreateCreatorPortfolio
@@ -2315,21 +2315,21 @@ const FanDocsViewer = useMemo(() => {
                   ) : loadingPortfolio ? (
                     <div className="flex justify-center items-center py-8">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-yellow-500"></div>
-                      <span className="ml-2 text-white">Loading portfolio...</span>
+                      <span className="ml-2 text-white">Loading page...</span>
                     </div>
                   ) : !creatorPortfolio ? (
                     <div className="text-center py-8">
-                      <p className="text-gray-400 mb-4">No portfolio found</p>
+                      <p className="text-gray-400 mb-4">No page found</p>
                       <button
                         onClick={() => setPortfolioMode('create')}
                         className="bg-yellow-500 text-black px-4 py-2 rounded text-sm font-medium hover:bg-yellow-400"
                       >
-                        Create Portfolio
+                        Create Page
                       </button>
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      {/* Portfolio Header */}
+                      {/* Page Header */}
                       <div className="bg-gray-700 rounded-lg p-4">
                         <div className="flex justify-between items-start mb-4">
                           <div>
@@ -2352,23 +2352,23 @@ const FanDocsViewer = useMemo(() => {
                               onClick={() => setPortfolioMode('edit')}
                               className="bg-yellow-500 text-black px-4 py-2 rounded text-sm font-medium hover:bg-yellow-400"
                             >
-                              Edit Portfolio
+                              Edit Page
                             </button>
                             <button
                               onClick={handleDeletePortfolio}
                               className="bg-red-500 text-white px-4 py-2 rounded text-sm hover:bg-red-600"
                             >
-                              Delete Portfolio
+                              Delete Page
                             </button>
                           </div>
                         </div>
                       </div>
 
-                      {/* Portfolio Images */}
+                      {/* Page Images */}
                       {(() => {
                         // Handle both new creatorfiles structure and legacy photolink
                         const images = (() => {
-                          // Check if portfolio has creatorfiles array (new structure)
+                          // Check if page has creatorfiles array (new structure)
                           if (Array.isArray(creatorPortfolio.creatorfiles) && creatorPortfolio.creatorfiles.length > 0) {
                             return creatorPortfolio.creatorfiles
                               .map((f) => f?.creatorfilelink)
@@ -2400,7 +2400,7 @@ const FanDocsViewer = useMemo(() => {
                             <div className="relative w-full h-[300px] overflow-hidden rounded-md mb-4">
                               <img
                                 src={imageSrc}
-                                alt={`Portfolio image ${currentImageIndex + 1}`}
+                                alt={`Page image ${currentImageIndex + 1}`}
                                 className="w-full h-full object-cover cursor-pointer hover:opacity-90 transition-opacity"
                                 onClick={() => openImageModal(imageSrc)}
                                 onError={(e) => {
@@ -2448,9 +2448,9 @@ const FanDocsViewer = useMemo(() => {
                         );
                       })()}
 
-                      {/* Portfolio Details */}
+                      {/* Page Details */}
                       <div className="bg-gray-700 rounded-lg p-4">
-                        <h4 className="text-lg font-semibold text-yellow-500 mb-4">Portfolio Details</h4>
+                        <h4 className="text-lg font-semibold text-yellow-500 mb-4">Page Details</h4>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div className="space-y-2">
                             <div className="flex justify-between">
@@ -2801,7 +2801,7 @@ const FanDocsViewer = useMemo(() => {
           </div>
         </div>
 
-        {/* Image Modal for Portfolio */}
+        {/* Image Modal for Page */}
         {isImageModalOpen && (
           <div
             className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4"
@@ -2818,7 +2818,7 @@ const FanDocsViewer = useMemo(() => {
             <div className="relative max-w-full max-h-full">
               <img
                 src={selectedImage}
-                alt="Fullscreen portfolio image"
+                alt="Fullscreen page image"
                 className="max-w-full max-h-[90vh] object-contain rounded-lg"
                 onClick={(e) => e.stopPropagation()}
               />
@@ -3315,7 +3315,7 @@ export default function Users(): JSX.Element {
 
 
   const handleDeleteUser = async (userId: string) => {
-    if (window.confirm("Are you sure you want to delete this user? This action cannot be undone and will delete all user data including posts and portfolio if they are a creator.")) {
+    if (window.confirm("Are you sure you want to delete this user? This action cannot be undone and will delete all user data including posts and page if they are a creator.")) {
       try {
         const response = await fetch(`${URL}/deleteuser`, {
           method: 'POST',

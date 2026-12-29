@@ -59,7 +59,7 @@ export default async function Page({ params }: Props) {
           "@type": "Person",
           name: r.name,
           alternateName: `@${r.username}`,
-          url: `${SITE}/portfolio/${r.username}`,
+          url: `${SITE}/page/${r.username}`,
         },
         interactionStatistic: [
           { "@type": "InteractionCounter", interactionType: "https://schema.org/LikeAction", userInteractionCount: r.likeCount },
@@ -75,7 +75,7 @@ export default async function Page({ params }: Props) {
         <h1 className="text-2xl font-bold">{r.title}</h1>
         <p className="mt-1 text-sm text-slate-400">
           A Ritual by{" "}
-          <Link href={`/portfolio/${r.username}`} className="text-purple-400 hover:underline">
+          <Link href={`/page/${r.username}`} className="text-purple-400 hover:underline">
             {r.name} @{r.username}
           </Link>
         </p>

@@ -30,7 +30,7 @@ export default function RitualList({
           {showAuthor && (
             <p className="mt-1 text-xs text-slate-400">
               by{" "}
-              <Link href={`/portfolio/${r.username}`} className="hover:underline">
+              <Link href={`/page/${r.username}`} className="hover:underline">
                 {r.name} @{r.username}
               </Link>
             </p>

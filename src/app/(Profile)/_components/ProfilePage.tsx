@@ -6033,7 +6033,7 @@ const isFanPending = isViewingOwnProfile
                           Message
                         </button>
 
-                        {/* Fan Meet Button - Only show if user has a creator portfolio */}
+                        {/* Fan Meet Button - Only show if user has a creator page */}
                         {(() => {
                           const creatorPortfolioFlag = (profileData as any)?.creator_portfolio === true ||
                             (profileData as any)?.creator === true;
@@ -6117,7 +6117,7 @@ const isFanPending = isViewingOwnProfile
                         {(() => {
                           const myPortfolioId = (profileData as any)?.creator_portfolio_id;
 
-                          // State 1: already has a portfolio → "My Portfolio"
+                          // State 1: already has a page → "My Page"
                           if (myPortfolioId) {
                             return (
                               <button
@@ -6125,12 +6125,12 @@ const isFanPending = isViewingOwnProfile
                                 onClick={() => router.push(`/creators/${myPortfolioId}`)}
                               >
                                 <Film className="w-4 h-4" />
-                                My Portfolio
+                                My Page
                               </button>
                             );
                           }
 
-                          // State 2: creator-verified but hasn't set up a portfolio yet → "Create Portfolio"
+                          // State 2: creator-verified but hasn't set up a page yet → "Create Page"
                           if (creator_verified) {
                             return (
                               <button
@@ -6138,7 +6138,7 @@ const isFanPending = isViewingOwnProfile
                                 onClick={() => router.push("/creator/create")}
                               >
                                 <Plus className="w-4 h-4" />
-                                Create Portfolio
+                                Create Page
                               </button>
                             );
                           }
@@ -6157,7 +6157,7 @@ const isFanPending = isViewingOwnProfile
                             );
                           }
 
-                          // State 4: fan-verified (or fan-pending), not yet creator-verified, no portfolio → nothing to show
+                          // State 4: fan-verified (or fan-pending), not yet creator-verified, no page → nothing to show
                           return null;
                         })()}
                       </div>

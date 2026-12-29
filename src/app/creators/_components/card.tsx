@@ -72,7 +72,7 @@ export const CreatorCard = ({
     fifa: "",
   });
   // "New" is now computed and locked server-side (tied permanently to the
-  // account's first-ever portfolio) — this component just renders whatever
+  // account's first-ever page) — this component just renders whatever
   // the backend says. No client-side date math, nothing localStorage can affect.
 
   useEffect(() => {

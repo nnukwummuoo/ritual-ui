@@ -45,7 +45,7 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
  // Check if it's the notifications route
   const isNotificationsRoute = pathname.startsWith('/notifications');
 
-  // Check if it's a creator portfolio route (view/create/edit) — these pages
+  // Check if it's a creator page route (view/create/edit) — these pages
   // ship their own top nav, so the global topbar should not also render
   const isCreatorPortfolioIdRoute =
     pathname.startsWith('/creators/') && pathname !== '/creators/editcreatorportfolio' && pathname.split('/').length === 3;
@@ -53,17 +53,17 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
 
   const isCreateCreatorPortfolioRoute = pathname === '/creator/create';
   const isPortfolioUsernameRoute =
-    pathname.startsWith('/portfolio/') && pathname.split('/').length === 3;
+    pathname.startsWith('/page/') && pathname.split('/').length === 3;
  // Check if it's a user profile route (e.g. /username) — this page ships its
   // own dedicated top nav (ProfileTopNav) and gets the same full-takeover
-  // treatment as the creator portfolio pages: no sidebar, no bottom nav.
+  // treatment as the creator page pages: no sidebar, no bottom nav.
   // Profile pages live at the root (e.g. /johnsmith), so we detect them as any
   // single-segment path that isn't one of the other known top-level routes.
   const STATIC_TOP_LEVEL_ROUTES = new Set([
     'T_&_C', 'about', 'auth', 'banned', 'be-a-creator', 'blog', 'buy-gold', 'change-log',
     'collections', 'createcreator', 'creator', 'creators', 'discover', 'explorer', 'fans',
     'feed', 'feedback', 'following', 'gold', 'goldstat', 'guidelines', 'learn-more', 'login',
-    'message', 'mmeko', 'notifications', 'offline', 'portfolio', 'post', 'quickchat',
+    'message', 'mmeko', 'notifications', 'offline', 'page', 'portfolio', 'post', 'quickchat',
     'privacy-policy', 'refer-and-earn', 'ritual', 'search', 'settings', 'support', 'test-middleware', 'upload',
     'upload-ritual', 'verify-creators', 'vip', 'whats-new',
   ]);
@@ -204,7 +204,7 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
   }
 
  // If it's a QuickChat [userid] route, admin route, ritual route, or a page with
-  // its own top nav (creator portfolio pages), render without main layout
+  // its own top nav (creator page pages), render without main layout
   if (isQuickChatRoute || isAdminRoute || isRitualRoute || hasOwnTopbar) {
     return <>{children}</>;
   }

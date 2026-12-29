@@ -81,7 +81,7 @@ STORJ_BUCKET_MESSAGE=message
 ### Testing
 
 After the migration, test the following functionality:
-1. ✅ File uploads in creator portfolio creation
+1. ✅ File uploads in creator page creation
 2. ✅ File uploads in chat messages
 3. ✅ File uploads in quick chat
 4. ✅ Image/video uploads in posts

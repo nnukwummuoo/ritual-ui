@@ -51,7 +51,7 @@ export default function ProfileSummary({ seo, posts, total, page, perPage, ritua
           {seo.hosttype ? `${seo.hosttype}` : "Bookings"}
           {seo.price ? ` · ${seo.price} Gold / ${/call/i.test(seo.hosttype || "") ? "min" : /date/i.test(seo.hosttype || "") ? "date" : "meet"}` : ""}
           {" · "}
-          <Link href={`/portfolio/${seo.username}`} className="text-purple-400 underline">View booking portfolio</Link>
+          <Link href={`/page/${seo.username}`} className="text-purple-400 underline">View booking page</Link>
         </p>
       </header>
 

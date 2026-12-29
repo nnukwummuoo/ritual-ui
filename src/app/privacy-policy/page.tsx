@@ -53,7 +53,7 @@ const PrivacyPolicy = () => {
             We may share data with payment processors or law enforcement if legally required.
             </p>
             <p className="mb-3">
-              Verified creator profile and portfolio pages (username, name, public photos, bio and general location) are public
+              Verified creator profile and page pages (username, name, public photos, bio and general location) are public
               and may be indexed by search engines and AI tools. We never list fan accounts, private messages, bookings,
               verification documents or exclusive content. Verified creators can opt out of search engine listing in
               Settings &gt; Privacy &amp; safety; this asks search engines not to list their pages but cannot remove copies

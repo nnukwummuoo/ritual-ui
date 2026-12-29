@@ -1,4 +1,4 @@
-import EditCreatorPortfolioForm from "./EditCreatorPortfolioForm";
+import EditCreatorPortfolioForm from "./EditCreatorPage";
 
 export default function Page() {
   return <EditCreatorPortfolioForm />;

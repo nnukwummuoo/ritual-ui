@@ -813,7 +813,7 @@ const initials = userName.trim().charAt(0).toUpperCase() || "?";
               )}
             </div>
           </div>
-          {/* Hosttype/portfolio button — disabled for now, uncomment to re-enable
+          {/* Hosttype/page button — disabled for now, uncomment to re-enable
           {post?.user?.creator_portfolio_id && (
             <div className="flex items-end gap-1">
               <button

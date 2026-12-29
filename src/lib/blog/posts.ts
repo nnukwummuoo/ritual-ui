@@ -48,7 +48,7 @@ export const POSTS: Post[] = [
     blocks: [
       { t: "p", v: "Meeting someone you only know online should never feel like a gamble. Mmeko is built so that fans and creators can meet with clear rules, verified identities and a record of everything that happens on the platform. This guide walks through each layer of protection." },
       { t: "h2", v: "Everyone is verified" },
-      { t: "p", v: "Creators must complete ID verification before they can create a portfolio. The application includes your details, a photo of you holding a handwritten note and a clear photo of your valid ID. Our team reviews every application, so every creator on Mmeko is a real, verified person." },
+      { t: "p", v: "Creators must complete ID verification before they can create a page. The application includes your details, a photo of you holding a handwritten note and a clear photo of your valid ID. Our team reviews every application, so every creator on Mmeko is a real, verified person." },
       { t: "p", v: "Fans verify too. Before booking, a fan uploads a government ID and a selfie holding that ID. This is done once through the Universal Passport. Creators only receive booking requests from verified fans and can review the fan’s ID and selfie before accepting. Real names and ID details are kept strictly private and are never shown to the public." },
       { t: "h2", v: "Short, structured and in public" },
       { t: "ul", v: [
@@ -179,7 +179,7 @@ export const POSTS: Post[] = [
       { t: "h2", v: "Who can see my ID?" },
       { t: "p", v: "Creators only receive booking requests from verified fans, and they can review the fan’s ID and selfie before accepting. Your ID details are never shown to the public." },
       { t: "h2", v: "Why does Mmeko require it?" },
-      { t: "p", v: "Verification keeps the platform safe, fair and authentic for everyone. Creators are verified with their own ID before they can create a portfolio, and the Universal Passport is the fan side of the same promise: every meet starts with trust." },
+      { t: "p", v: "Verification keeps the platform safe, fair and authentic for everyone. Creators are verified with their own ID before they can create a page, and the Universal Passport is the fan side of the same promise: every meet starts with trust." },
       { t: "links", v: [
         { label: "How Mmeko keeps meets safe", href: "/blog/how-mmeko-keeps-fan-meets-and-fan-dates-safe" },
         { label: "Browse creators", href: "/creators" },
@@ -190,9 +190,9 @@ export const POSTS: Post[] = [
     slug: "how-to-become-a-verified-creator-on-mmeko",
     title: "How to Become a Verified Creator on Mmeko: Step by Step",
     description:
-      "Apply, get approved, create your portfolio and start earning. A step-by-step guide to becoming a verified creator on Mmeko.",
+      "Apply, get approved, create your page and start earning. A step-by-step guide to becoming a verified creator on Mmeko.",
     excerpt:
-      "Apply, get approved, create your portfolio and start earning. Everything you need to know before you submit your application.",
+      "Apply, get approved, create your page and start earning. Everything you need to know before you submit your application.",
     category: "For Creators",
     audience: "creators",
     date: "2026-12-01",
@@ -202,11 +202,11 @@ export const POSTS: Post[] = [
       { t: "h2", v: "Step 1: Apply" },
       { t: "p", v: "Fill out the Creator Application Form with your full name, date of birth, email and location. You will also upload a photo of you holding a handwritten note and a clear photo of your valid ID." },
       { t: "h2", v: "Step 2: Get approved" },
-      { t: "p", v: "Our team checks every application to make sure all creators are real and verified. When you are approved you receive a notification and your Become a Creator button changes to Create Portfolio." },
-      { t: "h2", v: "Step 3: Create your portfolio" },
-      { t: "p", v: "Your portfolio is what fans see on your public profile. Keep it complete, up to date and professional. After you create it, your button changes to My Portfolio. If you delete it, it switches back to Create Portfolio." },
+      { t: "p", v: "Our team checks every application to make sure all creators are real and verified. When you are approved you receive a notification and your Become a Creator button changes to Create Page." },
+      { t: "h2", v: "Step 3: Create your page" },
+      { t: "p", v: "Your page is what fans see on your public profile. Keep it complete, up to date and professional. After you create it, your button changes to My Page. If you delete it, it switches back to Create Page." },
       { t: "h2", v: "Step 4: Start earning" },
-      { t: "p", v: "Once your portfolio is live you can receive Fan Meets, Fan Dates and Fan Calls, and earn Gold. You can also use Pay-Per-View replies and Exclusive content. Earnings can be withdrawn in USDT or USDC (BEP20)." },
+      { t: "p", v: "Once your page is live you can receive Fan Meets, Fan Dates and Fan Calls, and earn Gold. You can also use Pay-Per-View replies and Exclusive content. Earnings can be withdrawn in USDT or USDC (BEP20)." },
       { t: "h2", v: "Tips for a smooth approval" },
       { t: "ul", v: [
         "Double-check every detail before submitting. Incomplete or unclear applications may be rejected.",
@@ -260,7 +260,7 @@ export const POSTS: Post[] = [
     slug: "how-creator-rankings-work-on-mmeko",
     title: "How Creator Rankings Work on Mmeko (and Why You Can’t Buy Them)",
     description:
-      "Mmeko rankings blend booking reliability, reply speed, portfolio views, profile quality and online status. No paid boosts, ever. Here is how to improve yours.",
+      "Mmeko rankings blend booking reliability, reply speed, page views, profile quality and online status. No paid boosts, ever. Here is how to improve yours.",
     excerpt:
       "Rankings reward creators who show up: complete bookings, reply fast and keep a strong profile. They can’t be bought, and new creators get a head start.",
     category: "For Creators",
@@ -268,12 +268,12 @@ export const POSTS: Post[] = [
     date: "2026-12-12",
     readMinutes: 5,
     blocks: [
-      { t: "p", v: "Creator rankings on Mmeko are based on merit. There is no paid placement, no boosted rankings and no paid promotion of any kind. Your position comes from how you actually show up on the platform: how reliably you complete bookings, how quickly you reply, how often registered users view your portfolio and whether you are online." },
+      { t: "p", v: "Creator rankings on Mmeko are based on merit. There is no paid placement, no boosted rankings and no paid promotion of any kind. Your position comes from how you actually show up on the platform: how reliably you complete bookings, how quickly you reply, how often registered users view your page and whether you are online." },
       { t: "h2", v: "What decides your ranking" },
       { t: "ol", v: [
         "Booking reliability. Completing the bookings you accept raises your ranking. Cancelling after you have accepted, or letting an accepted booking expire, lowers it. If you do cancel an accepted booking, the fan is refunded automatically. Requests you decline and bookings a fan withdraws before you accept never count against you.",
         "Replies. How often you answer fans who message you, and how quickly. A reply within a day counts as responding, and faster replies help more.",
-        "Portfolio views from registered users. More views help, but with diminishing returns, so a very popular portfolio cannot pull away forever.",
+        "Page views from registered users. More views help, but with diminishing returns, so a very popular page cannot pull away forever.",
         "Profile quality. Several photos, a clear description and your availability filled in.",
         "Online status. Being online gives you a boost, but it no longer beats everything else.",
       ] },
@@ -287,11 +287,11 @@ export const POSTS: Post[] = [
        "Only accept bookings you can complete, and complete them.",
         "After a Fan Call, ask your fan to tap Mark as Complete. A call that expires without it lowers your score.",
         "Go online whenever you are available.",
-        "Share your booking page so more registered users view your portfolio.",
-        "Keep your portfolio complete, updated and professional.",
+        "Share your booking page so more registered users view your page.",
+        "Keep your page complete, updated and professional.",
       ] },
       { t: "h2", v: "Who can see my reply and completion stats?" },
-      { t: "p", v: "Your portfolio shows Replies, Completed and Reviews. The details, such as how fast you reply, your response rate, your completed bookings and your completion rate, are visible to VIP members. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears once you have at least two completed bookings. Booking completion covers Fan Meet, Fan Date and Fan Call." },
+      { t: "p", v: "Your page shows Replies, Completed and Reviews. The details, such as how fast you reply, your response rate, your completed bookings and your completion rate, are visible to VIP members. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears once you have at least two completed bookings. Booking completion covers Fan Meet, Fan Date and Fan Call." },
       { t: "h2", v: "Does ranking decide how many bookings I get?" },
       { t: "p", v: "A higher ranking increases your visibility to fans browsing the platform, which can lead to more views and booking requests. Your success still depends on your own outreach, your rates and how you use your booking page." },
       { t: "note", v: "Rankings cannot be bought or influenced by payment. Manipulating views, replies or bookings, for example with fake accounts, is not allowed and can lead to suspension." },
@@ -383,7 +383,7 @@ export const POSTS: Post[] = [
       { t: "p", v: "Mmeko works because both sides can rely on the same rules. Here are the main ones in simple terms. The full text is on the Community Guidelines page." },
       { t: "h2", v: "Content rules" },
       { t: "ul", v: [
-        "No visible nipples or genitals on the homepage, Ritual page or portfolio photos. Cleavage, bikinis and non-sexual skin exposure are fine, and content can be suggestive but not explicit.",
+        "No visible nipples or genitals on the homepage, Ritual page or page photos. Cleavage, bikinis and non-sexual skin exposure are fine, and content can be suggestive but not explicit.",
         "Explicit content is only allowed inside Exclusive content and Pay-Per-View (PPV).",
         "Posting explicit content in public areas results in a permanent ban.",
         "Child exploitation of any kind, real or implied, is never allowed.",
@@ -439,7 +439,7 @@ export const POSTS: Post[] = [
       { t: "h2", v: "Pricing in Gold" },
       { t: "p", v: "1 Gold equals $0.04. A default price of 100 Gold is $4. When a fan unlocks the reply, the full amount appears in your earnings and can be withdrawn in USDT or USDC (BEP20)." },
       { t: "h2", v: "PPV and Exclusive content" },
-      { t: "p", v: "Explicit content is only allowed inside PPV and Exclusive content, never in public areas such as the homepage, Ritual page or portfolio photos. Keep your public profile within the guidelines and use PPV and Exclusive for anything more private." },
+      { t: "p", v: "Explicit content is only allowed inside PPV and Exclusive content, never in public areas such as the homepage, Ritual page or page photos. Keep your public profile within the guidelines and use PPV and Exclusive for anything more private." },
       { t: "links", v: [
         { label: "How creators get paid", href: "/blog/how-creators-get-paid-on-mmeko" },
         { label: "Community Guidelines", href: "/guidelines" },

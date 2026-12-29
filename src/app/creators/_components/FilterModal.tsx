@@ -162,7 +162,7 @@ const FilterModal: React.FC<FilterModalProps> = ({
   const [searchQuery, setSearchQuery] = useState(initialFilters?.searchQuery || "");
   const [suggestions, setSuggestions] = useState<string[]>([]);
 
-  // Same data source as the create-portfolio form
+  // Same data source as the create-page form
   const allCountries = useMemo(() => Country.getAllCountries(), []);
   const countryCode = useMemo(() => allCountries.find((c) => c.name === country)?.isoCode || "", [allCountries, country]);
   const states = useMemo(() => (countryCode ? State.getStatesOfCountry(countryCode) : []), [countryCode]);

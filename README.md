@@ -245,8 +245,8 @@ Real-time messaging system between fans and creators with support for text, imag
 
 ### Creator Discovery & Ranking (`/creators/`)
 
-#### 1. Creator Portfolio Display
-- **Portfolio cards**: Visual creator profiles with photos, details, and pricing
+#### 1. Creator Page Display
+- **Page cards**: Visual creator profiles with photos, details, and pricing
 - **Category filtering**: Filter by Fan Call, Fan Meet, Fan Date, or view All
 - **Real-time data**: Live creator information and availability
 
@@ -460,7 +460,7 @@ Social following system allowing users to follow creators and stay updated with 
 - **Purpose**: Get detailed following information
 - **Features**:
   - Following list with creator details
-  - Creator portfolio information
+  - Creator page information
   - Online status for followed creators
   - VIP status indicators
   - Recent activity tracking
@@ -534,7 +534,7 @@ Comprehensive profile system for both creators and fans with detailed informatio
 - **Purpose**: Get user profile information
 - **Features**:
   - Complete profile data retrieval
-  - Creator portfolio information
+  - Creator page information
   - VIP status and expiration dates
   - Following status for current user
   - View count tracking
@@ -545,7 +545,7 @@ Comprehensive profile system for both creators and fans with detailed informatio
 - **Purpose**: Get current user's own profile
 - **Features**:
   - Personal profile data
-  - Creator portfolio details
+  - Creator page details
   - Earnings and statistics
   - VIP status information
   - Account settings
@@ -608,7 +608,7 @@ Comprehensive profile system for both creators and fans with detailed informatio
   updatedAt: "last_update_date"
 }
 
-// Creator Portfolio:
+// Creator Page:
 {
   _id: "creator_portfolio_id",
   userid: "creator_user_id",
@@ -643,7 +643,7 @@ Comprehensive profile system for both creators and fans with detailed informatio
 ##### 2. Profile Features
 - **Photo gallery**: Multiple profile pictures with navigation
 - **VIP badge**: Special VIP status indicator
-- **Portfolio details**: Comprehensive service information
+- **Page details**: Comprehensive service information
 - **View tracking**: Profile view count and analytics
 - **Online status**: Real-time online/offline indicators
 
@@ -1604,7 +1604,7 @@ API Routes: /api/login/route.ts, /api/register/route.ts, /api/session/route.ts
 
 Overview
 
-The Creator Onboarding System enables users to apply, get verified, and manage their creator portfolio on the platform.
+The Creator Onboarding System enables users to apply, get verified, and manage their creator page on the platform.
 It ensures a structured and secure process for identity verification, approval, and content eligibility.
 
 
@@ -1675,16 +1675,16 @@ A success notification is automatically sent to the user.
 
 Once approved:
 
-The “Become a Creator” icon changes automatically to “Create Portfolio.”
+The “Become a Creator” icon changes automatically to “Create Page.”
 
-The user can now access the Portfolio Creation page and set up their public profile.
-
-
+The user can now access the Page Creation page and set up their public profile.
 
 
-7. Portfolio Creation
 
-The Create Portfolio page allows the new creator to:
+
+7. Page Creation
+
+The Create Page page allows the new creator to:
 
 Upload a profile photo
 
@@ -1695,26 +1695,26 @@ Set pricing and availability (depending on features enabled)
 Link their social profiles (optional)
 
 
-Upon successful creation, the icon updates to “My Portfolio.”
+Upon successful creation, the icon updates to “My Page.”
 
 
 
-8. Portfolio Management
+8. Page Management
 
-From My Portfolio, creators can:
+From My Page, creators can:
 
-View and edit their public portfolio
+View and edit their public page
 
 Update media or information
 
 Manage visibility
 
 
-If the creator deletes their portfolio:
+If the creator deletes their page:
 
-The icon automatically switches back to “Create Portfolio.”
+The icon automatically switches back to “Create Page.”
 
-If they recreate it later, it switches again to “My Portfolio.”
+If they recreate it later, it switches again to “My Page.”
 
 
 
@@ -1764,7 +1764,7 @@ verificationPhotoUrl    	 String	              Uploaded selfie with note
 
 creatorVerified	           Boolean	                 Approval status
 
-portfolioExists	           Boolean	           Whether the creator has a portfolio
+portfolioExists	           Boolean	           Whether the creator has a page
 
 applicationDate	            Date	                 Submission timestamp
 
@@ -1786,7 +1786,7 @@ Step	   Component / Handler	                                   Description
 
 4	       NotificationHandler	                          Sends in-app alert when approved
 
-5	       Icon Switcher Logic	                          Controls icon between “Become Creator,” “Create Portfolio,” and “My Portfolio”
+5	       Icon Switcher Logic	                          Controls icon between “Become Creator,” “Create Page,” and “My Page”
 
 
 
@@ -1800,11 +1800,11 @@ Not applied                                   “Become a Creator”	           
 
 Pending	                                      “Application Pending”                         	Disabled, waiting for admin
 
-Verified (no portfolio)	                      “Create Portfolio”	                            Opens portfolio creation page
+Verified (no page)	                      “Create Page”	                            Opens page creation page
 
-Verified (with portfolio)	                    “My Portfolio”	                                     Opens portfolio page
+Verified (with page)	                    “My Page”	                                     Opens page page
 
-Portfolio deleted	                            “Create Portfolio”	                                   Reverts icon
+Page deleted	                            “Create Page”	                                   Reverts icon
 
 
 
@@ -1817,8 +1817,8 @@ Trigger                                   	               Message
 Application submitted	               “Your Creator Application has been submitted and is pending review.”
 Application approved	                “Congratulations! Your Creator Application has been approved.”
 Application rejected	                “Your Creator Application was not approved. Please review and try again.”
-Portfolio created	                    “Your creator portfolio has been successfully created.”
-Portfolio deleted	                    “Your creator portfolio has been removed.”
+Page created	                    “Your creator page has been successfully created.”
+Page deleted	                    “Your creator page has been removed.”
 
 
 
@@ -1832,7 +1832,7 @@ All form inputs are validated client-side before submission.
 
 The backend enforces MIME type checks and size limits for uploads.
 
-Only verified users can access creator-related routes or create portfolios.
+Only verified users can access creator-related routes or create pages.
 
 
 

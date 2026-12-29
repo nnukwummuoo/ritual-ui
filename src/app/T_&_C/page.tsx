@@ -18,7 +18,7 @@ const TermsAndConditions = () => {
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">1. Eligibility</h3>
         <p className="mb-6">
           You must be at least 18 years old to use or register as a creator or fan on our platform.
-          All creators must complete ID verification before creating a portfolio.
+          All creators must complete ID verification before creating a page.
         </p>
 
        <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">2. Account & Conduct</h3>
@@ -27,14 +27,14 @@ const TermsAndConditions = () => {
 </p>
 <ul className="mb-6 ml-6 space-y-2 list-disc">
   <li>Upload or share violent content.</li>
-  <li>Display explicit exposure (such as visible nipples or genitals) on public areas of the platform, including the homepage, ritual page, and portfolio photos.</li>
+  <li>Display explicit exposure (such as visible nipples or genitals) on public areas of the platform, including the homepage, ritual page, and page photos.</li>
   <li>Explicit content is only allowed inside Exclusive content sections, direct messages, and PPV (Pay-Per-View) content.</li>
   <li>Use the platform for illegal activities or to facilitate prostitution. Mmeko is a booking and payment tool for meetups, dates, calls, and content. What happens privately between consenting adults after they meet is outside the platform’s involvement.</li>
   <li>Misrepresent your identity or the services you offer.</li>
 </ul>
 
 <p className="mb-6">
-  Visible nipples or genitals are strictly prohibited in public areas, including the homepage, ritual page, and portfolio photos.
+  Visible nipples or genitals are strictly prohibited in public areas, including the homepage, ritual page, and page photos.
   Cleavage, bikinis, and non‑sexual skin exposure are welcome. Content may be suggestive, but not explicit.
 </p>
 
@@ -236,7 +236,7 @@ const TermsAndConditions = () => {
         </p>
         <p className="mb-6">
           Creators offering Fan Meet or Fan Date may add a preferred meeting location to their
-          portfolio and may mark it as fixed. Where a location is fixed, fans may only book at that
+          page and may mark it as fixed. Where a location is fixed, fans may only book at that
           location and cannot change it when sending a request. Where it is not fixed, fans may
           propose a different public location, which the creator is free to accept or decline. A
           fixed or preferred location must still be a public place in accordance with this section.
@@ -461,7 +461,7 @@ const TermsAndConditions = () => {
 
         <h3 className="mt-8 mb-4 text-xl font-semibold text-gray-300">29. Search Engine Visibility</h3>
         <p className="mb-6">
-          Verified creator profile and portfolio pages (your username, name, public photos, bio and general
+          Verified creator profile and page pages (your username, name, public photos, bio and general
           location) are public and may appear in Google, other search engines and AI tools. Fan accounts,
           private chats, bookings, ID and selfie photos, and exclusive content are never listed. Verified
           creators can turn off search engine listing at any time in Settings &gt; Privacy &amp; safety.

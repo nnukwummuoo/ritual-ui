@@ -185,7 +185,7 @@ question: "What is a Ritual?",
       items: [
        {
   question: "Can I post explicit content?",
-  answer: "Not in public areas ❌. Visible nipples or genitals are strictly prohibited on the homepage, ritual page, and portfolio photos. Explicit content is only allowed inside Exclusive content sections, direct messages, and PPV (Pay-Per-View) content. Posting explicit content in public areas = permanent ban. No warnings, no second chances.",
+  answer: "Not in public areas ❌. Visible nipples or genitals are strictly prohibited on the homepage, ritual page, and page photos. Explicit content is only allowed inside Exclusive content sections, direct messages, and PPV (Pay-Per-View) content. Posting explicit content in public areas = permanent ban. No warnings, no second chances.",
 },
         {
           question: "What if a fan/creator breaks the rules?",
@@ -276,7 +276,7 @@ question: "What is a Ritual?",
         {
           question: "Can I choose where we meet?",
           answer:
-            "📍 Some creators add a preferred meet-up location to their portfolio. In most cases you can keep it or use the \"Change location\" button to suggest your own public place when you send your request.\n\n🔒 If a creator marks their location as Fixed, you'll see a \"Fixed Location\" badge and can only book at that spot. Either way, the venue must be a public place.",
+            "📍 Some creators add a preferred meet-up location to their page. In most cases you can keep it or use the \"Change location\" button to suggest your own public place when you send your request.\n\n🔒 If a creator marks their location as Fixed, you'll see a \"Fixed Location\" badge and can only book at that spot. Either way, the venue must be a public place.",
         },
         {
           question: "Is this safe?",
@@ -471,17 +471,17 @@ question: "What is a Ritual?",
         {
           question: "Step 2: Get Approved",
           answer:
-            "✅ Our team checks every application to make sure all creators are real and verified.\nOnce approved, you'll receive a success notification and your \"Become a Creator\" button will automatically change to \"Create Portfolio.\"",
+            "✅ Our team checks every application to make sure all creators are real and verified.\nOnce approved, you'll receive a success notification and your \"Become a Creator\" button will automatically change to \"Create Page.\"",
         },
         {
-          question: "Step 3: Create Your Portfolio",
+          question: "Step 3: Create Your Page",
           answer:
-            "🎨 Your portfolio is what fans will see on your public profile.\nAfter creating it, your button changes to \"My Portfolio.\"\nIf you delete it, it switches back to \"Create Portfolio.\"",
+            "🎨 Your page is what fans will see on your public profile.\nAfter creating it, your button changes to \"My Page.\"\nIf you delete it, it switches back to \"Create Page.\"",
         },
         {
           question: "Step 4: Start Earning",
           answer:
-            "💡 Once your portfolio is live, you can start receiving Fan Meets, Fan Dates, and Fan Calls — and earn Gold that you can withdraw in USDT or USDC (BEP20).",
+            "💡 Once your page is live, you can start receiving Fan Meets, Fan Dates, and Fan Calls — and earn Gold that you can withdraw in USDT or USDC (BEP20).",
         },
         {
           question: "Important Note",
@@ -549,7 +549,7 @@ question: "What is a Ritual?",
         {
           question: "Can I set a fixed meet-up location?",
           answer:
-            "📍 Yes. When you create or edit your portfolio (Fan Meet and Fan Date only), add a preferred meet-up location. It's optional.\n\n🔒 Turn on \"Fixed location\" if you only accept meetups there. Fans will see a \"Fixed Location\" badge and can't change it when they send a request. If it's off, fans can suggest their own public place, and you'll see a note on the request when they do. Fixed or not, the location must be a public place such as a café, restaurant or mall.",
+            "📍 Yes. When you create or edit your page (Fan Meet and Fan Date only), add a preferred meet-up location. It's optional.\n\n🔒 Turn on \"Fixed location\" if you only accept meetups there. Fans will see a \"Fixed Location\" badge and can't change it when they send a request. If it's off, fans can suggest their own public place, and you'll see a note on the request when they do. Fixed or not, the location must be a public place such as a café, restaurant or mall.",
         },
         {
           question: "Is this safe?",
@@ -600,7 +600,7 @@ question: "What is a Ritual?",
         {
           question: "Can my profile show up on Google?",
           answer:
-            "Yes. Verified creator profile and portfolio pages (username, name, public photos, bio and general location) are public and can appear in Google and other search engines. This helps fans find you.\n\nNever listed: fan accounts, private chats, bookings, ID and selfie photos, and exclusive content.\n\nWant to opt out? Go to Settings > Privacy & safety and turn on \"Hide from search engines\". It can take days or weeks for search engines to remove your pages, and people with your link can still open your profile.",
+            "Yes. Verified creator profile and page pages (username, name, public photos, bio and general location) are public and can appear in Google and other search engines. This helps fans find you.\n\nNever listed: fan accounts, private chats, bookings, ID and selfie photos, and exclusive content.\n\nWant to opt out? Go to Settings > Privacy & safety and turn on \"Hide from search engines\". It can take days or weeks for search engines to remove your pages, and people with your link can still open your profile.",
         },
         {
           question: "Do I really get instant crypto payouts with Mmeko?",
@@ -625,12 +625,12 @@ question: "What is a Ritual?",
         {
           question: "How does creator ranking work on Mmeko?",
           answer:
-            "Creator rankings on Mmeko are based entirely on merit. We do not offer paid placement, boosted rankings, or any form of paid promotion. Your position blends how reliably you complete bookings, how quickly you reply to fans, real portfolio views from registered users, profile quality and whether you are online.",
+            "Creator rankings on Mmeko are based entirely on merit. We do not offer paid placement, boosted rankings, or any form of paid promotion. Your position blends how reliably you complete bookings, how quickly you reply to fans, real page views from registered users, profile quality and whether you are online.",
         },
         {
           question: "What factors affect a creator's ranking?",
           answer:
-            "1. Booking reliability: completing the bookings you accept.\n2. Replies: how often and how quickly you answer fans.\n3. Portfolio views from registered users (with diminishing returns).\n4. Profile quality: photos, description and availability.\n5. Online status: a boost while you are online.\nNew creators also get a temporary boost during their first weeks.",
+            "1. Booking reliability: completing the bookings you accept.\n2. Replies: how often and how quickly you answer fans.\n3. Page views from registered users (with diminishing returns).\n4. Profile quality: photos, description and availability.\n5. Online status: a boost while you are online.\nNew creators also get a temporary boost during their first weeks.",
         },
         {
           question: "How important is being online?",
@@ -660,17 +660,17 @@ question: "What is a Ritual?",
         {
           question: "How can I improve my ranking?",
           answer:
-            "• Reply to fan messages quickly\n• Only accept bookings you can complete, and complete them\n• Go online when you are available\n• Share your booking page so more registered users view your portfolio\n• Keep your portfolio complete, updated, and professional",
+            "• Reply to fan messages quickly\n• Only accept bookings you can complete, and complete them\n• Go online when you are available\n• Share your booking page so more registered users view your page\n• Keep your page complete, updated, and professional",
         },
         {
-          question: "What are the Replies, Completed and Reviews tags on a portfolio?",
+          question: "What are the Replies, Completed and Reviews tags on a page?",
           answer:
             "They show a creator's reply speed and response rate, completed bookings and completion rate, and fan reviews. The details are visible to VIP members, who also see the reviews creators leave on fans. New creators show as “New here” or “New to booking” until they have enough activity, and a completion percentage only appears after at least two completed bookings.",
         },
         {
           question: "Does ranking affect my ability to receive bookings?",
           answer:
-            "Higher ranking can increase your visibility to fans browsing the platform, which may lead to more portfolio views and booking requests. However, your success still depends on your own outreach, rates, and how you use your booking page.",
+            "Higher ranking can increase your visibility to fans browsing the platform, which may lead to more page views and booking requests. However, your success still depends on your own outreach, rates, and how you use your booking page.",
         },
       ],
     },
@@ -686,7 +686,7 @@ question: "What is a Ritual?",
        {
           question: "What happens when my tour ends?",
           answer:
-            "Old tour dates that have passed won't be seen by fans in that city. Once your tour's end date has passed, your portfolio no longer shows up for fans searching that city, unless you live there.",
+            "Old tour dates that have passed won't be seen by fans in that city. Once your tour's end date has passed, your page no longer shows up for fans searching that city, unless you live there.",
         },
         {
           question: "Can I remove a tour?",
@@ -727,7 +727,7 @@ question: "What is a Ritual?",
         {
           question: "What is Travel Mode?",
           answer:
-            "Travel Mode lets VIP creators schedule tours. Heading somewhere new? Put your tour on your portfolio so fans in that city know when you're coming. Anyone can remove a tour at any time, but adding new tours needs VIP.",
+            "Travel Mode lets VIP creators schedule tours. Heading somewhere new? Put your tour on your page so fans in that city know when you're coming. Anyone can remove a tour at any time, but adding new tours needs VIP.",
         },
         {
           question: "How much is VIP and can I cancel?",

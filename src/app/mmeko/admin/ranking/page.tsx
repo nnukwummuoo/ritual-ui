@@ -143,7 +143,7 @@ export default function RankingSettingsPage() {
         </div>
         <Slider title="Booking reliability" help="Completed bookings vs creator cancellations and no-shows" value={cfg.weights.reliability} min={0} max={60} onChange={(v) => setW("reliability", v)} />
         <Slider title="Response rate and speed" help="How often and how fast creators reply to fans" value={cfg.weights.response} min={0} max={60} onChange={(v) => setW("response", v)} />
-        <Slider title="Popularity (views)" help="Log-scaled portfolio views, so big creators can't run away" value={cfg.weights.popularity} min={0} max={60} onChange={(v) => setW("popularity", v)} />
+        <Slider title="Popularity (views)" help="Log-scaled page views, so big creators can't run away" value={cfg.weights.popularity} min={0} max={60} onChange={(v) => setW("popularity", v)} />
         <Slider title="Profile quality" help="Photos, description, availability filled in" value={cfg.weights.profile} min={0} max={30} onChange={(v) => setW("profile", v)} />
         <Slider title="Online bonus" help="Added live when the creator is online right now" value={cfg.onlineBonus} min={0} max={50} onChange={(v) => set({ onlineBonus: v })} />
       </div>

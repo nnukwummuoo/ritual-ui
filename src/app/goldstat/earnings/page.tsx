@@ -709,7 +709,7 @@ const HistoryPage = () => {
           </div>
           <div className="rounded-2xl border border-white/[0.06] bg-[#111830] p-4">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#0f2a22] text-[#2dd4bf]"><Eye size={16} /></span>
-            <p className="mt-3 text-xs font-medium text-slate-400">Portfolio views</p>
+            <p className="mt-3 text-xs font-medium text-slate-400">Page views</p>
             <p className="mt-0.5 text-2xl font-extrabold text-white">{monthViewCount}</p>
           </div>
           <div className="rounded-2xl border border-white/[0.06] bg-[#111830] p-4">
@@ -729,7 +729,7 @@ const HistoryPage = () => {
           onClick={() => setShowViewsModal(true)}
           className="mt-4 w-full rounded-xl border border-white/10 bg-[#161b2e] py-2.5 text-xs font-semibold text-slate-200 transition-colors [@media(hover:hover)]:hover:bg-[#1e2540] [@media(hover:hover)]:hover:border-white/20"
         >
-          Portfolio view breakdown
+          Page view breakdown
         </button>
       </div>
 

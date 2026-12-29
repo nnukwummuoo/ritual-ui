@@ -75,7 +75,7 @@ export default async function PublicFeedPage({ searchParams }: Props) {
         {posts.map((p) => (
           <article key={p.id} className="rounded-3xl border border-white/[0.08] bg-[#0d1220] p-4">
             <header className="flex items-center justify-between gap-3">
-              <Link href={`/portfolio/${p.username}`} className="text-sm font-semibold text-white hover:underline">
+              <Link href={`/page/${p.username}`} className="text-sm font-semibold text-white hover:underline">
                 {p.name} <span className="font-normal text-slate-400">@{p.username}</span>
               </Link>
               <time dateTime={p.createdAt} className="text-xs text-slate-500">{fmt(p.createdAt)}</time>
