@@ -1227,7 +1227,7 @@ When you request a payout, you receive the full $2 USD.
 
         <Divider />
 
-        {/* ── PORTFOLIO PHOTOS ── */}
+        {/* ── PAGE PHOTOS ── */}
         <SectionLabel>Page Photos</SectionLabel>
         <div className="mb-3 grid grid-cols-3 gap-[10px]">
           {displayedSlots.map((slot, index) => {

@@ -185,7 +185,7 @@ question: "What is a Ritual?",
       items: [
        {
   question: "Can I post explicit content?",
-  answer: "Not in public areas ❌. Visible nipples or genitals are strictly prohibited on the homepage, ritual page, and page photos. Explicit content is only allowed inside Exclusive content sections, direct messages, and PPV (Pay-Per-View) content. Posting explicit content in public areas = permanent ban. No warnings, no second chances.",
+  answer: "Not in public areas ❌. Visible nipples or genitals are strictly prohibited on the homepage, ritual page, and creator page photos. Explicit content is only allowed inside Exclusive content sections, direct messages, and PPV (Pay-Per-View) content. Posting explicit content in public areas = permanent ban. No warnings, no second chances.",
 },
         {
           question: "What if a fan/creator breaks the rules?",
@@ -600,7 +600,7 @@ question: "What is a Ritual?",
         {
           question: "Can my profile show up on Google?",
           answer:
-            "Yes. Verified creator profile and page pages (username, name, public photos, bio and general location) are public and can appear in Google and other search engines. This helps fans find you.\n\nNever listed: fan accounts, private chats, bookings, ID and selfie photos, and exclusive content.\n\nWant to opt out? Go to Settings > Privacy & safety and turn on \"Hide from search engines\". It can take days or weeks for search engines to remove your pages, and people with your link can still open your profile.",
+            "Yes. Verified creator profile and creator pages (username, name, public photos, bio and general location) are public and can appear in Google and other search engines. This helps fans find you.\n\nNever listed: fan accounts, private chats, bookings, ID and selfie photos, and exclusive content.\n\nWant to opt out? Go to Settings > Privacy & safety and turn on \"Hide from search engines\". It can take days or weeks for search engines to remove your pages, and people with your link can still open your profile.",
         },
         {
           question: "Do I really get instant crypto payouts with Mmeko?",

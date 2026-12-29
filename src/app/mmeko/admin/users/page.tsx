@@ -20,7 +20,7 @@ import { URL as API_BASE } from "@/api/config";
 const PROD_BASE = process.env.NEXT_PUBLIC_API || "";
 import { verifyfan, rejectfan, updateApplicationDocument, deleteApplicationDocument, adminFillDocument } from "@/store/creatorSlice";
 import CreateCreatorPortfolio from "@/app/creator/CreateCreatorPage";
-import EditCreatorPortfolioForm from "@/app/creators/editcreatorportfolio/EditCreatorPage";
+import EditCreatorPortfolioForm from "@/app/creators/editcreatorpage/EditCreatorPage";
 
 interface User {
   _id: string;

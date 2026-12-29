@@ -383,7 +383,7 @@ export const POSTS: Post[] = [
       { t: "p", v: "Mmeko works because both sides can rely on the same rules. Here are the main ones in simple terms. The full text is on the Community Guidelines page." },
       { t: "h2", v: "Content rules" },
       { t: "ul", v: [
-        "No visible nipples or genitals on the homepage, Ritual page or page photos. Cleavage, bikinis and non-sexual skin exposure are fine, and content can be suggestive but not explicit.",
+        "No visible nipples or genitals on the homepage, Ritual page or creator page photos. Cleavage, bikinis and non-sexual skin exposure are fine, and content can be suggestive but not explicit.",
         "Explicit content is only allowed inside Exclusive content and Pay-Per-View (PPV).",
         "Posting explicit content in public areas results in a permanent ban.",
         "Child exploitation of any kind, real or implied, is never allowed.",
@@ -439,7 +439,7 @@ export const POSTS: Post[] = [
       { t: "h2", v: "Pricing in Gold" },
       { t: "p", v: "1 Gold equals $0.04. A default price of 100 Gold is $4. When a fan unlocks the reply, the full amount appears in your earnings and can be withdrawn in USDT or USDC (BEP20)." },
       { t: "h2", v: "PPV and Exclusive content" },
-      { t: "p", v: "Explicit content is only allowed inside PPV and Exclusive content, never in public areas such as the homepage, Ritual page or page photos. Keep your public profile within the guidelines and use PPV and Exclusive for anything more private." },
+      { t: "p", v: "Explicit content is only allowed inside PPV and Exclusive content, never in public areas such as the homepage, Ritual page or creator page photos. Keep your public profile within the guidelines and use PPV and Exclusive for anything more private." },
       { t: "links", v: [
         { label: "How creators get paid", href: "/blog/how-creators-get-paid-on-mmeko" },
         { label: "Community Guidelines", href: "/guidelines" },

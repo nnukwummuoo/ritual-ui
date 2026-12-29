@@ -18,7 +18,7 @@ const PRIVATE = [
   "/mmeko",
   "/createcreator",
   "/creators/create-creator",
-  "/creators/editcreatorportfolio",
+  "/creators/editcreatorpage",
   "/following",
   "/banned",
   "/offline",

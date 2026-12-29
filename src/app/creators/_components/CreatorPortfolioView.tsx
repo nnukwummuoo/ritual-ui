@@ -514,7 +514,7 @@ const [urlCopied, setUrlCopied] = useState(false);
  if (!loading && creator?.userid && !creator?.hosttype && !creator?.price) {
     const tst = toast.loading("Curating your creator, please wait!");
     if (Creator[0]) sessionStorage.setItem("mmeko_edit_portfolio_id", Creator[0]);
-    navigate("/creators/editcreatorportfolio");
+    navigate("/creators/editcreatorpage");
     setLoading(true);
     setTimeout(() => toast.dismiss(tst), 5000);
   }
