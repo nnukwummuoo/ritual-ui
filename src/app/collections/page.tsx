@@ -266,7 +266,7 @@ const Content: React.FC<{
 // ── Crush list — reuses the exact same card used on the creators page ────
 const Crush: React.FC<{
   items: CollectionItem[];
-  onRemove: (creator_portfolio_id: string) => void;
+  onRemove: (creator_page_id: string) => void;
 }> = ({ items, onRemove }) => {
   const router = useRouter();
   const [removingId, setRemovingId] = useState<string | null>(null);
@@ -293,9 +293,9 @@ const Crush: React.FC<{
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
       {items.map((it: any, idx: number) => {
-        const creator_portfolio_id = it.creator_portfolio_id || it.id || it._id || String(idx);
-        const hostid = it.hostid || it.creator_portfolio_id || it.id || it._id;
-        const key = String(creator_portfolio_id) + idx;
+        const creator_page_id = it.creator_page_id || it.id || it._id || String(idx);
+        const hostid = it.hostid || it.creator_page_id || it.id || it._id;
+        const key = String(creator_page_id) + idx;
 
         return (
           <div key={key} className="relative group">
@@ -308,7 +308,7 @@ const Crush: React.FC<{
               location={it.location || "Unknown"}
               interest={it.interest || []}
               amount={it.amount || 0}
-              creator_portfolio_id={String(creator_portfolio_id)}
+              creator_page_id={String(creator_page_id)}
               userid={it.userid || ""}
               createdAt={it.createdAt || ""}
               hostid={String(hostid)}
@@ -321,7 +321,7 @@ const Crush: React.FC<{
               onClick={async (e) => {
                 e.stopPropagation();
                 setRemovingId(key);
-                await onRemove(String(creator_portfolio_id));
+                await onRemove(String(creator_page_id));
                 setRemovingId(null);
               }}
               disabled={removingId === key}
@@ -564,9 +564,9 @@ const CollectionsPage: React.FC = () => {
             ) : (
               <Crush
                 items={listofcrush || []}
-                onRemove={async (creator_portfolio_id) => {
+                onRemove={async (creator_page_id) => {
                   try {
-                    await dispatch(remove_Crush({ userid, token, creator_portfolio_id })).unwrap();
+                    await dispatch(remove_Crush({ userid, token, creator_page_id })).unwrap();
                     await dispatch(getcollection({ userid, token }));
                   } catch (e) {
                     // noop

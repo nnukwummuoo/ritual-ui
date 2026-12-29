@@ -7,10 +7,10 @@ import type { AppDispatch } from "@/store/store";
 import { getmycreatorbyid } from "@/store/creatorSlice";
 import { useAuthToken } from "@/lib/hooks/useAuthToken";
 import { useUserId } from "@/lib/hooks/useUserId";
-import CreatorPortfolioView from "@/app/creators/_components/CreatorPortfolioView";
+import CreatorPageView from "@/app/creators/_components/CreatorPageView";
 import LoaderVisual from "@/components/LoaderVisual";
 
-export default function PortfolioClient({ fallback }: { fallback?: React.ReactNode }) {
+export default function PageClient({ fallback }: { fallback?: React.ReactNode }) {
   const params = useParams<{ username: string }>();
   const username = params?.username?.split(",")[0] || "";
   const dispatch = useDispatch<AppDispatch>();
@@ -31,5 +31,5 @@ export default function PortfolioClient({ fallback }: { fallback?: React.ReactNo
     return <>{fallback ?? <LoaderVisual />}</>;
   }
 
-  return <CreatorPortfolioView creatorPortfolioId={resolvedId} />;
+  return <CreatorPageView creatorPageId={resolvedId} />;
 }

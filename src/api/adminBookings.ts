@@ -10,7 +10,7 @@ export interface AdminBooking {
   place?: string;
   price?: number;
   userid: string;
-  creator_portfolio_id: string;
+  creator_page_id: string;
   creatorUserid: string | null;
   fanName: string;
   creatorName: string;
@@ -94,11 +94,11 @@ export const getAdminBookingConversation = async (
 
 // Reuses the exact same endpoint the fan/creator cancel button calls —
 // note the field is "id", not "requestId", matching that existing endpoint.
-export const adminCancelBooking = async (id: string, userid: string, creator_portfolio_id: string) => {
+export const adminCancelBooking = async (id: string, userid: string, creator_page_id: string) => {
  const response = await fetch(`${API_URL}/fanrequest/cancel`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getAuthToken()}` },
-    body: JSON.stringify({ id, userid, creator_portfolio_id }),
+    body: JSON.stringify({ id, userid, creator_page_id }),
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
@@ -109,11 +109,11 @@ export const adminCancelBooking = async (id: string, userid: string, creator_por
 
 // Reuses the exact same endpoint the "Mark complete" button calls — note
 // this one's field is "requestId", not "id".
-export const adminReleasePayment = async (requestId: string, userid: string, creator_portfolio_id: string) => {
+export const adminReleasePayment = async (requestId: string, userid: string, creator_page_id: string) => {
  const response = await fetch(`${API_URL}/fanrequest/complete`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${getAuthToken()}` },
-    body: JSON.stringify({ requestId, userid, creator_portfolio_id }),
+    body: JSON.stringify({ requestId, userid, creator_page_id }),
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {

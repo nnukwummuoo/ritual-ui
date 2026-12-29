@@ -30,7 +30,7 @@ export const RecentList: React.FC<RecentListProps> = ({
   online,
 }) => {
   const [userphoto, setUserphoto] = useState<any>(dodo);
-  const [creator_portfolio_id, setCreator_portfolio_id] = useState<string[]>([]);
+  const [creator_page_id, setCreator_portfolio_id] = useState<string[]>([]);
   const router = useRouter();
 
   const myid = useSelector((state: any) => state.register.userID);
@@ -65,13 +65,13 @@ export const RecentList: React.FC<RecentListProps> = ({
     <li
       className="mb-1 cursor-pointer hover:bg-blue-700/30 transition-colors"
       onClick={() => {
-        router.push(`/message/${creator_portfolio_id.toString()}`);
+        router.push(`/message/${creator_page_id.toString()}`);
       }}
       role="button"
       tabIndex={0}
       onKeyPress={(e) => {
         if (e.key === 'Enter') {
-          router.push(`/message/${creator_portfolio_id.toString()}`);
+          router.push(`/message/${creator_page_id.toString()}`);
         }
       }}
     >

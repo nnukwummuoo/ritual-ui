@@ -38,7 +38,7 @@ export const BottomNav = () => {
   // const user = useAuth();
   // const Allrequest = useSelector((state) => state.request.Allrequest);
   // const req = [...Allrequest];
-  // const notificationsCount = user?.creator_portfolio
+  // const notificationsCount = user?.creator_page
   //   ? req.filter((item) => item.status === "accepted" || item?.admindb === true)
   //       .length
   //   : req.length;

@@ -82,7 +82,7 @@ export default function Editcreator({
   const userid = adminMode && targetUserId ? targetUserId : sessionUserId;
   const reduxCreator = useSelector((state: any) => state.creator.creatorbyid);
   const creator = adminMode ? initialCreator : reduxCreator;
-  const creator_portfolio_id = (adminMode
+  const creator_page_id = (adminMode
     ? portfolioId
     : creator && (creator.hostid || creator.id || creator._id)) as string | undefined;
   const dispatch = useDispatch<AppDispatch>();
@@ -93,7 +93,7 @@ export default function Editcreator({
   // this is what actually gates the redirect, and it's a real re-render trigger.
   const [rehydrating, setRehydrating] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
-    if (creator && creator_portfolio_id) return false;
+    if (creator && creator_page_id) return false;
     return !!sessionStorage.getItem(EDIT_PORTFOLIO_ID_KEY);
   });
 
@@ -307,7 +307,7 @@ const tourAvailableCities = useMemo(() => {
   // If Redux is empty (e.g. hard refresh wiped it), try re-fetching using the
   // page id we stashed in sessionStorage right before navigating here.
   useEffect(() => {
-    if (creator && creator_portfolio_id) {
+    if (creator && creator_page_id) {
       if (rehydrating) setRehydrating(false);
       return; // already have it
     }
@@ -330,11 +330,11 @@ const tourAvailableCities = useMemo(() => {
         // Swallow here — the guard effect below handles the "still no creator" case.
       })
       .finally(() => setRehydrating(false));
-  }, [creator, creator_portfolio_id, reduxUserId, userid, token, dispatch, rehydrating]);
+  }, [creator, creator_page_id, reduxUserId, userid, token, dispatch, rehydrating]);
 
   // Prefill fields from store creator and guard when missing
   useEffect(() => {
-    if (!creator || !creator_portfolio_id) {
+    if (!creator || !creator_page_id) {
       if (rehydrating) return; // rehydration attempt above is still in flight — wait for it
       toast.info("Open a creator page before editing", { autoClose: 2000 });
       router.push("/creators");
@@ -428,7 +428,7 @@ if (matched?.isoCode && creator.state) {
     }
   }, [
     creator,
-    creator_portfolio_id,
+    creator_page_id,
     router,
     dispatch,
     hosttype,
@@ -495,7 +495,7 @@ if (matched?.isoCode && creator.state) {
 
     if (!userid) return toast.error("Missing user, please login again");
     if (!token) return toast.error("Missing token");
-    if (!creator_portfolio_id) return toast.error("Missing creator id");
+    if (!creator_page_id) return toast.error("Missing creator id");
 
     try {
       setdisablebut(true);
@@ -507,7 +507,7 @@ if (matched?.isoCode && creator.state) {
 
       const data = {
         userId: userid,
-        creator_portfolio_id,
+        creator_page_id,
         name,
         location,
         state: selectedState,
@@ -541,7 +541,7 @@ if (matched?.isoCode && creator.state) {
         onSuccess?.();
         return;
       }
-      window.location.href = `/creators/${creator_portfolio_id}`;
+      window.location.href = `/creators/${creator_page_id}`;
     } catch (err: any) {
       console.error("Failed to update page", err);
       toast.error(typeof err === "string" ? err : "Failed to update page");

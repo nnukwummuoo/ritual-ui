@@ -13,12 +13,12 @@ type Book = { mode: "new" } | { mode: "count"; completed: number } | { mode: "fu
 type Data = { locked: boolean; response?: Resp; booking?: Book } | null;
 
 export default function ReputationTags({
- creatorPortfolioId,
+ creatorPageId,
   token,
   loggedIn = false,
   onLockedResolved,
 }: {
-  creatorPortfolioId: string;
+  creatorPageId: string;
   token?: string;
    loggedIn?: boolean;
   onLockedResolved?: (locked: boolean) => void;
@@ -29,11 +29,11 @@ export default function ReputationTags({
   const [open, setOpen] = useState<null | "response" | "booking">(null);
 
   useEffect(() => {
-    if (!creatorPortfolioId) return;
+    if (!creatorPageId) return;
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch(`${API_BASE}/creator-reputation/${creatorPortfolioId}`, {
+        const res = await fetch(`${API_BASE}/creator-reputation/${creatorPageId}`, {
           headers: token ? { Authorization: `Bearer ${token}` } : {},
         });
         const j = await res.json();
@@ -52,7 +52,7 @@ export default function ReputationTags({
       }
     })();
     return () => { cancelled = true; };
-  }, [creatorPortfolioId, token]);
+  }, [creatorPageId, token]);
 
   const locked = !data || data.locked;
 

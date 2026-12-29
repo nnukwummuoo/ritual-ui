@@ -111,7 +111,7 @@ The creator request system allows fans to request different types of interaction
 
 #### 3. Request Flow
 
-##### 1. Request Creation (`/creators/[creator_portfolio_id]/page.tsx`)
+##### 1. Request Creation (`/creators/[creator_page_id]/page.tsx`)
 - **Fan initiates request**: Fan clicks "Request [Host Type]" button
 - **Request details form**: Fan fills out date, time, and venue details
 - **Gold balance check**: System verifies fan has sufficient gold balance
@@ -610,7 +610,7 @@ Comprehensive profile system for both creators and fans with detailed informatio
 
 // Creator Page:
 {
-  _id: "creator_portfolio_id",
+  _id: "creator_page_id",
   userid: "creator_user_id",
   name: "creator_name",
   age: "creator_age",

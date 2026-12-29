@@ -95,7 +95,7 @@ const BookingHistoryPage = () => {
     if (!cancelTarget) return;
     setActioningId(cancelTarget.id);
     try {
-      await adminCancelBooking(cancelTarget.id, cancelTarget.userid, cancelTarget.creator_portfolio_id);
+      await adminCancelBooking(cancelTarget.id, cancelTarget.userid, cancelTarget.creator_page_id);
       toast.success("Booking cancelled");
       setCancelTarget(null);
       fetchBookings();
@@ -110,7 +110,7 @@ const BookingHistoryPage = () => {
     if (!releaseTarget) return;
     setActioningId(releaseTarget.id);
     try {
-      await adminReleasePayment(releaseTarget.id, releaseTarget.userid, releaseTarget.creator_portfolio_id);
+      await adminReleasePayment(releaseTarget.id, releaseTarget.userid, releaseTarget.creator_page_id);
       toast.success(
         releaseTarget.hosttype?.toLowerCase() === "fan call"
           ? "Fan call marked as complete"

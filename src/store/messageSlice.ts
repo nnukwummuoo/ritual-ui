@@ -50,7 +50,7 @@ export const getchat = createAsyncThunk< { chats: any[]; chatInfo: any }, any>("
     };
 
     console.log("📤 [GETCHAT_API] Request data with token:", {
-      creator_portfolio_id: requestData.creator_portfolio_id,
+      creator_page_id: requestData.creator_page_id,
       clientid: requestData.clientid,
       hasToken: !!requestData.token
     });

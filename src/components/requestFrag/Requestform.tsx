@@ -14,7 +14,7 @@ import { useUserId } from "@/lib/hooks/useUserId";
 interface RequestFormProps {
   setsuccess: (value: boolean) => void;
   setrequested: (value: boolean) => void;
-  creator_portfolio_id: string;
+  creator_page_id: string;
   type: string;
   toast: {
     error: (msg: string, options?: { autoClose?: number }) => void;
@@ -26,7 +26,7 @@ interface RequestFormProps {
 export const Requestform: React.FC<RequestFormProps> = ({
   setsuccess,
   setrequested,
-  creator_portfolio_id,
+  creator_page_id,
   type,
   price,
   creator
@@ -94,7 +94,7 @@ export const Requestform: React.FC<RequestFormProps> = ({
           time,
           date,
           userid: userid,
-          creator_portfolio_id: creator.hostid,
+          creator_page_id: creator.hostid,
           type: creator.hosttype,
           price: creator.price
         });

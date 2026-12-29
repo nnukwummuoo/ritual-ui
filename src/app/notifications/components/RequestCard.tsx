@@ -237,7 +237,7 @@ interface CardProps {
   price?: number;
   details?: FanMeetDetails;
   userid?: string;
-  creator_portfolio_id?: string;
+  creator_page_id?: string;
   targetUserId?: string; // Add target user ID for profile navigation
   targetUsername?: string; // Username for profile URL (e.g. @handle)
   hosttype?: string;
@@ -249,7 +249,7 @@ interface CardProps {
   onStatusChange?: (requestId: string, newStatus: string) => void;
 }
 
-export default function RequestCard({ exp, img, originalPhotoLink, name, username, firstName, lastName, titles = ["fan"], status, type = "fan", requestId, bookingRef, price, details, userid, creator_portfolio_id, targetUserId, targetUsername, hosttype, isVip = false, vipEndDate = null, createdAt,  fanVerified = false, onStatusChange }: CardProps) {
+export default function RequestCard({ exp, img, originalPhotoLink, name, username, firstName, lastName, titles = ["fan"], status, type = "fan", requestId, bookingRef, price, details, userid, creator_page_id, targetUserId, targetUsername, hosttype, isVip = false, vipEndDate = null, createdAt,  fanVerified = false, onStatusChange }: CardProps) {
   const [loading, setLoading] = useState(false);
   const [currentStatus, setCurrentStatus] = useState(status);
   const [timeLeft, setTimeLeft] = useState<string>("");
@@ -457,7 +457,7 @@ const formatTimer = (seconds: number) => {
       // Error parsing login data - continue with current userId
     }
 
-  }, [currentUserId, userid, creator_portfolio_id, type]);
+  }, [currentUserId, userid, creator_page_id, type]);
 
 
   // Check for existing rating when component loads
@@ -551,7 +551,7 @@ const formatTimer = (seconds: number) => {
     if (type === "fan" && currentStatus === "completed") {
       try {
         const apiUrl = process.env.NODE_ENV === "development" ? "http://localhost:3100" : URL;
-        const fanRatingResponse = await fetch(`${apiUrl}/review/check/${requestId}/${creator_portfolio_id}/creator-to-fan`, { headers: { Authorization: `Bearer ${getAuthToken()}` } });
+        const fanRatingResponse = await fetch(`${apiUrl}/review/check/${requestId}/${creator_page_id}/creator-to-fan`, { headers: { Authorization: `Bearer ${getAuthToken()}` } });
         const fanRatingData = await fanRatingResponse.json();
 
         if (fanRatingData.ok && fanRatingData.hasRated) {
@@ -570,7 +570,7 @@ const formatTimer = (seconds: number) => {
         setFanRatingData(null);
       }
     }
-  }, [requestId, currentUserId, type, currentStatus, userid, name, creator_portfolio_id, firstName, lastName, username]);
+  }, [requestId, currentUserId, type, currentStatus, userid, name, creator_page_id, firstName, lastName, username]);
 
   // Check for existing rating when component loads or dependencies change
   useEffect(() => {
@@ -587,7 +587,7 @@ const formatTimer = (seconds: number) => {
       requestId: string;
       status: string;
       userid: string;
-      creator_portfolio_id: string;
+      creator_page_id: string;
       message?: string;
     }) => {
       // Check if this update is for this specific request
@@ -718,7 +718,7 @@ useEffect(() => {
       },
       body: JSON.stringify({
         requestId: requestId,
-        creator_portfolio_id: creator_portfolio_id,
+        creator_page_id: creator_page_id,
         userid: userid
       })
     });
@@ -748,7 +748,7 @@ useEffect(() => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         requestId: requestId,
-        creator_portfolio_id: creator_portfolio_id,
+        creator_page_id: creator_page_id,
         userid: userid
       })
     });
@@ -783,7 +783,7 @@ const getAuthToken = (): string => {
   };
 
  const handleCancel = async () => {
-  if (!requestId || !userid || !creator_portfolio_id) {
+  if (!requestId || !userid || !creator_page_id) {
     toast.error('Missing required data for cancel request');
     return;
   }
@@ -795,7 +795,7 @@ const getAuthToken = (): string => {
       body: JSON.stringify({
         id: requestId,
         userid: userid,
-        creator_portfolio_id: creator_portfolio_id
+        creator_page_id: creator_page_id
       })
     });
 
@@ -819,7 +819,7 @@ const getAuthToken = (): string => {
   if (!requestId) return;
 
   if (hosttype === "Fan call" && !forceComplete) {
-    if (creator_portfolio_id && (username || name)) {
+    if (creator_page_id && (username || name)) {
       // Pass the original photo URL (before proxy processing) if available
         // This ensures we have the original Storj URL for proper processing in FanCallModal
       const photoUrl = originalPhotoLink && originalPhotoLink !== '/picture-1.jfif' && originalPhotoLink !== '/default-image.png'
@@ -828,7 +828,7 @@ const getAuthToken = (): string => {
           ? img // Use img if it's not a proxy URL and not default
           : undefined;
 
-      startVideoCall(targetUserId || creator_portfolio_id, username || name, price || 1, isVip, vipEndDate, firstName, lastName, photoUrl);
+      startVideoCall(targetUserId || creator_page_id, username || name, price || 1, isVip, vipEndDate, firstName, lastName, photoUrl);
     }
     return;
   }
@@ -843,7 +843,7 @@ const getAuthToken = (): string => {
       body: JSON.stringify({
         requestId,
         userid: userid,
-        creator_portfolio_id: creator_portfolio_id
+        creator_page_id: creator_page_id
       })
     });
 
@@ -883,16 +883,16 @@ const getAuthToken = (): string => {
 
     console.log('🔍 [handleRatingSubmit] Fan rating creator - checking IDs:', {
       requestId,
-      creator_portfolio_id,
+      creator_page_id,
       userId,
       currentUserId,
       userid
     });
 
-    if (!requestId || !creator_portfolio_id || !userId) {
+    if (!requestId || !creator_page_id || !userId) {
       console.error('❌ [handleRatingSubmit] Missing required information:', {
         requestId: !!requestId,
-        creator_portfolio_id: !!creator_portfolio_id,
+        creator_page_id: !!creator_page_id,
         userId: !!userId
       });
       toast.error("Missing required information for rating");
@@ -903,7 +903,7 @@ const getAuthToken = (): string => {
     try {
       const requestBody = {
         requestId,
-        creatorId: creator_portfolio_id,
+        creatorId: creator_page_id,
         fanId: userId, // Use current logged-in user ID
         rating,
         feedback,
@@ -1032,8 +1032,8 @@ const getAuthToken = (): string => {
 
   // Navigation functions
   const handleRenewRequest = () => {
-    if (creator_portfolio_id) {
-      router.push(`/creators/${creator_portfolio_id}`);
+    if (creator_page_id) {
+      router.push(`/creators/${creator_page_id}`);
     }
   };
 
@@ -1546,7 +1546,7 @@ const getAuthToken = (): string => {
                       if (userid) {
                         console.log('🔍 [RequestCard] Chat Now button clicked (single):', {
                           userid,
-                          creator_portfolio_id,
+                          creator_page_id,
                           currentUserId,
                           timestamp: new Date().toISOString()
                         });

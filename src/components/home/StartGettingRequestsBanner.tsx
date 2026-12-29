@@ -11,7 +11,7 @@ export default function StartGettingRequestsBanner() {
   const username = useSelector((s: RootState) => s.profile.username);
   const isFanVerified = useSelector((s: RootState) => (s.profile as any).fan_verified === true);
   const isCreatorVerified = useSelector((s: RootState) => (s.profile as any).creator_verified === true);
-  const hasPortfolio = useSelector((s: RootState) => !!(s.profile as any).creator_portfolio_id);
+  const hasPortfolio = useSelector((s: RootState) => !!(s.profile as any).creator_page_id);
   const [copied, setCopied] = useState(false);
   const [dismissed, setDismissed] = useState(true);
 

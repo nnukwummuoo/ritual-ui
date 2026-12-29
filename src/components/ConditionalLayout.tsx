@@ -47,12 +47,12 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
 
   // Check if it's a creator page route (view/create/edit) — these pages
   // ship their own top nav, so the global topbar should not also render
-  const isCreatorPortfolioIdRoute =
+  const isCreatorPageIdRoute =
     pathname.startsWith('/creators/') && pathname !== '/creators/editcreatorpage' && pathname.split('/').length === 3;
-  const isEditCreatorPortfolioRoute = pathname === '/creators/editcreatorpage';
+  const isEditCreatorPageRoute = pathname === '/creators/editcreatorpage';
 
-  const isCreateCreatorPortfolioRoute = pathname === '/creator/create';
-  const isPortfolioUsernameRoute =
+  const isCreateCreatorPageRoute = pathname === '/creator/create';
+  const isPageUsernameRoute =
     pathname.startsWith('/page/') && pathname.split('/').length === 3;
  // Check if it's a user profile route (e.g. /username) — this page ships its
   // own dedicated top nav (ProfileTopNav) and gets the same full-takeover
@@ -71,10 +71,10 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
   const isProfileSlugRoute = pathSegments.length === 1 && !STATIC_TOP_LEVEL_ROUTES.has(pathSegments[0]);
 
   const hasOwnTopbar =
-    isCreatorPortfolioIdRoute ||
-    isEditCreatorPortfolioRoute ||
-    isCreateCreatorPortfolioRoute ||
-    isPortfolioUsernameRoute ||
+    isCreatorPageIdRoute ||
+    isEditCreatorPageRoute ||
+    isCreateCreatorPageRoute ||
+    isPageUsernameRoute ||
     isProfileSlugRoute;
     
   // Set mounted to true after component mounts (client-side only)

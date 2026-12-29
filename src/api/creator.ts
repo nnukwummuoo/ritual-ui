@@ -111,7 +111,7 @@ export async function getAllCreators() {
 // -----------------------------
 export async function editCreatorMultipart(params: {
   token: string;
-  data: Record<string, any>; // must include userId and creator_portfolio_id
+  data: Record<string, any>; // must include userId and creator_page_id
   files?: Array<File | Blob>;
 }) {
 

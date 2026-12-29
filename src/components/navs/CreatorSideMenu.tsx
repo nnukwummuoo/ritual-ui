@@ -56,7 +56,7 @@ export const CreatorSideMenu: React.FC<CreatorSideMenuProps> = ({
   const [profile_photo, setprofile_photo] = useState(profileIcon);
   const postuserid = useSelector((state : any) => state.register.userID);
   const balance = useSelector((state : any) => state.profile.balance);
-  const creator_portfolio_id = useSelector((state : any) => state.profile.creator_portfolio_id);
+  const creator_page_id = useSelector((state : any) => state.profile.creator_page_id);
   const creator = useSelector((state : any) => state.profile.creator);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [upgrade, setUpgrade] = useState(false)
@@ -88,7 +88,7 @@ export const CreatorSideMenu: React.FC<CreatorSideMenuProps> = ({
     }
   };
 
-  const creator_portfolio = () => {
+  const creator_page = () => {
     if (creator) {
       return true;
     } else {

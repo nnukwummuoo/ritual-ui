@@ -135,7 +135,7 @@ export const Allview = () => {
 const { notifications, notifications_stats } = useSelector(
   (state: RootState) => state.profile
 );
-const myPortfolioId = useSelector((state: RootState) => (state.profile as any)?.creator_portfolio_id as string | undefined);
+const myPortfolioId = useSelector((state: RootState) => (state.profile as any)?.creator_page_id as string | undefined);
 const reduxProfileUserId = useSelector((state: RootState) => state.profile.userId);
 const reduxRegisterUserId = useSelector((state: RootState) => state.register.userID);
 const [localUserId, setLocalUserId] = useState<string>('');

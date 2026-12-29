@@ -36,8 +36,8 @@ export interface Session {
   pending?: number;
   isCreator?: boolean;
   creator_verified?: boolean;
-  creator_portfolio?: boolean;
-  creator_portfolio_id?: string;
+  creator_page?: boolean;
+  creator_page_id?: string;
   Creator_Application_status?: string;
   followers?: string[];
   following?: string[];
@@ -139,10 +139,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
             coinBalance: data.coinBalance || 0,
             earnings: data.earnings || 0,
             pending: data.pending || 0,
-            isCreator: data.creator_portfolio || false,
+            isCreator: data.creator_page || false,
             creator_verified: data.creator_verified || false,
-            creator_portfolio: data.creator_portfolio || false,
-            creator_portfolio_id: data.creator_portfolio_id || "",
+            creator_page: data.creator_page || false,
+            creator_page_id: data.creator_page_id || "",
             Creator_Application_status: data.Creator_Application_status || "none",
             followers: data.followers || [],
             following: data.following || [],
@@ -197,8 +197,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
                     earnings: sessionData.user.earnings,
                     pending: sessionData.user.pending,
                     creator_verified: sessionData.user.creator_verified,
-                    creator_portfolio: sessionData.user.creator_portfolio,
-                    creator_portfolio_id: sessionData.user.creator_portfolio_id,
+                    creator_page: sessionData.user.creator_page,
+                    creator_page_id: sessionData.user.creator_page_id,
                     Creator_Application_status: sessionData.user.Creator_Application_status,
                     followers: sessionData.user.followers,
                     following: sessionData.user.following,
@@ -240,10 +240,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
                     coinBalance: userData.coinBalance || 0,
                     earnings: userData.earnings || 0,
                     pending: userData.pending || 0,
-                    isCreator: userData.creator_portfolio || false,
+                    isCreator: userData.creator_page || false,
                     creator_verified: userData.creator_verified || false,
-                    creator_portfolio: userData.creator_portfolio || false,
-                    creator_portfolio_id: userData.creator_portfolio_id || '',
+                    creator_page: userData.creator_page || false,
+                    creator_page_id: userData.creator_page_id || '',
                     Creator_Application_status: userData.Creator_Application_status || 'none',
                     followers: userData.followers || [],
                     following: userData.following || [],

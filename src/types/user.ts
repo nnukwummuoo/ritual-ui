@@ -4,7 +4,7 @@ export interface User {
   image: string;
   username?: string;
   canmessage: boolean;
-  creator_portfolio_id: string;
+  creator_page_id: string;
   following: boolean;
   isVip?: boolean;
   vipEndDate?: string | null;

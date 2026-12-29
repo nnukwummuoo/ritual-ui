@@ -18,7 +18,7 @@ interface CreatorCardProps {
   gender: string;
   location: string;
   amount: number;
-  creator_portfolio_id: string;
+  creator_page_id: string;
   userid: string;
   createdAt: string;
   hostid: string;
@@ -38,7 +38,7 @@ const CreatorCard: React.FC<CreatorCardProps> = ({
   gender,
   location,
   amount,
-  creator_portfolio_id,
+  creator_page_id,
   userid,
   isVip,
   vipEndDate,
@@ -51,10 +51,10 @@ const CreatorCard: React.FC<CreatorCardProps> = ({
 
   const handleCardClick = () => {
     // Use the same ID mapping as the creators page
-    if (creator_portfolio_id) {
-      router.push(`/creators/${creator_portfolio_id}`);
+    if (creator_page_id) {
+      router.push(`/creators/${creator_page_id}`);
     } else {
-      console.error('No creator_portfolio_id available for navigation');
+      console.error('No creator_page_id available for navigation');
     }
   };
 
@@ -271,7 +271,7 @@ const CreatorCards: React.FC = () => {
             gender: m.gender || "",
             location: m.location || "",
             amount: amountNum,
-            creator_portfolio_id: m.hostid || m._id || m.id || m.creator_portfolio_id || "",
+            creator_page_id: m.hostid || m._id || m.id || m.creator_page_id || "",
             userid: m.userid || m.hostid || m.ownerId || "",
             createdAt: m.createdAt || m.created_at || "",
             hostid: m.hostid,
@@ -283,14 +283,14 @@ const CreatorCards: React.FC = () => {
             isNew: m.isNew || false,
           };
 
-          // Debug logging for creator_portfolio_id issue
-          if (!mappedCreator.creator_portfolio_id) {
-            console.warn('[CreatorCards] Missing creator_portfolio_id for creator:', {
+          // Debug logging for creator_page_id issue
+          if (!mappedCreator.creator_page_id) {
+            console.warn('[CreatorCards] Missing creator_page_id for creator:', {
               name: mappedCreator.name,
               hostid: m.hostid,
               _id: m._id,
               id: m.id,
-              creator_portfolio_id: m.creator_portfolio_id,
+              creator_page_id: m.creator_page_id,
               rawData: m
             });
           }
@@ -362,7 +362,7 @@ const CreatorCards: React.FC = () => {
 
       <div className="flex gap-3 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
         {creators.map((creator, index) => (
-          <CreatorCard key={`${creator.creator_portfolio_id}-${index}`} {...creator} />
+          <CreatorCard key={`${creator.creator_page_id}-${index}`} {...creator} />
         ))}
       </div>
     </div>

@@ -40,7 +40,7 @@ interface Request {
   placeChanged?: boolean;
    locationFixed?: boolean;
   userid?: string;
-  creator_portfolio_id?: string;
+  creator_page_id?: string;
   targetUserId?: string; // Add target user ID for profile navigation
   targetUsername?: string; // Username for profile URL (e.g. @handle)
   hosttype?: string;
@@ -175,7 +175,7 @@ export default function Activity() {
               placeChanged: req.placeChanged === true,
                locationFixed: req.locationFixed === true,
               userid: req.userid,
-              creator_portfolio_id: req.creator_portfolio_id,
+              creator_page_id: req.creator_page_id,
               targetUserId: req.targetUserId,
               targetUsername: req.targetUsername || req.otherUser?.username,
               hosttype: req.hosttype,
@@ -323,7 +323,7 @@ export default function Activity() {
                 } : undefined
               }
               userid={request.userid}
-              creator_portfolio_id={request.creator_portfolio_id}
+              creator_page_id={request.creator_page_id}
               targetUserId={request.targetUserId}
               targetUsername={request.targetUsername}
               hosttype={request.hosttype}

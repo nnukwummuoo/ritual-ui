@@ -14,8 +14,8 @@ export interface RegisterState {
     forgetpassstate: string;
     conpasswordstate: string;
     chagepassword: string;
-    creator_portfolio_id?: string;
-    creator_portfolio?: boolean;
+    creator_page_id?: string;
+    creator_page?: boolean;
   }
   
   interface RegisterPayload {
@@ -28,6 +28,6 @@ export interface RegisterState {
     id?: string;
     token?: string;
     accessToken?: string;
-    creator_portfolio_id?: string;
-    creator_portfolio?: boolean;
+    creator_page_id?: string;
+    creator_page?: boolean;
   }

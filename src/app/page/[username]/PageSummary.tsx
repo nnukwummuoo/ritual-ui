@@ -9,7 +9,7 @@ const fmt = (iso: string) => {
   }
 };
 
-export default function PortfolioSummary({ seo }: { seo: CreatorSeo }) {
+export default function PageSummary({ seo }: { seo: CreatorSeo }) {
   const days = seo.days || [];
   const hours = seo.hours || [];
   const tours = seo.tours || [];

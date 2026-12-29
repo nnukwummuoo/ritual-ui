@@ -71,7 +71,7 @@ const initialState = {
   creator: "false",
   status: "idle",
   error: "",
-  creator_portfolio_id: "",
+  creator_page_id: "",
   creatorphotolink: "",
   creatorname: "",
   hosttype: "Fan meet",
@@ -941,10 +941,10 @@ state.fan_verified = (p as any).fan_verified ?? false;
         (state as any).pending = p.pending ?? "0";
         // Add earnings field
         (state as any).earnings = p.earnings ?? "0";
-        // Backend may return either boolean creator or creator_portfolio
-        state.creator = (p as any).creator ?? (p as any).creator_portfolio ?? false as any;
-        // Backend may use creator_portfolio_id
-        state.creator_portfolio_id = (p as any).creator_portfolio_id ?? (p as any).creator_portfolio_id ?? "";
+        // Backend may return either boolean creator or creator_page
+        state.creator = (p as any).creator ?? (p as any).creator_page ?? false as any;
+        // Backend may use creator_page_id
+        state.creator_page_id = (p as any).creator_page_id ?? (p as any).creator_page_id ?? "";
         state.creatorname = (p as any).creatorname ?? "";
         state.creatorphotolink = (p as any).creatorphotolink ?? "";
         state.photolink = (p as any).photolink ?? (p as any).photoLink ?? "";

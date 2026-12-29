@@ -289,12 +289,12 @@ const HistoryPage = () => {
     (state: RootState) => state.goldstat
   ) as { history: any; transactions: Transaction[]; loading: boolean; error: string | null; earnings: any[] };
 
-  const { earnings, creator_portfolio_id, creator_verified } = useSelector(
+  const { earnings, creator_page_id, creator_verified } = useSelector(
     (state: RootState) => state.profile
   );
 
   // Check if user is a creator - only creators have earnings
-  const isCreator = creator_verified || !!creator_portfolio_id;
+  const isCreator = creator_verified || !!creator_page_id;
 
   // Calculate total current balance (not month-specific) - only for creators
   // Calculate total current balance (not month-specific) - available for all users
@@ -536,10 +536,10 @@ const HistoryPage = () => {
       }
 
       // Get creator ID from profile data (same as creator page)
-      const portfolioId = creator_portfolio_id || session._id; // use profile creator_portfolio_id or fallback to session ID
+      const portfolioId = creator_page_id || session._id; // use profile creator_page_id or fallback to session ID
 
       const data = {
-        creator_portfolio_id: portfolioId,
+        creator_page_id: portfolioId,
         userId: session._id,
         token: session.token,
       };
@@ -567,7 +567,7 @@ const HistoryPage = () => {
     };
 
     fetchViews();
-  }, [session, dispatch, creator_portfolio_id]);
+  }, [session, dispatch, creator_page_id]);
 
   const monthViewKey = `${selectedYear}-${String(selectedMonth).padStart(2, "0")}`;
   const monthViewCount =
@@ -604,8 +604,8 @@ const HistoryPage = () => {
       </div>
 
       {/* Creator stats (VIP-only numbers, locked + upgrade button for everyone else) */}
-      {creator_portfolio_id && (
-        <CreatorStatsCard portfolioId={String(creator_portfolio_id)} token={session?.token} />
+      {creator_page_id && (
+        <CreatorStatsCard portfolioId={String(creator_page_id)} token={session?.token} />
       )}
 
       {/* Gold balance - always total current balance, not month-specific */}

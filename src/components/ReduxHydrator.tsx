@@ -28,8 +28,8 @@ const ReduxHydrator: React.FC = () => {
               refreshtoken: data.refreshtoken || '',
               accesstoken: data.accesstoken || '',
               userID: data.userID,
-              creator_portfolio_id: data.creator_portfolio_id,
-              creator_portfolio: data.creator_portfolio,
+              creator_page_id: data.creator_page_id,
+              creator_page: data.creator_page,
             }));
             
             setHasHydrated(true);

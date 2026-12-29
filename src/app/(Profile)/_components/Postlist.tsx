@@ -73,7 +73,7 @@ const PostlistComponent = ({
   timeoutId,
   setPosts,
   isProfilePage = false,
-  creator_portfolio_id,
+  creator_page_id,
   followers,
 }: postListConstants) => {
     const [following, set_following] = useState(false);

@@ -21,8 +21,8 @@ export interface RegisterState {
   balance: number;
   conpasswordstate: string;
   chagepassword: string;
-  creator_portfolio_id?: string;
-  creator_portfolio?: boolean;
+  creator_page_id?: string;
+  creator_page?: boolean;
   // VIP status fields
   isVip?: boolean;
   vipStartDate?: string;
@@ -212,8 +212,8 @@ const registerSlice = createSlice({
       state.forgetpassstate = "idle";
       state.conpasswordstate = "idle";
       state.chagepassword = "idle";
-      state.creator_portfolio_id = undefined;
-      state.creator_portfolio = false;
+      state.creator_page_id = undefined;
+      state.creator_page = false;
       state.isVip = false;
       state.vipStartDate = undefined;
       state.vipEndDate = undefined;
@@ -229,8 +229,8 @@ const registerSlice = createSlice({
       state.refreshtoken = action.payload.refreshtoken;
       state.accesstoken = action.payload.accesstoken;
       state.userID = action.payload.userId;
-      state.creator_portfolio_id = action.payload.creator_portfolio_id;
-      state.creator_portfolio = action.payload.creator_portfolio;
+      state.creator_page_id = action.payload.creator_page_id;
+      state.creator_page = action.payload.creator_page;
       state.balance = action.payload.balance || 0;
       // VIP status fields
       state.isVip = action.payload.isVip || false;
@@ -314,8 +314,8 @@ const registerSlice = createSlice({
 
             // Creator information
             creator_verified: action.payload.user?.creator_verified,
-            creator_portfolio: action.payload.user?.creator_portfolio,
-            creator_portfolio_id: action.payload.user?.creator_portfolio_id,
+            creator_page: action.payload.user?.creator_page,
+            creator_page_id: action.payload.user?.creator_page_id,
             Creator_Application_status: action.payload.user?.Creator_Application_status,
 
             // Social information
@@ -349,8 +349,8 @@ const registerSlice = createSlice({
         state.refreshtoken = action.payload.token;
         state.accesstoken = action.payload.accessToken;
         state.userID = action.payload.userId;
-        state.creator_portfolio_id = action.payload.creator_portfolio_id;
-        state.creator_portfolio = action.payload.creator_portfolio;
+        state.creator_page_id = action.payload.creator_page_id;
+        state.creator_page = action.payload.creator_page;
         // Set VIP status in Redux state
         state.isVip = action.payload.isVip || false;
         state.vipStartDate = action.payload.vipStartDate || null;

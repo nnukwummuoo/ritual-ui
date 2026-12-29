@@ -8,7 +8,7 @@ const CrushList: React.FC<CrushItem> = ({
   id,
   userid,
   hosttype,
-  creator_portfolio_id,
+  creator_page_id,
   location,
   online,
 }) => {

@@ -27,7 +27,7 @@ export interface CreatorCardProps {
   rankStats?: { completed?: number; responsiveness?: number; replySample?: number };
   interest: string[];
   amount: number;
-  creator_portfolio_id: string;
+  creator_page_id: string;
   userid: string;
   createdAt: string;
   hostid: string;
@@ -54,7 +54,7 @@ export const CreatorCard = ({
   location,
   interest,
   amount,
-  creator_portfolio_id,
+  creator_page_id,
   userid,
  createdAt,
   hostid,

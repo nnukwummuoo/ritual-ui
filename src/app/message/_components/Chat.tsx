@@ -35,7 +35,7 @@ export const Chat = () => {
   // );
   // const oldMessage = useSelector((state) => state.message.listofcurrentmessage);
   // const chatinfo = useSelector((state) => state.message.chatinfo);
-  // const creator_portfolio_id = useSelector((state) => state.profile.creator_portfolio_id);
+  // const creator_page_id = useSelector((state) => state.profile.creator_page_id);
   // const balance = useSelector((state) => state.profile.balance);
   // const creatorname = useSelector((state) => state.profile.creatorname);
   // const creatorphotolink = useSelector((state) => state.profile.creatorphotolink);
@@ -45,7 +45,7 @@ export const Chat = () => {
 
   // The route folder is [creator_portfolio_Id] (capital I), so read both spellings
   const params = useParams<Record<string, string>>();
-  const creator_portfolio_id = params?.creator_portfolio_Id || params?.creator_portfolio_id;
+  const creator_page_id = params?.creator_portfolio_Id || params?.creator_page_id;
 
   // Fallback: Extract user ID from URL pathname if params fail
   const [fallbackUserId, setFallbackUserId] = React.useState<string>("");
@@ -64,7 +64,7 @@ export const Chat = () => {
   }, []);
 
   // Use fallback if params are not available
-  const finalCreatorPortfolioId = creator_portfolio_id || fallbackUserId;
+  const finalCreatorPortfolioId = creator_page_id || fallbackUserId;
 
 
   const router = useRouter();
@@ -761,7 +761,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       })();
 
       const requestData = {
-        creator_portfolio_id: targetUserId,
+        creator_page_id: targetUserId,
         clientid: loggedInUserId
       };
 
@@ -812,7 +812,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
   // Track route changes to force fresh profile fetch
 
-  // Fetch target user profile details when creator_portfolio_id changes or route changes
+  // Fetch target user profile details when creator_page_id changes or route changes
   useEffect(() => {
     if (!finalCreatorPortfolioId) {
       return;
@@ -941,7 +941,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
   // Reset all chat state when switching users (additional safety)
   useEffect(() => {
-    // This runs whenever creator_portfolio_id changes
+    // This runs whenever creator_page_id changes
     return () => {
       // Cleanup function - runs when the effect is about to re-run or component unmounts
       setchatusername("");
@@ -957,7 +957,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
     };
   }, [finalCreatorPortfolioId]);
 
-  // Force update chat info when creator_portfolio_id changes to ensure profile is always shown
+  // Force update chat info when creator_page_id changes to ensure profile is always shown
   useEffect(() => {
     if (finalCreatorPortfolioId && viewingProfile.status === "succeeded" && viewingProfile.userId) {
       // CRITICAL: Only update if the viewingProfile.userId matches the current finalCreatorPortfolioId
@@ -2020,7 +2020,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
             >
               <GoldCoin size={26} />
             </button>
-            <DropdownMenu creator_portfolio_id={finalCreatorPortfolioId} />
+            <DropdownMenu creator_page_id={finalCreatorPortfolioId} />
           </div>
         </div>
       </div>

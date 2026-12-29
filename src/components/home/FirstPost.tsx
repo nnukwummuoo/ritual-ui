@@ -488,10 +488,10 @@ const initials = userName.trim().charAt(0).toUpperCase() || "?";
             </div>
           </div>
           {/* Hosttype/page button — disabled for now, uncomment to re-enable
-          {post?.user?.creator_portfolio_id && (
+          {post?.user?.creator_page_id && (
             <div className="flex items-end gap-1">
               <button
-                onClick={() => router.push(`/creators/${post?.user?.creator_portfolio_id}`)}
+                onClick={() => router.push(`/creators/${post?.user?.creator_page_id}`)}
 className={`text-white px-2 bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] cursor-pointer text-sm py-1 rounded shadow-[0_2px_8px_rgba(108,99,255,0.4)] ${shouldAnimate ? 'animate-wiggle-periodic' : ''}`}>                {post?.user?.hosttype}
               </button>
             </div>)}

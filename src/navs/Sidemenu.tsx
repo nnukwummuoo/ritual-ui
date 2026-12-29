@@ -183,9 +183,9 @@ const Sidemenu = () => {
   const isFanPendingCheck = (profile as any).fan_application_status === "pending";
 
  const getCreatorButton = () => {
-  if (profile.creator_portfolio_id) {
+  if (profile.creator_page_id) {
     return (
-      <div className="sb-item" onClick={() => { router.push(`/creators/${profile.creator_portfolio_id}`); handleMenubar(); }}>
+      <div className="sb-item" onClick={() => { router.push(`/creators/${profile.creator_page_id}`); handleMenubar(); }}>
         <div className="si-icon ic-p">🎬</div>
         <div><div className="si-label">My Page</div><div className="si-sub">View your booking page</div></div>
         <div className="si-arr">›</div>

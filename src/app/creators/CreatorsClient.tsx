@@ -363,7 +363,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
       tours: m.tours || [],
       interest: m.interestedin || m.interests || [],
       amount: amountNum,
-      creator_portfolio_id: m.hostid || m._id || m.id || m.creator_portfolio_id || "",
+      creator_page_id: m.hostid || m._id || m.id || m.creator_page_id || "",
       userid: m.userid || m.hostid || m.ownerId || "",
       createdAt: m.createdAt || m.created_at || "",
       hostid: m.hostid,
@@ -664,7 +664,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
       <ul className="mb-14 mt-6 grid grid-cols-2 gap-3.5 sm:gap-4 md:mt-8 md:grid-cols-3 md:gap-6">
         {/* CRITICAL FIX: Use paginatedList instead of sortedList */}
         {paginatedList.map((value: CreatorCardProps) => (
-          <li key={value.creator_portfolio_id || Math.random().toString(36)} className="relative">
+          <li key={value.creator_page_id || Math.random().toString(36)} className="relative">
             <CreatorCard {...value} />
             {/* VIP Badge - positioned at page level on top of verified creators */}
           {value.isVip && (

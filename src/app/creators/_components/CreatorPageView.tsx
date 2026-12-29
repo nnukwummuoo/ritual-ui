@@ -57,7 +57,7 @@ import { useVipPath } from "@/hooks/useVipPath";
 // Types
 interface RootState {
   register: { userID: string; logedin: boolean; refreshtoken: string; accesstoken: string };
-  profile: { creator_portfolio_id: string; balance: string; photolink?: string };
+  profile: { creator_page_id: string; balance: string; photolink?: string };
   creator: {
     userid: string; hostid: string; name: string; age: string;
     location: string; price: string; duration: string; description: string;
@@ -87,8 +87,8 @@ interface RootState {
   };
 }
 
-export default function CreatorPortfolioView({ creatorPortfolioId }: { creatorPortfolioId: string }) {
-  const Creator = [creatorPortfolioId];
+export default function CreatorPageView({ creatorPageId }: { creatorPageId: string }) {
+  const Creator = [creatorPageId];
   const router = useRouter();
   const vipPath = useVipPath();
   const dispatch = useDispatch<AppDispatch>();
@@ -160,7 +160,7 @@ const [urlCopied, setUrlCopied] = useState(false);
   const [oldlink, setoldlink] = useState<string[]>([]);
   const [documentlink] = useState<string[]>([]);
   const [docCount] = useState(0);
-  const [creator_portfolio_id] = useState<[string?, string?]>([Creator[1], userid]);
+  const [creator_page_id] = useState<[string?, string?]>([Creator[1], userid]);
   const [requestclick, setrequestclick] = useState(false);
   const [success, setsuccess] = useState(false);
   const [requested, setrequested] = useState(false);
@@ -325,8 +325,8 @@ const [urlCopied, setUrlCopied] = useState(false);
   // sending an empty string) is what lets the backend correctly count this
   // as a non-user view instead of silently doing nothing.
   const data = currentUserId
-    ? { creator_portfolio_id: Creator[0], userId: currentUserId }
-    : { creator_portfolio_id: Creator[0] };
+    ? { creator_page_id: Creator[0], userId: currentUserId }
+    : { creator_page_id: Creator[0] };
   const response = await dispatch(getViews(data));
   try {
     const payload = response?.payload;
@@ -479,8 +479,8 @@ const [urlCopied, setUrlCopied] = useState(false);
 
   const addTocrush = () => {
     const currentUserId = getCurrentUserId();
-    if (addcrush_stats !== "loading" && removeCrush === false) { set_dcb(true); set_crush_text("adding to crush list..."); dispatch(addcrush({ userid: currentUserId, token, creator_portfolio_id: creator.hostid })); }
-    if (remove_crush_stats !== "loading" && removeCrush === true) { set_dcb(true); set_crush_text("removing crush from list..."); dispatch(remove_Crush({ userid: currentUserId, token, creator_portfolio_id: creator.hostid })); }
+    if (addcrush_stats !== "loading" && removeCrush === false) { set_dcb(true); set_crush_text("adding to crush list..."); dispatch(addcrush({ userid: currentUserId, token, creator_page_id: creator.hostid })); }
+    if (remove_crush_stats !== "loading" && removeCrush === true) { set_dcb(true); set_crush_text("removing crush from list..."); dispatch(remove_Crush({ userid: currentUserId, token, creator_page_id: creator.hostid })); }
   };
 
   const handleRequestDetailsSubmit = async (details: { date: string; time: string; venue: string }) => {
@@ -497,7 +497,7 @@ const [urlCopied, setUrlCopied] = useState(false);
       return;
     }
     try {
-      const response = await fetch(`${URL}/requesthost`, { method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ userid: currentUserId, creator_portfolio_id: creator.hostid, type: creator.hosttype, date: details.date, time: details.time, place: details.venue, price: parseFloat(creator.price) || 0 }) });
+      const response = await fetch(`${URL}/requesthost`, { method: "PUT", headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` }, body: JSON.stringify({ userid: currentUserId, creator_page_id: creator.hostid, type: creator.hosttype, date: details.date, time: details.time, place: details.venue, price: parseFloat(creator.price) || 0 }) });
       if (response.ok) {
         setShowRequestDetails(false); setrequestclick(false);
         toast.success(`${creator.hosttype || "Fan meet"} request sent successfully!`);
@@ -834,7 +834,7 @@ const [urlCopied, setUrlCopied] = useState(false);
              <span className="mcp-fan-badge-label">{fanCount === 1 ? "Fan" : "Fans"}</span>
             </div>
           )}
-          <ReputationTags creatorPortfolioId={creatorPortfolioId} token={token} onLockedResolved={setViewerLocked} loggedIn={!!userid} />
+          <ReputationTags creatorPageId={creatorPageId} token={token} onLockedResolved={setViewerLocked} loggedIn={!!userid} />
          </div>
         </div>
 
@@ -1257,7 +1257,7 @@ const [urlCopied, setUrlCopied] = useState(false);
         {success && (
           <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-50 w-full h-full" onClick={() => setsuccess(false)}>
             <div className="w-full h-full flex items-center justify-center p-4" onClick={(e) => e.stopPropagation()}>
-              <Requestform setsuccess={setsuccess} price={Number(creator.price) || 0} toast={toast} creator_portfolio_id={creator.hostid} type={creator.hosttype} setrequested={setrequested} creator={creator} />
+              <Requestform setsuccess={setsuccess} price={Number(creator.price) || 0} toast={toast} creator_page_id={creator.hostid} type={creator.hosttype} setrequested={setrequested} creator={creator} />
             </div>
           </div>
         )}

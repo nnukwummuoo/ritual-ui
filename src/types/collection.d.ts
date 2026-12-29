@@ -12,7 +12,7 @@ export interface CrushItem {
   id: string;
   userid: string;
   hosttype: string;
-  creator_portfolio_id: string;
+  creator_page_id: string;
   location: string;
   online: boolean;
 }

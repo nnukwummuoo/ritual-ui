@@ -41,9 +41,9 @@ interface User {
   active?: boolean;
   admin?: boolean;
   creator_verified?: boolean;
-  creator_portfolio?: boolean;
+  creator_page?: boolean;
   Creator_Application_status?: string;
-  creator_portfolio_id?: string;
+  creator_page_id?: string;
   fan_verified?: boolean;
 fan_application_status?: string;
   followers?: string[];
@@ -884,8 +884,8 @@ const FanDocsViewer = useMemo(() => {
       if (activeTab === 'posts') {
         fetchUserPosts(user._id);
       }
-      if (activeTab === 'page' && user.creator_portfolio_id) {
-        fetchCreatorPortfolio(user.creator_portfolio_id);
+      if (activeTab === 'page' && user.creator_page_id) {
+        fetchCreatorPortfolio(user.creator_page_id);
       }
     }
   }, [user, activeTab, fetchUserPosts, fetchCreatorPortfolio, fetchUserRequests]);
@@ -978,7 +978,7 @@ const FanDocsViewer = useMemo(() => {
 
 
   const handleDeletePortfolio = async () => {
-    if (!user?.creator_portfolio_id) return;
+    if (!user?.creator_page_id) return;
 
     if (!window.confirm("Are you sure you want to delete this creator page? This action cannot be undone and will refund all pending requests.")) {
       return;
@@ -992,7 +992,7 @@ const FanDocsViewer = useMemo(() => {
           'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify({
-          hostid: user.creator_portfolio_id,
+          hostid: user.creator_page_id,
           token: token,
           photolink: creatorPortfolio?.photolink || [],
           photocount: creatorPortfolio?.photolink?.length || 0,
@@ -1008,8 +1008,8 @@ const FanDocsViewer = useMemo(() => {
         setCreatorPortfolio(null);
         // Update the user in parent component
         await onUpdateUser(user._id, {
-          creator_portfolio: false,
-          creator_portfolio_id: ""
+          creator_page: false,
+          creator_page_id: ""
         });
       } else {
         const errorData = await response.json();
@@ -1851,7 +1851,7 @@ const FanDocsViewer = useMemo(() => {
         </div>
         <div className="bg-gray-700 rounded-lg p-3">
           <label className="text-gray-400 text-xs uppercase tracking-wider block mb-1">Page ID</label>
-          <p className="text-white font-mono text-xs break-all">{user.creator_portfolio_id || "N/A"}</p>
+          <p className="text-white font-mono text-xs break-all">{user.creator_page_id || "N/A"}</p>
         </div>
         <div className="bg-gray-700 rounded-lg p-3">
           <label className="text-gray-400 text-xs uppercase tracking-wider block mb-1">Verified Since</label>
@@ -2266,8 +2266,8 @@ const FanDocsViewer = useMemo(() => {
                   <button
                     onClick={() => {
                       setActiveTab('page');
-                      if (user && user.creator_portfolio_id && !creatorPortfolio) {
-                        fetchCreatorPortfolio(user.creator_portfolio_id);
+                      if (user && user.creator_page_id && !creatorPortfolio) {
+                        fetchCreatorPortfolio(user.creator_page_id);
                       }
                     }}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === 'page'
@@ -2292,8 +2292,8 @@ const FanDocsViewer = useMemo(() => {
                       onSuccess={async (newPortfolioId) => {
                         setPortfolioMode('view');
                         await onUpdateUser(user._id, {
-                          creator_portfolio: true,
-                          creator_portfolio_id: newPortfolioId,
+                          creator_page: true,
+                          creator_page_id: newPortfolioId,
                         });
                       }}
                       onCancel={() => setPortfolioMode('view')}
@@ -2308,7 +2308,7 @@ const FanDocsViewer = useMemo(() => {
                       portfolioId={creatorPortfolio.hostid}
                       onSuccess={() => {
                         setPortfolioMode('view');
-                        if (user.creator_portfolio_id) fetchCreatorPortfolio(user.creator_portfolio_id);
+                        if (user.creator_page_id) fetchCreatorPortfolio(user.creator_page_id);
                       }}
                       onCancel={() => setPortfolioMode('view')}
                     />
@@ -2934,8 +2934,8 @@ export default function Users(): JSX.Element {
               refreshtoken: saved.refreshtoken,
               accesstoken: saved.accesstoken,
               userID: saved.userID,
-              creator_portfolio_id: saved.creator_portfolio_id,
-              creator_portfolio: saved.creator_portfolio,
+              creator_page_id: saved.creator_page_id,
+              creator_page: saved.creator_page,
             })
           );
         }

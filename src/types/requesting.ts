@@ -1,5 +1,5 @@
 interface Request {
-    creator_portfolio_id: string;
+    creator_page_id: string;
     date: string;
     time: string;
     [key: string]: any; // fallback for other props

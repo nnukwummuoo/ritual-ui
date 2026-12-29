@@ -133,7 +133,7 @@ const ProfileTopNav = ({
           gap: 8px;
         }
         
-        /* Match the creator_portfolio_id page's fixed content width */
+        /* Match the creator_page_id page's fixed content width */
         @media (min-width: 768px) {
           .ptn-nav { max-width: 520px; }
         }

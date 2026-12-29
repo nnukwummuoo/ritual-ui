@@ -9,21 +9,21 @@ import { URL as API_URL } from "@/api/config";
 import axios from "axios";
 
 interface DropdownMenuProps {
-  creator_portfolio_id?: string;
+  creator_page_id?: string;
 }
 
-const DropdownMenu: React.FC<DropdownMenuProps> = ({ creator_portfolio_id: propCreatorId }) => {
+const DropdownMenu: React.FC<DropdownMenuProps> = ({ creator_page_id: propCreatorId }) => {
   const [opening, setOpening] = useState(false);
   const [blocking, setBlocking] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const params = useParams<{ creator_portfolio_id: string }>();
-  const creator_portfolio_id = propCreatorId || (params as any)?.creator_portfolio_Id || params?.creator_portfolio_id;
+  const params = useParams<{ creator_page_id: string }>();
+  const creator_page_id = propCreatorId || (params as any)?.creator_portfolio_Id || params?.creator_page_id;
   const router = useRouter();
   const userid = useSelector((state: RootState) => state.register.userID);
 
   // Try multiple sources for user ID
-  const profileUserId = useSelector((state: RootState) => state.profile?.userId || state.profile?.creator_portfolio_id);
+  const profileUserId = useSelector((state: RootState) => state.profile?.userId || state.profile?.creator_page_id);
 
   // Get userid from localStorage if not in Redux (same pattern as Chat component)
   const [localUserid, setLocalUserid] = React.useState("");
@@ -100,7 +100,7 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ creator_portfolio_id: propC
 
     console.log("🔍 [BLOCK] Debug info:");
     console.log("🔍 [BLOCK] loggedInUserId:", loggedInUserId);
-    console.log("🔍 [BLOCK] creator_portfolio_id from params:", creator_portfolio_id);
+    console.log("🔍 [BLOCK] creator_page_id from params:", creator_page_id);
     console.log("🔍 [BLOCK] Redux userid:", userid);
     console.log("🔍 [BLOCK] Profile userid:", profileUserId);
     console.log("🔍 [BLOCK] Local userid:", localUserid);
@@ -148,8 +148,8 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ creator_portfolio_id: propC
       }
     }
 
-    if (!finalUserId || !creator_portfolio_id) {
-      console.error("❌ [BLOCK] Missing required IDs:", { finalUserId, creator_portfolio_id });
+    if (!finalUserId || !creator_page_id) {
+      console.error("❌ [BLOCK] Missing required IDs:", { finalUserId, creator_page_id });
       toast.error("Unable to block user. Please log in and try again.");
       return;
     }
@@ -177,11 +177,11 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ creator_portfolio_id: propC
         return;
       }
 
-      const targetUserId = decodeURIComponent(creator_portfolio_id);
+      const targetUserId = decodeURIComponent(creator_page_id);
       console.log("🔍 [BLOCK] targetUserId after decode:", targetUserId);
-      console.log("🔍 [BLOCK] Original creator_portfolio_id:", creator_portfolio_id);
+      console.log("🔍 [BLOCK] Original creator_page_id:", creator_page_id);
       console.log("🔍 [BLOCK] Decoded targetUserId length:", targetUserId.length);
-      console.log("🔍 [BLOCK] Original creator_portfolio_id length:", creator_portfolio_id.length);
+      console.log("🔍 [BLOCK] Original creator_page_id length:", creator_page_id.length);
 
       if (!targetUserId || targetUserId === 'undefined' || targetUserId === 'null' || targetUserId.length < 10) {
         console.error("❌ [BLOCK] Invalid targetUserId:", targetUserId);
@@ -259,18 +259,18 @@ const DropdownMenu: React.FC<DropdownMenuProps> = ({ creator_portfolio_id: propC
   const viewingProfile = useSelector((state: RootState) => state.viewingProfile);
   const hosttype = viewingProfile?.hosttype || "";
   const profileLoaded = viewingProfile?.status === "succeeded";
-  const creatorPortfolioId = viewingProfile?.creator_portfolio_id || "";
+  const creatorPageId = viewingProfile?.creator_page_id || "";
 
   // Check if user has fan call hosttype (case insensitive) - only after profile is loaded
   const hasFanCall = profileLoaded && hosttype.toLowerCase().includes("fan call");
 
   const handleVideoCallClick = () => {
     console.log("🎥 [VIDEO_CALL] Clicked video call button");
-    console.log("🎥 [VIDEO_CALL] Creator Page ID:", creatorPortfolioId);
-    console.log("🎥 [VIDEO_CALL] Has creator page:", !!creatorPortfolioId);
+    console.log("🎥 [VIDEO_CALL] Creator Page ID:", creatorPageId);
+    console.log("🎥 [VIDEO_CALL] Has creator page:", !!creatorPageId);
 
-    if (creatorPortfolioId) {
-      const targetUrl = `/creators/${creatorPortfolioId}`;
+    if (creatorPageId) {
+      const targetUrl = `/creators/${creatorPageId}`;
       console.log("🎥 [VIDEO_CALL] Navigating to:", targetUrl);
       router.push(targetUrl);
     } else {

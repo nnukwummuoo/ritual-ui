@@ -32,7 +32,7 @@ interface AcceptedProps {
   type: string;
   date: string;
   time: string;
-  creator_portfolio_id: string;
+  creator_page_id: string;
   photolink: string;
   id: string;
   creatoruserid: string;
@@ -44,7 +44,7 @@ export const Acceptedlist = ({
   type,
   date,
   time,
-  creator_portfolio_id,
+  creator_page_id,
   photolink,
   id,
   creatoruserid,
@@ -58,7 +58,7 @@ export const Acceptedlist = ({
   // const cancelstats = useSelector((state) => state.request.cancelstats);
   // const cancelmessage = useSelector((state) => state.request.cancelmessage);
   // const balance = useSelector((state) => state.profile.balance);
-  // const Mycreator = useSelector((state) => state.profile.creator_portfolio_id);
+  // const Mycreator = useSelector((state) => state.profile.creator_page_id);
   // const profilename = useSelector((state) => state.profile.firstname);
   // let [approvebutton, setapprovebutton] = useState(false);
   // const paystats = useSelector((state) => state.request.paystats);
@@ -85,16 +85,16 @@ export const Acceptedlist = ({
 
   // useEffect(() => {
   //   if (paystats === "succeeded") {
-  //     dispatch(deleteCreator({ creator_portfolio_id: creator_portfolio_id, date: date, time: time }));
-  //     dispatch(getall_request({ userid, token, creator_portfolio_id: Mycreator }));
+  //     dispatch(deleteCreator({ creator_page_id: creator_page_id, date: date, time: time }));
+  //     dispatch(getall_request({ userid, token, creator_page_id: Mycreator }));
   //     dispatch(acceptedr_req({ userid, token }));
   //     dispatch(resetstat());
   //     // setloading(!loading);
   //   }
 
   //   if (cancelstats === "succeeded") {
-  //     dispatch(deleteCreator({ creator_portfolio_id: creator_portfolio_id, date: date, time: time }));
-  //     dispatch(getall_request({ userid, token, creator_portfolio_id: Mycreator }));
+  //     dispatch(deleteCreator({ creator_page_id: creator_page_id, date: date, time: time }));
+  //     dispatch(getall_request({ userid, token, creator_page_id: Mycreator }));
   //     dispatch(acceptedr_req({ userid, token }));
   //     dispatch(resetstat());
   //     setloading(!loading);
@@ -136,7 +136,7 @@ export const Acceptedlist = ({
   // const paycomlete = () => {
   //   if (paystats !== "Loading") {
   //     const response = dispatch(
-  //       completepayment({ token, userid, creator_portfolio_id, date, time, id })
+  //       completepayment({ token, userid, creator_page_id, date, time, id })
   //     );
   //   }
   // };
@@ -189,14 +189,14 @@ export const Acceptedlist = ({
   // const ()=>{} = () => {
   //   if (cancelstats !== "loading") {
   //     setloading(!loading);
-  //     dispatch(Cancelrequest({ token, creator_portfolio_id, userid, date, time }));
+  //     dispatch(Cancelrequest({ token, creator_page_id, userid, date, time }));
   //   }
   // };
 
   // const reviewbutton = () => {
   //   if (reviewstats !== "loading") {
   //     setloading(true);
-  //     dispatch(review({ token, userid, creator_portfolio_id, content: revcontent }));
+  //     dispatch(review({ token, userid, creator_page_id, content: revcontent }));
   //   }
   // };
   const [initialStatus, setInitialStatus] = useState("Mark as Completed");

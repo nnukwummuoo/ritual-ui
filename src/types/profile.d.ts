@@ -12,7 +12,7 @@ export interface Profile {
   admin: boolean;
   witdrawable: string;
   creator: string;
-  creator_portfolio_id: string | null;
+  creator_page_id: string | null;
   creatorphotolink: string | null;
   creatorname: string | null;
   photolink: string | null;

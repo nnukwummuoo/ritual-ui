@@ -252,11 +252,11 @@ const request = createSlice({
       state.paystats = "idle";
     },
     deleterequest(state, action) {
-      let { creator_portfolio_id, date, time } = action.payload;
+      let { creator_page_id, date, time } = action.payload;
 
       let index = state.requests.findIndex((value) => {
         return (
-          value.creator_portfolio_id === creator_portfolio_id &&
+          value.creator_page_id === creator_page_id &&
           value.date === date &&
           value.time === time
         );
@@ -264,7 +264,7 @@ const request = createSlice({
 
       let index2 = state.Allrequest.findIndex((value) => {
         return (
-          value.creator_portfolio_id === creator_portfolio_id &&
+          value.creator_page_id === creator_page_id &&
           value.date === date &&
           value.time === time
         );
@@ -279,11 +279,11 @@ const request = createSlice({
       }
     },
     deleteCreator(state, action) {
-      let { creator_portfolio_id, date, time } = action.payload;
+      let { creator_page_id, date, time } = action.payload;
 
       let index = state.acceptedList.findIndex((value) => {
         return (
-          value.creator_portfolio_id === creator_portfolio_id &&
+          value.creator_page_id === creator_page_id &&
           value.date === date &&
           value.time === time
         );
@@ -291,7 +291,7 @@ const request = createSlice({
 
       let index2 = state.Allrequest.findIndex((value) => {
         return (
-          value.creator_portfolio_id === creator_portfolio_id &&
+          value.creator_page_id === creator_page_id &&
           value.date === date &&
           value.time === time
         );

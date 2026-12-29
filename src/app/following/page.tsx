@@ -61,8 +61,8 @@ const FollowingPage: React.FC = () => {
                 refreshtoken: data.refreshtoken || "",
                 accesstoken: data.accesstoken || "",
                 userID: data.userID || "",
-                creator_portfolio_id: data.creator_portfolio_id,
-                creator_portfolio: data.creator_portfolio,
+                creator_page_id: data.creator_page_id,
+                creator_page: data.creator_page,
               })
             );
           }
@@ -193,7 +193,7 @@ const FollowingPage: React.FC = () => {
                 key={`fan_${index}_${user.id}`}
                 image={user.image || ""}
                 name={user.name}
-                creator_portfolio_id={user.creator_portfolio_id}
+                creator_page_id={user.creator_page_id}
                 userId={user.id}
                 username={(user as any).username}
                 isVip={(user as any).isVip || false}
@@ -233,7 +233,7 @@ const FollowingPage: React.FC = () => {
                   key={`following_${index}_${user.id}`}
                   image={user.image || ""}
                   name={user.name}
-                  creator_portfolio_id={user.creator_portfolio_id}
+                  creator_page_id={user.creator_page_id}
                   userId={user.id}
                   username={(user as any).username}
                   isVip={(user as any).isVip || false}
@@ -333,7 +333,7 @@ const FollowingPage: React.FC = () => {
                 key={`discover_${index}_${user._id}`}
                 image={user.photolink || ""}
                 name={`${user.firstname} ${user.lastname}`.trim()}
-                creator_portfolio_id={user.creator_portfolio_id || ""}
+                creator_page_id={user.creator_page_id || ""}
                 userId={user._id}
                 username={user.username}
                 isVip={user.isVip || false}

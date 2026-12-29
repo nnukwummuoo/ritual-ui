@@ -30,7 +30,7 @@ interface UserWithFans {
   photoLink: string;
   followersCount?: number;
   isCreator: boolean;
-  creatorPortfolioId: string | null;
+  creatorPageId: string | null;
   hosttype?: string | null;
   resultType?: 'user' | 'creator'; // Distinguish between user and creator entries
   isVip?: boolean;
@@ -94,7 +94,7 @@ function DiscoverPageContent() {
   const token = useAuthToken();
   const { firstname, lastname, username, photolink, creator_verified } = useSelector((s: RootState) => s.profile);
   const loggedInUserId = useSelector((s: RootState) => s.register.userID);
-  const selfId = useSelector((s: RootState) => s.profile?.userId || s.profile?.creator_portfolio_id);
+  const selfId = useSelector((s: RootState) => s.profile?.userId || s.profile?.creator_page_id);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const vipStatus = useSelector((s: RootState) => (s.profile as any)?.vipStatus);
 
@@ -379,8 +379,8 @@ return (
               {searchUsers.map((user, index) => {
                 const isCreatorEntry = user.resultType === 'creator';
                 const uniqueKey = `${user.userId}-${user.resultType || 'user'}-${index}`;
-                const href = isCreatorEntry && user.creatorPortfolioId
-                  ? `/creators/${user.creatorPortfolioId}`
+                const href = isCreatorEntry && user.creatorPageId
+                  ? `/creators/${user.creatorPageId}`
                   : `/${user.username || user.userId}`;
 
                 return (

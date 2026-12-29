@@ -15,7 +15,7 @@ interface ViewingProfileState {
   country: string;
   active: boolean;
   creator: boolean;
-  creator_portfolio_id: string;
+  creator_page_id: string;
   creatorname: string;
   creatorphotolink: string;
   hosttype: string;
@@ -61,7 +61,7 @@ const initialState: ViewingProfileState = {
   country: "",
   active: false,
   creator: false,
-  creator_portfolio_id: "",
+  creator_page_id: "",
   creatorname: "",
   creatorphotolink: "",
   hosttype: "Fan meet",
@@ -183,8 +183,8 @@ const viewingProfileSlice = createSlice({
         state.State = (p as any).state ?? p.country ?? "";
         state.country = p.country ?? "";
         state.balance = p.balance ?? "";
-        state.creator = (p as any).creator ?? (p as any).creator_portfolio ?? false;
-        state.creator_portfolio_id = (p as any).creator_portfolio_id ?? (p as any).creator_portfolio_id ?? "";
+        state.creator = (p as any).creator ?? (p as any).creator_page ?? false;
+        state.creator_page_id = (p as any).creator_page_id ?? (p as any).creator_page_id ?? "";
         state.creatorname = (p as any).creatorname ?? "";
         state.creatorphotolink = (p as any).creatorphotolink ?? "";
         state.hosttype = (p as any).hosttype ?? "Fan meet";

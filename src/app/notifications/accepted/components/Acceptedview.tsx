@@ -18,7 +18,7 @@ const acceptedFanReq = [
   type: "private show", //{value.type}
   date: "15/08/2025", //{value.date}
   time: "16:15:00", //{value.time}
-  creator_portfolio_id: "9490040483hhrh3", //{value.creator_portfolio_id}
+  creator_page_id: "9490040483hhrh3", //{value.creator_page_id}
   creatoruserid: "094399u505jkete", //{value.creatoruserid}
   amount: 50000, //{value.amount}
   id: "3539rjeprjer93i" //{value.id}
@@ -30,7 +30,7 @@ const acceptedFanReq = [
   type: "private show", //{value.type}
   date: "15/08/2025", //{value.date}
   time: "16:15:00", //{value.time}
-  creator_portfolio_id: "9490040483hhrh3", //{value.creator_portfolio_id}
+  creator_page_id: "9490040483hhrh3", //{value.creator_page_id}
   creatoruserid: "094399u505jkete", //{value.creatoruserid}
   amount: 50000, //{value.amount}
   id: "3539rjeprjer93i" //{value.id}
@@ -42,7 +42,7 @@ const acceptedFanReq = [
   type: "private show", //{value.type}
   date: "15/08/2025", //{value.date}
   time: "16:15:00", //{value.time}
-  creator_portfolio_id: "9490040483hhrh3", //{value.creator_portfolio_id}
+  creator_page_id: "9490040483hhrh3", //{value.creator_page_id}
   creatoruserid: "094399u505jkete", //{value.creatoruserid}
   amount: 50000, //{value.amount}
   id: "3539rjeprjer93i" //{value.id}
@@ -50,7 +50,7 @@ const acceptedFanReq = [
 ]
 
 const user = {
-  creator_portfolio: false
+  creator_page: false
 }
 export const Acceptedview = () => {
   // const Accepted = useSelector((state) => state.request.acceptedList);
@@ -77,7 +77,7 @@ export const Acceptedview = () => {
   // }, [acceptedReqstat]);
   // const user = useAuth();
   const Showaccepted = () => {
-    if (user?.creator_portfolio) {
+    if (user?.creator_page) {
       return (
         <p className="text-slate-400 text-center mt-16 text-xs">
           !You currently don`t have any accepted request
@@ -99,7 +99,7 @@ export const Acceptedview = () => {
                   type={value.type}
                   date={value.date}
                   time={value.time}
-                  creator_portfolio_id={value.creator_portfolio_id}
+                  creator_page_id={value.creator_page_id}
                   creatoruserid={value.creatoruserid}
                   amount={value.amount}
                   id={value.id}

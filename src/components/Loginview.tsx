@@ -41,8 +41,8 @@ type User = {
   earnings?: number;
   pending?: number;
   creator_verified?: boolean;
-  creator_portfolio?: boolean;
-  creator_portfolio_id?: string;
+  creator_page?: boolean;
+  creator_page_id?: string;
   Creator_Application_status?: string;
   followers?: unknown[];
   following?: unknown[];
@@ -112,8 +112,8 @@ export const Loginview = () => {
         earnings: resUser.earnings,
         pending: resUser.pending,
         creator_verified: resUser.creator_verified,
-        creator_portfolio: resUser.creator_portfolio,
-        creator_portfolio_id: resUser.creator_portfolio_id,
+        creator_page: resUser.creator_page,
+        creator_page_id: resUser.creator_page_id,
         Creator_Application_status: resUser.Creator_Application_status,
         followers: resUser.followers,
         following: resUser.following,
@@ -145,8 +145,8 @@ export const Loginview = () => {
       refreshtoken: userData.refreshtoken,
       accesstoken: userData.accessToken,
       userID: userData._id,
-      creator_portfolio_id: userData.creator_portfolio_id,
-      creator_portfolio: userData.creator_portfolio,
+      creator_page_id: userData.creator_page_id,
+      creator_page: userData.creator_page,
     }));
 
     try {

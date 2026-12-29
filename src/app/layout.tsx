@@ -70,6 +70,11 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var r=localStorage.getItem("login");if(r&&r.indexOf("creator_portfolio")>-1){localStorage.setItem("login",r.split("creator_portfolio_id").join("creator_page_id").split("creator_portfolio").join("creator_page"))}}catch(e){}`,
+          }}
+        />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

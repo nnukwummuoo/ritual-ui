@@ -675,7 +675,7 @@ const isFanPending = isViewingOwnProfile
 
 
 
-  const [creator_portfolio_id, setcreator_portfolio_id] = useState<string[]>([]);
+  const [creator_page_id, setcreator_portfolio_id] = useState<string[]>([]);
 
   const [isFollowing, setisFollowing] = useState(false);
 
@@ -2075,7 +2075,7 @@ const isFanPending = isViewingOwnProfile
 
     if (targetUserId && profileData) {
 
-      const creatorId = (profileData as any)?.creator_portfolio_id || targetUserId;
+      const creatorId = (profileData as any)?.creator_page_id || targetUserId;
 
 
 
@@ -2085,7 +2085,7 @@ const isFanPending = isViewingOwnProfile
 
         (profileData as any).creator === true ||
 
-        (profileData as any).creator_portfolio_id ||
+        (profileData as any).creator_page_id ||
 
         (profileData as any).creatorname ||
 
@@ -2107,7 +2107,7 @@ const isFanPending = isViewingOwnProfile
 
     }
 
-  }, [targetUserId, token, dispatch, profileData?.creator, profileData?.creator_portfolio_id, profileData?.creatorname, profileData?.creator_verified]);
+  }, [targetUserId, token, dispatch, profileData?.creator, profileData?.creator_page_id, profileData?.creatorname, profileData?.creator_verified]);
 
 
 
@@ -6004,7 +6004,7 @@ const isFanPending = isViewingOwnProfile
                     {(creator_verified || isFanVerified) && <BadgeCheck className="w-5 h-5 text-white" fill="#6c63ff" />}
                   </p>
 
-                  {(profile as any).creator_portfolio && (
+                  {(profile as any).creator_page && (
                     <button className="mt-3 px-4 py-1.5 rounded-full text-xs font-semibold text-[#f5c451] bg-[#f5c451]/10 border border-[#f5c451]/30">
                       Request {(profile as any).creatortDype}
                     </button>
@@ -6035,13 +6035,13 @@ const isFanPending = isViewingOwnProfile
 
                         {/* Fan Meet Button - Only show if user has a creator page */}
                         {(() => {
-                          const creatorPortfolioFlag = (profileData as any)?.creator_portfolio === true ||
+                          const creatorPortfolioFlag = (profileData as any)?.creator_page === true ||
                             (profileData as any)?.creator === true;
-                          const creatorPortfolioId = (profileData as any)?.creator_portfolio_id;
+                          const creatorPageId = (profileData as any)?.creator_page_id;
 
                           const hasCreatorPortfolio = profileData && creatorPortfolioFlag &&
-                            creatorPortfolioId &&
-                            String(creatorPortfolioId).trim() !== "";
+                            creatorPageId &&
+                            String(creatorPageId).trim() !== "";
 
                           if (!hasCreatorPortfolio) {
                             return null;
@@ -6049,7 +6049,7 @@ const isFanPending = isViewingOwnProfile
 
                           const hostType = (profileData as any)?.hosttype || "Fan meet";
 
-                          const creator_portfolio_id = (profileData as any)?.creator_portfolio_id ||
+                          const creator_page_id = (profileData as any)?.creator_page_id ||
                             (profileData as any)?.creator_id ||
                             (profileData as any)?._id ||
                             viewingUserId;
@@ -6058,7 +6058,7 @@ const isFanPending = isViewingOwnProfile
                             <button
                               className="flex-1 bg-white/[0.04] border border-white/10 cursor-pointer py-2 px-3 rounded-xl hover:bg-white/[0.08] transition-all duration-200 text-center text-sm font-medium"
                               onClick={() => {
-                                router.push(`/creators/${creator_portfolio_id}`);
+                                router.push(`/creators/${creator_page_id}`);
                               }}
                             >
                               {hostType}
@@ -6115,7 +6115,7 @@ const isFanPending = isViewingOwnProfile
                         </button>
 
                         {(() => {
-                          const myPortfolioId = (profileData as any)?.creator_portfolio_id;
+                          const myPortfolioId = (profileData as any)?.creator_page_id;
 
                           // State 1: already has a page → "My Page"
                           if (myPortfolioId) {

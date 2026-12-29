@@ -121,7 +121,7 @@ export default function VerifiedUserForm() {
   const [termsAgreed, setTerms] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [appStatus, setAppStatus] = useState<"pending"|"rejected"|"none"|"approved">("none");
-  const myPortfolioId = useSelector((s: RootState) => (s as any).profile?.creator_portfolio_id as string | undefined);
+  const myPortfolioId = useSelector((s: RootState) => (s as any).profile?.creator_page_id as string | undefined);
 
   const [form, setForm] = useState<formVerificationConstants>({
     firstName:"", lastName:"", email:"", dob:"", country:"",
