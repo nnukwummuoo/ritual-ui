@@ -15,25 +15,25 @@ type StatsData = {
 };
 
 export default function CreatorStatsCard({
-  portfolioId,
+  pageId,
   token,
 }: {
-  portfolioId: string;
+  pageId: string;
   token?: string;
 }) {
   const router = useRouter();
   const [data, setData] = useState<StatsData | null>(null);
 
   useEffect(() => {
-    if (!portfolioId) return;
+    if (!pageId) return;
     let cancelled = false;
     const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : {};
 
     (async () => {
       try {
         const [repRes, revRes] = await Promise.all([
-          fetch(`${API_BASE}/creator-reputation/${portfolioId}`, { headers }),
-          fetch(`${API_BASE}/review/creator/${portfolioId}/all`, { headers }),
+          fetch(`${API_BASE}/creator-reputation/${pageId}`, { headers }),
+          fetch(`${API_BASE}/review/creator/${pageId}/all`, { headers }),
         ]);
         const rep = await repRes.json().catch(() => null);
         const rev = await revRes.json().catch(() => null);
@@ -54,7 +54,7 @@ export default function CreatorStatsCard({
     })();
 
     return () => { cancelled = true; };
-  }, [portfolioId, token]);
+  }, [pageId, token]);
 
   const locked = !!data?.locked;
 

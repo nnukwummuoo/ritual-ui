@@ -11,7 +11,7 @@ export default function StartGettingRequestsBanner() {
   const username = useSelector((s: RootState) => s.profile.username);
   const isFanVerified = useSelector((s: RootState) => (s.profile as any).fan_verified === true);
   const isCreatorVerified = useSelector((s: RootState) => (s.profile as any).creator_verified === true);
-  const hasPortfolio = useSelector((s: RootState) => !!(s.profile as any).creator_page_id);
+  const hasPage = useSelector((s: RootState) => !!(s.profile as any).creator_page_id);
   const [copied, setCopied] = useState(false);
   const [dismissed, setDismissed] = useState(true);
 
@@ -23,9 +23,9 @@ export default function StartGettingRequestsBanner() {
   if (isFanVerified) return null;
 
   const cleanUsername = (username || "").replace(/^@+/, "");
-  const portfolioUrl = `https://mmeko.com/page/${cleanUsername}`;
+  const pageUrl = `https://mmeko.com/page/${cleanUsername}`;
 
-  const buttonState = hasPortfolio ? "copy" : isCreatorVerified ? "create" : "become";
+  const buttonState = hasPage ? "copy" : isCreatorVerified ? "create" : "become";
 
   const handleButtonClick = () => {
     if (buttonState === "become") {
@@ -36,7 +36,7 @@ export default function StartGettingRequestsBanner() {
       router.push("/creator/create");
       return;
     }
-    navigator.clipboard.writeText(portfolioUrl).catch(() => {});
+    navigator.clipboard.writeText(pageUrl).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
   };

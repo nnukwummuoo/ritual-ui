@@ -33,7 +33,7 @@ export const UnreadList: React.FC<UnreadListProps> = ({
   online,
 }) => {
   const [userphoto, setuserphoto] = useState<string>(dodo.src);
-  const [creator_page_id, setcreator_portfolio_id] = useState<string[]>([]);
+  const [creator_page_id, setcreator_page_id] = useState<string[]>([]);
   const router = useRouter();
 
   const myid = useSelector((state: RootState) => state.register.userID);
@@ -44,7 +44,7 @@ export const UnreadList: React.FC<UnreadListProps> = ({
     : format(date1, 'MM/dd/yyyy');
 
   useEffect(() => {
-    setcreator_portfolio_id([fromid, toid]);
+    setcreator_page_id([fromid, toid]);
 
     if (photolink) {
       setuserphoto(photolink);

@@ -157,9 +157,9 @@ export async function editCreatorMultipart(params: {
 // -----------------------------
 // Check if User Has Page
 // -----------------------------
-export async function checkUserPortfolio(params: { userid: string; token?: string }) {
+export async function checkUserPage(params: { userid: string; token?: string }) {
   const { userid, token } = params;
-  if (!userid) throw new Error("Missing userid for checkUserPortfolio");
+  if (!userid) throw new Error("Missing userid for checkUserPage");
 
   const api = backend(token);
   const res = await api.get(`/creator/check/${userid}`);

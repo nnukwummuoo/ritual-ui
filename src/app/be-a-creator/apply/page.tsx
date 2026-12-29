@@ -121,7 +121,7 @@ export default function VerifiedUserForm() {
   const [termsAgreed, setTerms] = useState(false);
   const [showModal, setShowModal] = useState(false);
   const [appStatus, setAppStatus] = useState<"pending"|"rejected"|"none"|"approved">("none");
-  const myPortfolioId = useSelector((s: RootState) => (s as any).profile?.creator_page_id as string | undefined);
+  const myPageId = useSelector((s: RootState) => (s as any).profile?.creator_page_id as string | undefined);
 
   const [form, setForm] = useState<formVerificationConstants>({
     firstName:"", lastName:"", email:"", dob:"", country:"",
@@ -417,7 +417,7 @@ export default function VerifiedUserForm() {
           <div className="apr-next-item"><div className="apr-next-icon ani-teal">🗓️</div><div className="apr-next-text"><strong>Set your availability</strong> — choose the days and times you&apos;re open for meets, dates and calls.</div></div>
           <div className="apr-next-item"><div className="apr-next-icon ani-green">💸</div><div className="apr-next-text"><strong>Start earning</strong> — every request is paid upfront, and you can cash out instantly whenever you like.</div></div>
         </div>
-        {myPortfolioId ? (
+        {myPageId ? (
           <div className="apr-cta-card">
             <div className="apr-cta-title">✓ You&apos;re all set up</div>
             <div className="apr-cta-text">Your page is live — fans can already find and book you.</div>
@@ -430,9 +430,9 @@ export default function VerifiedUserForm() {
         )}
         <button
           className="apr-btn-primary"
-          onClick={() => router.push(myPortfolioId ? `/creators/${myPortfolioId}` : "/creator/create")}
+          onClick={() => router.push(myPageId ? `/creators/${myPageId}` : "/creator/create")}
         >
-          <span style={{ fontSize:15 }}>✨</span> {myPortfolioId ? "My Page" : "Set Up My Page"}
+          <span style={{ fontSize:15 }}>✨</span> {myPageId ? "My Page" : "Set Up My Page"}
         </button>
         <button className="apr-btn-home" onClick={() => router.push("/")}>Go to Home</button>
       </div>

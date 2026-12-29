@@ -627,7 +627,7 @@ Comprehensive profile system for both creators and fans with detailed informatio
   verify: "verification_status",
   isVip: false,
   vipEndDate: "vip_expiration_date",
-  createdAt: "portfolio_creation_date"
+  createdAt: "page_creation_date"
 }
 ```
 
@@ -1737,7 +1737,7 @@ creatorVerified: false → pending state
 
 creatorVerified: true → verified creator
 
-portfolioExists: true/false → toggles the UI icon behavior
+pageExists: true/false → toggles the UI icon behavior
 
 
 
@@ -1764,7 +1764,7 @@ verificationPhotoUrl    	 String	              Uploaded selfie with note
 
 creatorVerified	           Boolean	                 Approval status
 
-portfolioExists	           Boolean	           Whether the creator has a page
+pageExists	           Boolean	           Whether the creator has a page
 
 applicationDate	            Date	                 Submission timestamp
 
@@ -1844,7 +1844,7 @@ Frontend Components
 
 CreatorApplication.tsx
 
-PortfolioManager.tsx
+PageManager.tsx
 
 
 Redux Slice

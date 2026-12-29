@@ -675,7 +675,7 @@ const isFanPending = isViewingOwnProfile
 
 
 
-  const [creator_page_id, setcreator_portfolio_id] = useState<string[]>([]);
+  const [creator_page_id, setcreator_page_id] = useState<string[]>([]);
 
   const [isFollowing, setisFollowing] = useState(false);
 
@@ -2429,7 +2429,7 @@ const isFanPending = isViewingOwnProfile
 
     if (loggedInUserId && viewingUserId) {
 
-      setcreator_portfolio_id([viewingUserId, loggedInUserId]);
+      setcreator_page_id([viewingUserId, loggedInUserId]);
 
     }
 
@@ -6035,15 +6035,15 @@ const isFanPending = isViewingOwnProfile
 
                         {/* Fan Meet Button - Only show if user has a creator page */}
                         {(() => {
-                          const creatorPortfolioFlag = (profileData as any)?.creator_page === true ||
+                          const creatorPageFlag = (profileData as any)?.creator_page === true ||
                             (profileData as any)?.creator === true;
                           const creatorPageId = (profileData as any)?.creator_page_id;
 
-                          const hasCreatorPortfolio = profileData && creatorPortfolioFlag &&
+                          const hasCreatorPage = profileData && creatorPageFlag &&
                             creatorPageId &&
                             String(creatorPageId).trim() !== "";
 
-                          if (!hasCreatorPortfolio) {
+                          if (!hasCreatorPage) {
                             return null;
                           }
 
@@ -6115,14 +6115,14 @@ const isFanPending = isViewingOwnProfile
                         </button>
 
                         {(() => {
-                          const myPortfolioId = (profileData as any)?.creator_page_id;
+                          const myPageId = (profileData as any)?.creator_page_id;
 
                           // State 1: already has a page → "My Page"
-                          if (myPortfolioId) {
+                          if (myPageId) {
                             return (
                               <button
                                 className="py-2 px-3.5 flex items-center justify-center gap-x-1.5 bg-gradient-to-r from-[#6c63ff]/15 to-[#9b59f5]/15 border border-[#9b59f5]/30 text-[#c4b5fd] text-center text-sm font-semibold rounded-xl hover:from-[#6c63ff]/25 hover:to-[#9b59f5]/25 hover:border-[#9b59f5]/50 transition-all duration-200"
-                                onClick={() => router.push(`/creators/${myPortfolioId}`)}
+                                onClick={() => router.push(`/creators/${myPageId}`)}
                               >
                                 <Film className="w-4 h-4" />
                                 My Page

@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 import "material-react-toastify/dist/ReactToastify.css";
 import { useAuthToken } from "@/lib/hooks/useAuthToken";
 import { useUserId } from "@/lib/hooks/useUserId";
-import { createCreatorMultipart, checkUserPortfolio } from "@/api/creator";
+import { createCreatorMultipart, checkUserPage } from "@/api/creator";
 import { useAuth } from "@/lib/context/auth-context";
 import { useSelector, useDispatch } from "react-redux";
 import type { RootState, AppDispatch } from "@/store/store";
@@ -60,23 +60,23 @@ const PM_HOURS = [
   "6:00PM","7:00PM","8:00PM","9:00PM","10:00PM","11:00PM",
 ];
 
-type CreateCreatorPortfolioProps = {
+type CreateCreatorPageProps = {
   adminMode?: boolean;
   targetUserId?: string;
   targetUserName?: string;
   adminToken?: string;
-  onSuccess?: (portfolioId: string) => void;
+  onSuccess?: (pageId: string) => void;
   onCancel?: () => void;
 };
 
-export default function CreateCreatorPortfolio({
+export default function CreateCreatorPage({
   adminMode = false,
   targetUserId,
   targetUserName,
   adminToken,
   onSuccess,
   onCancel,
-}: CreateCreatorPortfolioProps) {
+}: CreateCreatorPageProps) {
   const { session } = useAuth();
   const sessionUserId = session?._id ?? useUserId();
   const userid = adminMode && targetUserId ? targetUserId : sessionUserId;
@@ -114,8 +114,8 @@ export default function CreateCreatorPortfolio({
 
   // ── Draft persistence: survives navigating away (e.g. to upload exclusive content) and back ──
   const DRAFT_KEY = adminMode
-    ? `mmeko_admin_create_portfolio_draft_${targetUserId}`
-    : "mmeko_create_portfolio_draft";
+    ? `mmeko_admin_create_page_draft_${targetUserId}`
+    : "mmeko_create_page_draft";
   const readDraft = (): any => {
     if (typeof window === "undefined") return {};
     try {
@@ -396,18 +396,18 @@ const removeTour = (index: number) => {
 
   // ── Check if user already has a page ────────────────────────────────
   useEffect(() => {
-    const checkExistingPortfolio = async () => {
+    const checkExistingPage = async () => {
       const currentUserId = adminMode ? userid : (reduxUserId || userid);
       if (!currentUserId || !token) return;
       try {
-        const response = await checkUserPortfolio({ userid: currentUserId, token });
-        if (response.ok && response.hasPortfolio) {
+        const response = await checkUserPage({ userid: currentUserId, token });
+        if (response.ok && response.hasPage) {
           toast.error("Page already exists", { autoClose: false });
           setdisablebut(true);
         }
       } catch {}
     };
-    checkExistingPortfolio();
+    checkExistingPage();
   }, [reduxUserId, userid, token]);
 
   // ── CHANGED: step 5, min 5 ───────────────────────────────────────────────

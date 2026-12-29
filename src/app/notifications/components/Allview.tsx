@@ -135,7 +135,7 @@ export const Allview = () => {
 const { notifications, notifications_stats } = useSelector(
   (state: RootState) => state.profile
 );
-const myPortfolioId = useSelector((state: RootState) => (state.profile as any)?.creator_page_id as string | undefined);
+const myPageId = useSelector((state: RootState) => (state.profile as any)?.creator_page_id as string | undefined);
 const reduxProfileUserId = useSelector((state: RootState) => state.profile.userId);
 const reduxRegisterUserId = useSelector((state: RootState) => state.register.userID);
 const [localUserId, setLocalUserId] = useState<string>('');
@@ -365,13 +365,13 @@ const userId = reduxProfileUserId || reduxRegisterUserId || localUserId;
                 {/* Application approved → page */}
                 {status === "approved" && title === "Application Status" && (
                   <div className="mt-3">
-                    {!myPortfolioId && (
+                    {!myPageId && (
                       <p className="text-slate-500 text-xs mb-2">
                         Your creator profile isn&apos;t live to fans yet — set up your page next to start accepting requests.
                       </p>
                     )}
-                    <Link href={myPortfolioId ? `/creators/${myPortfolioId}` : "/creator/create"} className={actionClass}>
-                      {myPortfolioId ? "My Page" : "Create Page"}
+                    <Link href={myPageId ? `/creators/${myPageId}` : "/creator/create"} className={actionClass}>
+                      {myPageId ? "My Page" : "Create Page"}
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>

@@ -64,7 +64,7 @@ type EditCreatorProps = {
   targetUserId?: string;
   adminToken?: string;
   initialCreator?: any;
-  portfolioId?: string;
+  pageId?: string;
   onSuccess?: () => void;
   onCancel?: () => void;
 };
@@ -74,7 +74,7 @@ export default function Editcreator({
   targetUserId,
   adminToken,
   initialCreator,
-  portfolioId,
+  pageId,
   onSuccess,
   onCancel,
 }: EditCreatorProps) {
@@ -83,11 +83,11 @@ export default function Editcreator({
   const reduxCreator = useSelector((state: any) => state.creator.creatorbyid);
   const creator = adminMode ? initialCreator : reduxCreator;
   const creator_page_id = (adminMode
-    ? portfolioId
+    ? pageId
     : creator && (creator.hostid || creator.id || creator._id)) as string | undefined;
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
-  const EDIT_PORTFOLIO_ID_KEY = "mmeko_edit_portfolio_id";
+  const EDIT_PORTFOLIO_ID_KEY = "mmeko_edit_page_id";
   const rehydrationAttempted = useRef(false);
   // Lazily true only if we have a stashed id AND don't already have the creator —
   // this is what actually gates the redirect, and it's a real re-render trigger.

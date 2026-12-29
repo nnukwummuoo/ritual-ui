@@ -65,8 +65,8 @@ const nextConfig: any = {
   // If you need CSP, add it at your reverse proxy and allow Next dev requirements.
   async redirects() {
     return [
-      { source: "/portfolio/:username", destination: "/page/:username", permanent: true },
-      { source: "/portfolio", destination: "/creators", permanent: true },
+      { source: "/page/:username", destination: "/page/:username", permanent: true },
+      { source: "/page", destination: "/creators", permanent: true },
     ];
   },
   async rewrites() {

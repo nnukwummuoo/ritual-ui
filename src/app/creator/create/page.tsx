@@ -1,6 +1,6 @@
 // src/app/creator/create/page.tsx
-import CreateCreatorPortfolio from '../CreateCreatorPage';
+import CreateCreatorPage from '../CreateCreatorPage';
 
 export default function Page() {
-  return <CreateCreatorPortfolio />;
+  return <CreateCreatorPage />;
 }

@@ -43,9 +43,9 @@ export const Chat = () => {
   // const profilename = useSelector((state) => state.profile.firstname);
   const dispatch = useDispatch();
 
-  // The route folder is [creator_portfolio_Id] (capital I), so read both spellings
+  // The route folder is [creator_page_Id] (capital I), so read both spellings
   const params = useParams<Record<string, string>>();
-  const creator_page_id = params?.creator_portfolio_Id || params?.creator_page_id;
+  const creator_page_id = params?.creator_page_Id || params?.creator_page_id;
 
   // Fallback: Extract user ID from URL pathname if params fail
   const [fallbackUserId, setFallbackUserId] = React.useState<string>("");
@@ -64,7 +64,7 @@ export const Chat = () => {
   }, []);
 
   // Use fallback if params are not available
-  const finalCreatorPortfolioId = creator_page_id || fallbackUserId;
+  const finalCreatorPageId = creator_page_id || fallbackUserId;
 
 
   const router = useRouter();
@@ -725,7 +725,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
   // Direct API call to fetch messages (skip Redux)
   const fetchMessagesDirectly = React.useCallback(async () => {
-    if (!finalCreatorPortfolioId || !loggedInUserId) {
+    if (!finalCreatorPageId || !loggedInUserId) {
       return;
     }
 
@@ -738,7 +738,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
     setLoading(true);
 
     try {
-      const targetUserId = decodeURIComponent(finalCreatorPortfolioId);
+      const targetUserId = decodeURIComponent(finalCreatorPageId);
 
       // Validate the decoded user ID
       if (!targetUserId || targetUserId === 'undefined' || targetUserId === 'null' || targetUserId.length < 10) {
@@ -806,7 +806,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       // Clear the fetching flag
       isFetchingMessages.current = false;
     }
-  }, [finalCreatorPortfolioId, loggedInUserId]);
+  }, [finalCreatorPageId, loggedInUserId]);
 
   // Chat info is now handled by viewingProfile only (no Redux chatinfo)
 
@@ -814,7 +814,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
   // Fetch target user profile details when creator_page_id changes or route changes
   useEffect(() => {
-    if (!finalCreatorPortfolioId) {
+    if (!finalCreatorPageId) {
       return;
     }
 
@@ -823,7 +823,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       return;
     }
 
-    const targetUserId = decodeURIComponent(finalCreatorPortfolioId);
+    const targetUserId = decodeURIComponent(finalCreatorPageId);
 
     // Validate the decoded user ID
     if (!targetUserId || targetUserId === 'undefined' || targetUserId === 'null' || targetUserId.length < 10) {
@@ -864,13 +864,13 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       // @ts-expect-error - Redux dispatch type issue
       dispatch(getViewingProfile({ userid: targetUserId, token }));
     }
-  }, [finalCreatorPortfolioId, loggedInUserId, dispatch, routeChangeKey]);
+  }, [finalCreatorPageId, loggedInUserId, dispatch, routeChangeKey]);
 
   // Update chat info from viewing profile when it loads
   useEffect(() => {
-    if (viewingProfile.status === "succeeded" && viewingProfile.userId && finalCreatorPortfolioId) {
-      // CRITICAL: Only update if the viewingProfile.userId matches the current finalCreatorPortfolioId
-      const currentTargetUserId = decodeURIComponent(finalCreatorPortfolioId);
+    if (viewingProfile.status === "succeeded" && viewingProfile.userId && finalCreatorPageId) {
+      // CRITICAL: Only update if the viewingProfile.userId matches the current finalCreatorPageId
+      const currentTargetUserId = decodeURIComponent(finalCreatorPageId);
 
       if (viewingProfile.userId === currentTargetUserId) {
         setfirstname(viewingProfile.firstname || "");
@@ -891,18 +891,18 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
           dispatch(checkVipStatus(viewingProfile.userId) as any);
         }
       }
-    } else if (viewingProfile.status === "failed" && finalCreatorPortfolioId) {
+    } else if (viewingProfile.status === "failed" && finalCreatorPageId) {
       // Don't set fallback values - let it stay blank until real data loads
       // Keep loading true so it shows loading state instead of blank
     }
-  }, [viewingProfile, finalCreatorPortfolioId, dispatch]);
+  }, [viewingProfile, finalCreatorPageId, dispatch]);
 
   // Check VIP celebration status when VIP status is confirmed
   useEffect(() => {
     const checkCelebration = async () => {
-      if (vipStatus?.isVip && viewingProfile.status === "succeeded" && viewingProfile.userId && loggedInUserId && !celebrationChecked && finalCreatorPortfolioId) {
+      if (vipStatus?.isVip && viewingProfile.status === "succeeded" && viewingProfile.userId && loggedInUserId && !celebrationChecked && finalCreatorPageId) {
         // CRITICAL: Only check celebration if the VIP user matches the current chat user
-        const currentTargetUserId = decodeURIComponent(finalCreatorPortfolioId);
+        const currentTargetUserId = decodeURIComponent(finalCreatorPageId);
 
         if (viewingProfile.userId === currentTargetUserId) {
           setCelebrationChecked(true);
@@ -930,14 +930,14 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
     };
 
     checkCelebration();
-  }, [vipStatus, viewingProfile.status, viewingProfile.userId, loggedInUserId, celebrationChecked, finalCreatorPortfolioId, checkVipCelebrationStatus, markVipCelebrationAsViewed]);
+  }, [vipStatus, viewingProfile.status, viewingProfile.userId, loggedInUserId, celebrationChecked, finalCreatorPageId, checkVipCelebrationStatus, markVipCelebrationAsViewed]);
 
   // Reset VIP celebration tracking when switching users
   useEffect(() => {
     setVipCelebrationShown(false);
     setShowVipCelebration(false);
     setCelebrationChecked(false);
-  }, [finalCreatorPortfolioId]);
+  }, [finalCreatorPageId]);
 
   // Reset all chat state when switching users (additional safety)
   useEffect(() => {
@@ -955,13 +955,13 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       setVipCelebrationShown(false);
       setCelebrationChecked(false);
     };
-  }, [finalCreatorPortfolioId]);
+  }, [finalCreatorPageId]);
 
   // Force update chat info when creator_page_id changes to ensure profile is always shown
   useEffect(() => {
-    if (finalCreatorPortfolioId && viewingProfile.status === "succeeded" && viewingProfile.userId) {
-      // CRITICAL: Only update if the viewingProfile.userId matches the current finalCreatorPortfolioId
-      const currentTargetUserId = decodeURIComponent(finalCreatorPortfolioId);
+    if (finalCreatorPageId && viewingProfile.status === "succeeded" && viewingProfile.userId) {
+      // CRITICAL: Only update if the viewingProfile.userId matches the current finalCreatorPageId
+      const currentTargetUserId = decodeURIComponent(finalCreatorPageId);
 
       if (viewingProfile.userId === currentTargetUserId) {
         setChatphotoError(false); // Reset error state for new profile
@@ -973,7 +973,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
         }
       }
     }
-  }, [finalCreatorPortfolioId, viewingProfile]);
+  }, [finalCreatorPageId, viewingProfile]);
 
   // Fallback to ensure loading is set to false after a reasonable time
   useEffect(() => {
@@ -986,30 +986,30 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
     }, 8000); // Increased to 8 seconds to give profile fetch more time
 
     return () => clearTimeout(fallbackTimeout);
-  }, [finalCreatorPortfolioId, chatusername, chatfirstname]);
+  }, [finalCreatorPageId, chatusername, chatfirstname]);
 
   // Enhanced fallback to ensure chat info is set even if there are timing issues
   // REMOVED: This was causing race conditions with real profile data
 
   // Track previous values to detect actual user changes
-  const prevCreatorPortfolioId = useRef<string | null>(null);
+  const prevCreatorPageId = useRef<string | null>(null);
   const prevLoggedInUserId = useRef<string | null>(null);
 
   // Reset fetch flag when user changes
   useEffect(() => {
     hasFetchedOnce.current = false;
-  }, [finalCreatorPortfolioId]);
+  }, [finalCreatorPageId]);
 
   // Single consolidated effect for fetching messages
   useEffect(() => {
-    if (!finalCreatorPortfolioId || !loggedInUserId) return;
+    if (!finalCreatorPageId || !loggedInUserId) return;
     if (hasFetchedOnce.current) return;
 
     hasFetchedOnce.current = true;
     setmessage([]);
     setLoading(true);
     fetchMessagesDirectly();
-  }, [finalCreatorPortfolioId, loggedInUserId, fetchMessagesDirectly]);
+  }, [finalCreatorPageId, loggedInUserId, fetchMessagesDirectly]);
 
   // Auto-scroll to bottom when messages change
   useEffect(() => {
@@ -1326,14 +1326,14 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       name: string;
       photolink: string;
     }) => {
-      if (!finalCreatorPortfolioId) {
+      if (!finalCreatorPageId) {
         return;
       }
 
-      const decodedCreator_portfolio_id = decodeURIComponent(finalCreatorPortfolioId);
+      const decodedCreator_page_id = decodeURIComponent(finalCreatorPageId);
 
       // Since we now pass only the target user ID, we don't need to split by comma
-      const targetUserId = decodedCreator_portfolio_id;
+      const targetUserId = decodedCreator_page_id;
 
       // Validate the decoded user ID
       if (!targetUserId || targetUserId === 'undefined' || targetUserId === 'null' || targetUserId.length < 10) {
@@ -1418,8 +1418,8 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
     // The other person opened the chat → my sent messages become "Seen"
     const handleMessagesSeen = (d: { readerId: string }) => {
-      if (!finalCreatorPortfolioId) return;
-      if (d.readerId !== decodeURIComponent(finalCreatorPortfolioId)) return;
+      if (!finalCreatorPageId) return;
+      if (d.readerId !== decodeURIComponent(finalCreatorPageId)) return;
       setmessage((prev) =>
         prev.map((m) => (m.id === loggedInUserId && !m.seen ? { ...m, seen: true } : m))
       );
@@ -1440,13 +1440,13 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
     // Typing event listeners
     const handleTypingStart = (data: { fromUserId: string, toUserId: string }) => {
-      if (finalCreatorPortfolioId && data.fromUserId === finalCreatorPortfolioId && data.toUserId === loggedInUserId) {
+      if (finalCreatorPageId && data.fromUserId === finalCreatorPageId && data.toUserId === loggedInUserId) {
         setOtherUserTyping(true);
       }
     };
 
     const handleTypingStop = (data: { fromUserId: string, toUserId: string }) => {
-      if (finalCreatorPortfolioId && data.fromUserId === finalCreatorPortfolioId && data.toUserId === loggedInUserId) {
+      if (finalCreatorPageId && data.fromUserId === finalCreatorPageId && data.toUserId === loggedInUserId) {
         setOtherUserTyping(false);
       }
     };
@@ -1467,7 +1467,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       socket.off('typing_stop', handleTypingStop);
     };
 
-  }, [loggedInUserId, finalCreatorPortfolioId]);
+  }, [loggedInUserId, finalCreatorPageId]);
 
 
 
@@ -1601,15 +1601,15 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       return;
     }
 
-    if (!finalCreatorPortfolioId) {
+    if (!finalCreatorPageId) {
       toast.error("Invalid chat session. Please try again.");
       return;
     }
 
-    const decodedCreator_portfolio_id = decodeURIComponent(finalCreatorPortfolioId);
+    const decodedCreator_page_id = decodeURIComponent(finalCreatorPageId);
 
     // Since we now pass only the target user ID, we don't need to split by comma
-    const targetUserId = decodedCreator_portfolio_id;
+    const targetUserId = decodedCreator_page_id;
 
     if (!loggedInUserId) {
       toast.error("Please log in to send messages");
@@ -1844,7 +1844,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
 
   // Early return if we don't have valid user data
   // Only return early if we're sure we don't have the data (not just loading)
-  if (!finalCreatorPortfolioId) {
+  if (!finalCreatorPageId) {
     return (
       <div className="h-full w-full flex flex-col items-center justify-center">
         <div className="text-center">
@@ -1874,7 +1874,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
   }
 
   // Validate the decoded user ID
-  const decodedUserId = decodeURIComponent(finalCreatorPortfolioId);
+  const decodedUserId = decodeURIComponent(finalCreatorPageId);
 
   if (!decodedUserId || decodedUserId === 'undefined' || decodedUserId === 'null' || decodedUserId.length < 10) {
     return (
@@ -1937,8 +1937,8 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
               <div
                 className="relative cursor-pointer hover:opacity-80 transition-opacity"
                 onClick={() => {
-                  if (finalCreatorPortfolioId) {
-                    const slug = (viewingProfile?.username && String(viewingProfile.username).trim()) ? String(viewingProfile.username).trim() : finalCreatorPortfolioId;
+                  if (finalCreatorPageId) {
+                    const slug = (viewingProfile?.username && String(viewingProfile.username).trim()) ? String(viewingProfile.username).trim() : finalCreatorPageId;
                     router.push(`/${slug}`);
                   }
                 }}
@@ -1973,8 +1973,8 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
               <div
                 className="cursor-pointer hover:opacity-80 transition-opacity"
                 onClick={() => {
-                  if (finalCreatorPortfolioId) {
-                    const slug = (viewingProfile?.username && String(viewingProfile.username).trim()) ? String(viewingProfile.username).trim() : finalCreatorPortfolioId;
+                  if (finalCreatorPageId) {
+                    const slug = (viewingProfile?.username && String(viewingProfile.username).trim()) ? String(viewingProfile.username).trim() : finalCreatorPageId;
                     router.push(`/${slug}`);
                   }
                 }}
@@ -1997,7 +1997,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
                       </div>
                       <span className="text-xs text-blue-300">Typing...</span>
                     </div>
-                  ) : (finalCreatorPortfolioId && isUserOnline(finalCreatorPortfolioId)) ? (
+                  ) : (finalCreatorPageId && isUserOnline(finalCreatorPageId)) ? (
                     <div className="flex items-center gap-1">
                       <div className="w-2 h-2 bg-green-500 rounded-full"></div>
                       <span className="text-xs text-green-400">Online</span>
@@ -2020,7 +2020,7 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
             >
               <GoldCoin size={26} />
             </button>
-            <DropdownMenu creator_page_id={finalCreatorPortfolioId} />
+            <DropdownMenu creator_page_id={finalCreatorPageId} />
           </div>
         </div>
       </div>
@@ -2030,12 +2030,12 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
         onClose={() => setShowGold(false)}
         recipientIsCreator={
           viewingProfile.status === "succeeded" &&
-          finalCreatorPortfolioId &&
-          viewingProfile.userId === decodeURIComponent(finalCreatorPortfolioId)
+          finalCreatorPageId &&
+          viewingProfile.userId === decodeURIComponent(finalCreatorPageId)
             ? !!viewingProfile.creator_verified
             : undefined
         }
-        toid={finalCreatorPortfolioId ? decodeURIComponent(finalCreatorPortfolioId) : ""}
+        toid={finalCreatorPageId ? decodeURIComponent(finalCreatorPageId) : ""}
         toName={chatfirstname ? `${chatfirstname}`.trim() : chatusername}
         onSent={(m) => {
           setmessage((prev) => [
@@ -2218,10 +2218,10 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
               settext(e.target.value);
 
      
-              if (e.target.value.trim() && loggedInUserId && finalCreatorPortfolioId && finalCreatorPortfolioId.length >= 10) {
+              if (e.target.value.trim() && loggedInUserId && finalCreatorPageId && finalCreatorPageId.length >= 10) {
                 if (!isTyping) {
                   setIsTyping(true);
-                  startTyping(loggedInUserId, finalCreatorPortfolioId);
+                  startTyping(loggedInUserId, finalCreatorPageId);
                 }
 
                 if (typingTimeout) {
@@ -2231,13 +2231,13 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
             
                 const timeout = setTimeout(() => {
                   setIsTyping(false);
-                  stopTyping(loggedInUserId, finalCreatorPortfolioId);
+                  stopTyping(loggedInUserId, finalCreatorPageId);
                 }, 2000);
 
                 setTypingTimeout(timeout);
-              } else if (!e.target.value.trim() && isTyping && finalCreatorPortfolioId) {
+              } else if (!e.target.value.trim() && isTyping && finalCreatorPageId) {
                 setIsTyping(false);
-                stopTyping(loggedInUserId, finalCreatorPortfolioId);
+                stopTyping(loggedInUserId, finalCreatorPageId);
                 if (typingTimeout) {
                   clearTimeout(typingTimeout);
                   setTypingTimeout(null);
@@ -2310,20 +2310,20 @@ const [sizeWarningType, setSizeWarningType] = useState<"image" | "video" | null>
       placeholder="Type a message..."
       onChange={(e) => {
         settext(e.target.value);
-        if (e.target.value.trim() && loggedInUserId && finalCreatorPortfolioId && finalCreatorPortfolioId.length >= 10) {
+        if (e.target.value.trim() && loggedInUserId && finalCreatorPageId && finalCreatorPageId.length >= 10) {
           if (!isTyping) {
             setIsTyping(true);
-            startTyping(loggedInUserId, finalCreatorPortfolioId);
+            startTyping(loggedInUserId, finalCreatorPageId);
           }
           if (typingTimeout) clearTimeout(typingTimeout);
           const timeout = setTimeout(() => {
             setIsTyping(false);
-            stopTyping(loggedInUserId, finalCreatorPortfolioId);
+            stopTyping(loggedInUserId, finalCreatorPageId);
           }, 2000);
           setTypingTimeout(timeout);
-        } else if (!e.target.value.trim() && isTyping && finalCreatorPortfolioId) {
+        } else if (!e.target.value.trim() && isTyping && finalCreatorPageId) {
           setIsTyping(false);
-          stopTyping(loggedInUserId, finalCreatorPortfolioId);
+          stopTyping(loggedInUserId, finalCreatorPageId);
           if (typingTimeout) {
             clearTimeout(typingTimeout);
             setTypingTimeout(null);

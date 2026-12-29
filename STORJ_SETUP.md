@@ -7,7 +7,7 @@ This frontend has been migrated from Appwrite to Storj for file storage. The mig
 ### Files Modified:
 1. **Created**: `src/lib/storj.ts` - New Storj utility functions for frontend
 2. **Updated**: `src/api/sendImage.ts` - Now re-exports Storj functions
-3. **Updated**: `src/app/creator/CreateCreatorPortfolio.tsx` - Removed direct Appwrite usage
+3. **Updated**: `src/app/creator/CreateCreatorPage.tsx` - Removed direct Appwrite usage
 4. **Updated**: `src/app/message/_components/Chat.tsx` - Updated comments
 5. **Updated**: `src/app/quickchat/_components/QuickChatConversation.tsx` - Updated comments
 6. **Updated**: `package.json` - Removed Appwrite dependency

@@ -285,7 +285,7 @@ export const getmycreatorbyid = createAsyncThunk(
   "creator/getmycreatorbyid",
   async (data: any) => {
     try {
-      let response = await axios.patch(`${URL}/getcreatorbyportfolioid`, data);
+      let response = await axios.patch(`${URL}/getcreatorbypageid`, data);
       return response.data;
     } catch (err : any) {
       if (!err.response?.data?.message) {

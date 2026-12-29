@@ -72,7 +72,7 @@ export default async function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var r=localStorage.getItem("login");if(r&&r.indexOf("creator_portfolio")>-1){localStorage.setItem("login",r.split("creator_portfolio_id").join("creator_page_id").split("creator_portfolio").join("creator_page"))}}catch(e){}`,
+            __html: `try{var r=localStorage.getItem("login");if(r&&r.indexOf("creator_page")>-1){localStorage.setItem("login",r.split("creator_page_id").join("creator_page_id").split("creator_page").join("creator_page"))}}catch(e){}`,
           }}
         />
         <meta name="mobile-web-app-capable" content="yes" />

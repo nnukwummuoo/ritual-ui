@@ -536,10 +536,10 @@ const HistoryPage = () => {
       }
 
       // Get creator ID from profile data (same as creator page)
-      const portfolioId = creator_page_id || session._id; // use profile creator_page_id or fallback to session ID
+      const pageId = creator_page_id || session._id; // use profile creator_page_id or fallback to session ID
 
       const data = {
-        creator_page_id: portfolioId,
+        creator_page_id: pageId,
         userId: session._id,
         token: session.token,
       };
@@ -605,7 +605,7 @@ const HistoryPage = () => {
 
       {/* Creator stats (VIP-only numbers, locked + upgrade button for everyone else) */}
       {creator_page_id && (
-        <CreatorStatsCard portfolioId={String(creator_page_id)} token={session?.token} />
+        <CreatorStatsCard pageId={String(creator_page_id)} token={session?.token} />
       )}
 
       {/* Gold balance - always total current balance, not month-specific */}

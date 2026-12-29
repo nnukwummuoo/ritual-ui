@@ -19,8 +19,8 @@ import { getAuthHeaders } from "@/utils/authHeaders";
 import { URL as API_BASE } from "@/api/config";
 const PROD_BASE = process.env.NEXT_PUBLIC_API || "";
 import { verifyfan, rejectfan, updateApplicationDocument, deleteApplicationDocument, adminFillDocument } from "@/store/creatorSlice";
-import CreateCreatorPortfolio from "@/app/creator/CreateCreatorPage";
-import EditCreatorPortfolioForm from "@/app/creators/editcreatorpage/EditCreatorPage";
+import CreateCreatorPage from "@/app/creator/CreateCreatorPage";
+import EditCreatorPageForm from "@/app/creators/editcreatorpage/EditCreatorPage";
 
 interface User {
   _id: string;
@@ -114,7 +114,7 @@ interface Post {
   };
 }
 
-interface CreatorPortfolio {
+interface CreatorPage {
   hostid?: string;
   name?: string;
   username?: string;
@@ -467,14 +467,14 @@ const UserDetailModal: React.FC<UserDetailModalProps> = ({ user, isOpen, onClose
   const [loadingPosts, setLoadingPosts] = useState(false);
   const [editingPostId, setEditingPostId] = useState<string | null>(null);
   const [editingPostContent, setEditingPostContent] = useState("");
-  const [creatorPortfolio, setCreatorPortfolio] = useState<CreatorPortfolio | null>(null);
-  const [loadingPortfolio, setLoadingPortfolio] = useState(false);
-  const [portfolioMode, setPortfolioMode] = useState<'view' | 'create' | 'edit'>('view');
+  const [creatorPage, setCreatorPage] = useState<CreatorPage | null>(null);
+  const [loadingPage, setLoadingPage] = useState(false);
+  const [pageMode, setPageMode] = useState<'view' | 'create' | 'edit'>('view');
 
   // Reset when switching users, so the previous user's page never shows
   useEffect(() => {
-    setPortfolioMode('view');
-    setCreatorPortfolio(null);
+    setPageMode('view');
+    setCreatorPage(null);
   }, [user?._id, isOpen]);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isImageModalOpen, setIsImageModalOpen] = useState(false);
@@ -811,19 +811,19 @@ const FanDocsViewer = useMemo(() => {
     }
   }, [token]);
 
-  const fetchCreatorPortfolio = useCallback(async (portfolioId: string) => {
-    if (!token || !portfolioId) return;
+  const fetchCreatorPage = useCallback(async (pageId: string) => {
+    if (!token || !pageId) return;
 
-    setLoadingPortfolio(true);
+    setLoadingPage(true);
     try {
-      const response = await fetch(`${URL}/getcreatorbyportfolioid`, {
+      const response = await fetch(`${URL}/getcreatorbypageid`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify({
-          hostid: portfolioId,
+          hostid: pageId,
           userid: user?._id || "",
           token: token
         })
@@ -831,7 +831,7 @@ const FanDocsViewer = useMemo(() => {
 
       if (response.ok) {
         const data = await response.json();
-        setCreatorPortfolio(data.host || null);
+        setCreatorPage(data.host || null);
         // Reset image index
         setCurrentImageIndex(0);
       } else {
@@ -842,7 +842,7 @@ const FanDocsViewer = useMemo(() => {
       console.error('Error fetching creator page:', error);
       toast.error("Failed to fetch creator page");
     } finally {
-      setLoadingPortfolio(false);
+      setLoadingPage(false);
     }
   }, [token, user?._id]);
 
@@ -885,10 +885,10 @@ const FanDocsViewer = useMemo(() => {
         fetchUserPosts(user._id);
       }
       if (activeTab === 'page' && user.creator_page_id) {
-        fetchCreatorPortfolio(user.creator_page_id);
+        fetchCreatorPage(user.creator_page_id);
       }
     }
-  }, [user, activeTab, fetchUserPosts, fetchCreatorPortfolio, fetchUserRequests]);
+  }, [user, activeTab, fetchUserPosts, fetchCreatorPage, fetchUserRequests]);
 
   const handleDeletePost = async (postId: string) => {
     if (!window.confirm("Are you sure you want to delete this post? This action cannot be undone.")) {
@@ -977,7 +977,7 @@ const FanDocsViewer = useMemo(() => {
   };
 
 
-  const handleDeletePortfolio = async () => {
+  const handleDeletePage = async () => {
     if (!user?.creator_page_id) return;
 
     if (!window.confirm("Are you sure you want to delete this creator page? This action cannot be undone and will refund all pending requests.")) {
@@ -994,8 +994,8 @@ const FanDocsViewer = useMemo(() => {
         body: JSON.stringify({
           hostid: user.creator_page_id,
           token: token,
-          photolink: creatorPortfolio?.photolink || [],
-          photocount: creatorPortfolio?.photolink?.length || 0,
+          photolink: creatorPage?.photolink || [],
+          photocount: creatorPage?.photolink?.length || 0,
           documentlink: [],
           docCount: 0
         })
@@ -1005,7 +1005,7 @@ const FanDocsViewer = useMemo(() => {
         const data = await response.json();
         toast.success(data.message || "Creator page deleted successfully");
         // Update user state to reflect page deletion
-        setCreatorPortfolio(null);
+        setCreatorPage(null);
         // Update the user in parent component
         await onUpdateUser(user._id, {
           creator_page: false,
@@ -2266,8 +2266,8 @@ const FanDocsViewer = useMemo(() => {
                   <button
                     onClick={() => {
                       setActiveTab('page');
-                      if (user && user.creator_page_id && !creatorPortfolio) {
-                        fetchCreatorPortfolio(user.creator_page_id);
+                      if (user && user.creator_page_id && !creatorPage) {
+                        fetchCreatorPage(user.creator_page_id);
                       }
                     }}
                     className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${activeTab === 'page'
@@ -2283,45 +2283,45 @@ const FanDocsViewer = useMemo(() => {
               {/* Content */}
               {activeTab === 'page' ? (
                 <div className="max-h-[600px] overflow-y-auto">
-                  {portfolioMode === 'create' ? (
-                    <CreateCreatorPortfolio
+                  {pageMode === 'create' ? (
+                    <CreateCreatorPage
                       adminMode
                       targetUserId={user._id}
                       targetUserName={`${user.firstname || ""} ${user.lastname || ""}`.trim()}
                       adminToken={token || ""}
-                      onSuccess={async (newPortfolioId) => {
-                        setPortfolioMode('view');
+                      onSuccess={async (newPageId) => {
+                        setPageMode('view');
                         await onUpdateUser(user._id, {
                           creator_page: true,
-                          creator_page_id: newPortfolioId,
+                          creator_page_id: newPageId,
                         });
                       }}
-                      onCancel={() => setPortfolioMode('view')}
+                      onCancel={() => setPageMode('view')}
                     />
-                  ) : portfolioMode === 'edit' && creatorPortfolio ? (
-                    <EditCreatorPortfolioForm
-                      key={creatorPortfolio.hostid}
+                  ) : pageMode === 'edit' && creatorPage ? (
+                    <EditCreatorPageForm
+                      key={creatorPage.hostid}
                       adminMode
                       targetUserId={user._id}
                       adminToken={token || ""}
-                      initialCreator={creatorPortfolio}
-                      portfolioId={creatorPortfolio.hostid}
+                      initialCreator={creatorPage}
+                      pageId={creatorPage.hostid}
                       onSuccess={() => {
-                        setPortfolioMode('view');
-                        if (user.creator_page_id) fetchCreatorPortfolio(user.creator_page_id);
+                        setPageMode('view');
+                        if (user.creator_page_id) fetchCreatorPage(user.creator_page_id);
                       }}
-                      onCancel={() => setPortfolioMode('view')}
+                      onCancel={() => setPageMode('view')}
                     />
-                  ) : loadingPortfolio ? (
+                  ) : loadingPage ? (
                     <div className="flex justify-center items-center py-8">
                       <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-yellow-500"></div>
                       <span className="ml-2 text-white">Loading page...</span>
                     </div>
-                  ) : !creatorPortfolio ? (
+                  ) : !creatorPage ? (
                     <div className="text-center py-8">
                       <p className="text-gray-400 mb-4">No page found</p>
                       <button
-                        onClick={() => setPortfolioMode('create')}
+                        onClick={() => setPageMode('create')}
                         className="bg-yellow-500 text-black px-4 py-2 rounded text-sm font-medium hover:bg-yellow-400"
                       >
                         Create Page
@@ -2333,29 +2333,29 @@ const FanDocsViewer = useMemo(() => {
                       <div className="bg-gray-700 rounded-lg p-4">
                         <div className="flex justify-between items-start mb-4">
                           <div>
-                            <h4 className="text-xl font-bold text-white mb-2">{creatorPortfolio.name}</h4>
-                            <p className="text-gray-300 text-sm">{creatorPortfolio.username || user.username || "N/A"}</p>
+                            <h4 className="text-xl font-bold text-white mb-2">{creatorPage.name}</h4>
+                            <p className="text-gray-300 text-sm">{creatorPage.username || user.username || "N/A"}</p>
                             <div className="flex gap-2 mt-2">
-                              <span className={`px-2 py-1 rounded text-xs ${creatorPortfolio.verify ? 'bg-green-500' : 'bg-yellow-500'}`}>
-                                {creatorPortfolio.verify ? 'Verified' : 'Not Verified'}
+                              <span className={`px-2 py-1 rounded text-xs ${creatorPage.verify ? 'bg-green-500' : 'bg-yellow-500'}`}>
+                                {creatorPage.verify ? 'Verified' : 'Not Verified'}
                               </span>
-                              <span className={`px-2 py-1 rounded text-xs ${creatorPortfolio.active ? 'bg-green-500' : 'bg-gray-500'}`}>
-                                {creatorPortfolio.active ? 'Online' : 'Offline'}
+                              <span className={`px-2 py-1 rounded text-xs ${creatorPage.active ? 'bg-green-500' : 'bg-gray-500'}`}>
+                                {creatorPage.active ? 'Online' : 'Offline'}
                               </span>
                               <span className="px-2 py-1 rounded text-xs bg-blue-500">
-                                {creatorPortfolio.hosttype || 'Fan meet'}
+                                {creatorPage.hosttype || 'Fan meet'}
                               </span>
                             </div>
                           </div>
                          <div className="flex gap-2">
                             <button
-                              onClick={() => setPortfolioMode('edit')}
+                              onClick={() => setPageMode('edit')}
                               className="bg-yellow-500 text-black px-4 py-2 rounded text-sm font-medium hover:bg-yellow-400"
                             >
                               Edit Page
                             </button>
                             <button
-                              onClick={handleDeletePortfolio}
+                              onClick={handleDeletePage}
                               className="bg-red-500 text-white px-4 py-2 rounded text-sm hover:bg-red-600"
                             >
                               Delete Page
@@ -2369,17 +2369,17 @@ const FanDocsViewer = useMemo(() => {
                         // Handle both new creatorfiles structure and legacy photolink
                         const images = (() => {
                           // Check if page has creatorfiles array (new structure)
-                          if (Array.isArray(creatorPortfolio.creatorfiles) && creatorPortfolio.creatorfiles.length > 0) {
-                            return creatorPortfolio.creatorfiles
+                          if (Array.isArray(creatorPage.creatorfiles) && creatorPage.creatorfiles.length > 0) {
+                            return creatorPage.creatorfiles
                               .map((f) => f?.creatorfilelink)
                               .filter((url): url is string => url !== undefined && typeof url === 'string' && url.trim() !== '');
                           }
                           // Fallback to legacy photolink
-                          if (Array.isArray(creatorPortfolio.photolink)) {
-                            return creatorPortfolio.photolink.filter((url: string) => url && url.trim());
+                          if (Array.isArray(creatorPage.photolink)) {
+                            return creatorPage.photolink.filter((url: string) => url && url.trim());
                           }
-                          if (typeof creatorPortfolio.photolink === 'string') {
-                            return creatorPortfolio.photolink.split(',').filter((url: string) => url.trim());
+                          if (typeof creatorPage.photolink === 'string') {
+                            return creatorPage.photolink.split(',').filter((url: string) => url.trim());
                           }
                           return [];
                         })();
@@ -2455,61 +2455,61 @@ const FanDocsViewer = useMemo(() => {
                           <div className="space-y-2">
                             <div className="flex justify-between">
                               <span className="text-gray-300">Age:</span>
-                              <span className="text-white">{creatorPortfolio.age || "N/A"}</span>
+                              <span className="text-white">{creatorPage.age || "N/A"}</span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-gray-300">Location:</span>
-                              <span className="text-white">{creatorPortfolio.location || "N/A"}</span>
+                              <span className="text-white">{creatorPage.location || "N/A"}</span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-gray-300">Gender:</span>
-                              <span className="text-white capitalize">{creatorPortfolio.gender || "N/A"}</span>
+                              <span className="text-white capitalize">{creatorPage.gender || "N/A"}</span>
                             </div>
                           </div>
                           <div className="space-y-2">
                             <div className="flex justify-between">
                               <span className="text-gray-300">Price:</span>
-                              <span className="text-yellow-400 font-bold">{creatorPortfolio.price || "N/A"}</span>
+                              <span className="text-yellow-400 font-bold">{creatorPage.price || "N/A"}</span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-gray-300">Duration:</span>
-                              <span className="text-white">{creatorPortfolio.duration || "N/A"} min</span>
+                              <span className="text-white">{creatorPage.duration || "N/A"} min</span>
                             </div>
   
                             <div className="flex justify-between">
                               <span className="text-gray-300">Views:</span>
-                              <span className="text-white">{creatorPortfolio.views || 0}</span>
+                              <span className="text-white">{creatorPage.views || 0}</span>
                             </div>
                             <div className="flex justify-between">
                               <span className="text-gray-300">Host Type:</span>
-                              <span className="text-white">{creatorPortfolio.hosttype || "N/A"}</span>
+                              <span className="text-white">{creatorPage.hosttype || "N/A"}</span>
                             </div>
                           </div>
                         </div>
 
                         {/* Availability */}
-                        {(creatorPortfolio.timeava || creatorPortfolio.daysava) && (
+                        {(creatorPage.timeava || creatorPage.daysava) && (
                           <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {creatorPortfolio.timeava && (
+                            {creatorPage.timeava && (
                               <div>
                                 <h5 className="text-gray-300 mb-2">Time Available:</h5>
-                                <p className="text-white">{creatorPortfolio.timeava}</p>
+                                <p className="text-white">{creatorPage.timeava}</p>
                               </div>
                             )}
-                            {creatorPortfolio.daysava && (
+                            {creatorPage.daysava && (
                               <div>
                                 <h5 className="text-gray-300 mb-2">Days Available:</h5>
-                                <p className="text-white">{creatorPortfolio.daysava}</p>
+                                <p className="text-white">{creatorPage.daysava}</p>
                               </div>
                             )}
                           </div>
                         )}
 
                         {/* Description */}
-                        {creatorPortfolio.description && (
+                        {creatorPage.description && (
                           <div className="mt-4">
                             <h5 className="text-gray-300 mb-2">Description:</h5>
-                            <p className="text-white whitespace-pre-wrap">{creatorPortfolio.description}</p>
+                            <p className="text-white whitespace-pre-wrap">{creatorPage.description}</p>
                           </div>
                         )}
                       </div>

@@ -155,7 +155,7 @@ export const Acceptedlist = ({
           //     return;
           //   }
           //   console.log("creator price " + amount);
-          //   let creator_portfolio_id2 = [
+          //   let creator_page_id2 = [
           //     creatoruserid,
           //     userid,
           //     "caller",
@@ -163,7 +163,7 @@ export const Acceptedlist = ({
           //     amount,
           //     balance,
           //   ];
-          //   dispatch(add_call_data(creator_portfolio_id2));
+          //   dispatch(add_call_data(creator_page_id2));
           //   navigate(`/privatecall`);
           // }}
         >
@@ -257,7 +257,7 @@ export const Acceptedlist = ({
             //     return;
             //   }
             //   console.log("creator price " + amount);
-            //   let creator_portfolio_id2 = [
+            //   let creator_page_id2 = [
             //     creatoruserid,
             //     userid,
             //     "caller",
@@ -265,7 +265,7 @@ export const Acceptedlist = ({
             //     amount,
             //     balance,
             //   ];
-            //   dispatch(add_call_data(creator_portfolio_id2));
+            //   dispatch(add_call_data(creator_page_id2));
             //   navigate(`/privatecall`);
             // }}
           >
