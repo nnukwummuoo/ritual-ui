@@ -1,6 +1,6 @@
 "use client"
 import React, { useEffect, useState } from 'react'
-import { FaChevronLeft, FaCoins } from 'react-icons/fa'
+import { FaChevronLeft, FaCoins, FaLock, FaPen } from 'react-icons/fa'
 import { useSelector } from 'react-redux'
 import { RootState } from '@/store/store'
 import { useRouter } from 'next/navigation'
@@ -10,6 +10,7 @@ import { toast } from 'react-toastify'
 
 const DEFAULT_PPV_PRICE = 100;
 const GOLD_TO_USD = 0.04;
+const PRESETS = [50, 100, 200, 500];
 
 export default function PPVSettingsPage() {
     const router = useRouter();
@@ -151,122 +152,181 @@ export default function PPVSettingsPage() {
         }
     }
 
+    const usd = (Number(price) * GOLD_TO_USD).toFixed(2);
+
     return (
-        <div className="min-h-screen bg-black text-white p-6">
-            <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center">
-                    <button onClick={() => router.back()} className="mr-4 p-2 bg-[#111624] rounded-full">
-                        <FaChevronLeft size={16} />
-                    </button>
-                    <h1 className="text-xl font-bold">Pay-Per-View Settings</h1>
-                </div>
-                {!isEditing && (
+        <div className="relative min-h-screen overflow-hidden bg-[#05070f] text-white">
+            {/* soft glows */}
+            <div className="pointer-events-none absolute -top-28 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#6c63ff]/25 blur-[110px]" />
+            <div className="pointer-events-none absolute bottom-10 -right-24 h-64 w-64 rounded-full bg-[#9b59f5]/15 blur-[110px]" />
+
+            <div className="relative z-10 mx-auto flex min-h-screen max-w-md flex-col px-5 pb-32 pt-5">
+                {/* header */}
+                <div className="flex items-center gap-3">
                     <button
-                        onClick={() => setIsEditing(true)}
-                        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-bold transition-all text-sm"
+                        onClick={() => router.back()}
+                        aria-label="Back"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] backdrop-blur transition hover:bg-white/10"
                     >
-                        Edit Settings
+                        <FaChevronLeft size={14} />
                     </button>
+                    <div>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a89cff]">Pay-Per-View</p>
+                        <h1 className="text-xl font-extrabold leading-tight">Settings</h1>
+                    </div>
+                </div>
+
+                {/* hero summary */}
+                <div className="relative mt-6 overflow-hidden rounded-[28px] border border-white/10 bg-gradient-to-br from-[#1a1740] via-[#12122b] to-[#0b0d1a] p-6 shadow-[0_24px_60px_-24px_rgba(108,99,255,0.55)]">
+                    <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#6c63ff]/30 blur-3xl" />
+                    <div className="relative flex items-start justify-between">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#6c63ff] to-[#9b59f5] shadow-lg shadow-[#6c63ff]/40">
+                            <FaLock size={18} />
+                        </div>
+                        <span
+                            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${
+                                enabled
+                                    ? 'border border-emerald-400/30 bg-emerald-400/10 text-emerald-300'
+                                    : 'border border-white/10 bg-white/5 text-slate-400'
+                            }`}
+                        >
+                            <span className={`h-1.5 w-1.5 rounded-full ${enabled ? 'bg-emerald-400' : 'bg-slate-500'}`} />
+                            {enabled ? 'Active' : 'Off'}
+                        </span>
+                    </div>
+
+                    <p className="relative mt-6 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+                        Price per message
+                    </p>
+                    {loading && !price ? (
+                        <div className="mt-2 h-12 w-40 animate-pulse rounded-xl bg-white/10" />
+                    ) : price ? (
+                        <>
+                            <div className="relative mt-1 flex items-baseline gap-2">
+                                <span className="text-5xl font-black tracking-tight text-yellow-300">{price}</span>
+                                <span className="text-lg font-bold text-yellow-300/70">Gold</span>
+                            </div>
+                            <p className="relative mt-1 text-sm text-slate-400">≈ ${usd} USD · 1 Gold = $0.04</p>
+                        </>
+                    ) : (
+                        <p className="relative mt-2 text-lg text-slate-500">No price set</p>
+                    )}
+                </div>
+
+                {/* edit mode controls */}
+                {isEditing && (
+                    <div className="mt-5 space-y-4">
+                        {/* switch */}
+                        <div className="flex items-center justify-between rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
+                            <div>
+                                <h3 className="font-bold">Accept PPV messages</h3>
+                                <p className="mt-0.5 text-sm text-slate-400">
+                                    {enabled ? 'Fans can unlock your PPV messages' : 'PPV is turned off'}
+                                </p>
+                            </div>
+                            <button
+                                type="button"
+                                role="switch"
+                                aria-checked={enabled}
+                                onClick={() => setEnabled((v) => !v)}
+                                className={`relative h-8 w-14 flex-shrink-0 rounded-full transition-colors ${
+                                    enabled ? 'bg-gradient-to-r from-[#6c63ff] to-[#9b59f5]' : 'bg-white/15'
+                                }`}
+                            >
+                                <span
+                                    className={`absolute top-1 h-6 w-6 rounded-full bg-white shadow transition-all ${
+                                        enabled ? 'left-7' : 'left-1'
+                                    }`}
+                                />
+                            </button>
+                        </div>
+
+                        {/* price */}
+                        <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
+                            <div className="mb-3 flex items-center gap-2">
+                                <FaCoins className="text-yellow-400" />
+                                <h3 className="font-bold">Set your price</h3>
+                            </div>
+
+                            <div className="relative">
+                                <input
+                                    type="number"
+                                    inputMode="numeric"
+                                    value={price}
+                                    onChange={(e) => setPrice(e.target.value === "" ? "" : Number(e.target.value))}
+                                    placeholder="0"
+                                    min="1"
+                                    className="w-full rounded-2xl border border-white/10 bg-black/30 py-4 pl-4 pr-20 text-center text-2xl font-black text-yellow-300 outline-none transition placeholder:text-slate-600 focus:border-[#6c63ff]"
+                                />
+                                <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-500">
+                                    Gold
+                                </span>
+                            </div>
+
+                            <div className="mt-3 grid grid-cols-4 gap-2">
+                                {PRESETS.map((p) => (
+                                    <button
+                                        key={p}
+                                        type="button"
+                                        onClick={() => setPrice(p)}
+                                        className={`rounded-xl py-2 text-sm font-bold transition ${
+                                            Number(price) === p
+                                                ? 'bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] text-white'
+                                                : 'border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10'
+                                        }`}
+                                    >
+                                        {p}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <p className="mt-4 text-center text-sm text-slate-400">
+                                {Number(price) > 0 ? (
+                                    <>You earn <span className="font-bold text-yellow-300">${usd}</span> for each unlock</>
+                                ) : (
+                                    "Enter an amount to see the USD value"
+                                )}
+                            </p>
+                        </div>
+                    </div>
+                )}
+
+                {!isEditing && (
+                    <p className="mt-5 px-2 text-center text-sm leading-relaxed text-slate-500">
+                        Fans pay this price in Gold to unlock each PPV message you send.
+                    </p>
                 )}
             </div>
 
-            <div className="space-y-6">
-                {/* Toggle Enable */}
-                <div className="bg-[#080b14] p-6 rounded-xl flex items-center justify-between border border-gray-800">
-                    <div>
-                        <h3 className="font-bold text-lg">PPV Status</h3>
-                        <p className={`text-sm ${enabled ? 'text-green-400' : 'text-gray-400'}`}>
-                            {enabled ? 'Currently Enabled' : 'Currently Disabled'}
-                        </p>
-                    </div>
+            {/* sticky action bar */}
+            <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white/10 bg-[#05070f]/90 px-5 pb-6 pt-4 backdrop-blur-xl">
+                <div className="mx-auto max-w-md">
                     {isEditing ? (
-                        <label className="relative inline-flex items-center cursor-pointer">
-                            <input
-                                type="checkbox"
-                                className="sr-only peer"
-                                checked={enabled}
-                                onChange={(e) => setEnabled(e.target.checked)}
-                            />
-                            <div className="w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                        </label>
-                    ) : (
-                        <div className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${enabled ? 'bg-green-500/20 text-green-500 border border-green-500/30' : 'bg-[#111624] text-gray-400'}`}>
-                            {enabled ? 'Active' : 'Inactive'}
+                        <div className="flex gap-3">
+                            <button
+                                onClick={handleCancel}
+                                className="flex-1 rounded-2xl border border-white/10 bg-white/5 py-4 font-bold text-slate-200 transition hover:bg-white/10"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={handleSave}
+                                disabled={isSaving}
+                                className="flex-[2] rounded-2xl bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] py-4 font-extrabold text-white shadow-[0_14px_34px_-10px_rgba(108,99,255,0.7)] transition active:scale-[0.99] disabled:opacity-50"
+                            >
+                                {isSaving ? "Saving..." : "Save Changes"}
+                            </button>
                         </div>
+                    ) : (
+                        <button
+                            onClick={() => setIsEditing(true)}
+                            className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] py-4 font-extrabold text-white shadow-[0_14px_34px_-10px_rgba(108,99,255,0.7)] transition active:scale-[0.99]"
+                        >
+                            <FaPen size={13} />
+                            Edit Settings
+                        </button>
                     )}
                 </div>
-
-                {/* Set Price */}
-                <div className="bg-[#080b14] p-6 rounded-xl border border-gray-800">
-                    <div className="flex items-center gap-2 mb-4">
-                        <FaCoins className="text-yellow-400" />
-                        <h3 className="font-bold text-lg">Price per Message</h3>
-                    </div>
-
-                    {isEditing ? (
-                        <>
-                            <div className="flex items-center gap-4">
-                                <input
-                                    type="number"
-                                    value={price}
-                                    onChange={(e) => setPrice(e.target.value === "" ? "" : Number(e.target.value))}
-                                    placeholder="Enter price in Gold"
-                                    className="bg-[#111624] text-white p-4 rounded-lg w-full text-center text-xl font-bold border border-gray-700 focus:border-blue-500 outline-none placeholder-gray-600"
-                                    min="1"
-                                />
-                            </div>
-                        <p className="text-gray-400 text-xs mt-3 text-center">
-                                Fans pay this amount (Gold) to unlock each of your PPV messages.
-                            </p>
-                            <p className="text-xs mt-2 text-center text-gray-500">
-                                1 Gold = $0.04
-                                <span className="block mt-0.5">
-                                    {Number(price) > 0 ? (
-                                        <span className="font-semibold text-yellow-400">
-                                            = ${(Number(price) * 0.04).toFixed(2)} USD
-                                        </span>
-                                    ) : (
-                                        "Enter an amount to see the USD value"
-                                    )}
-                                </span>
-                            </p>
-                           
-                        </>
-                    ) : (
-                        <div className="text-center py-2">
-                       {price ? (
-                                <>
-                                   <span className="text-4xl font-black text-yellow-400">{price}</span>
-                                    <span className="ml-2 text-gray-400 font-bold">Gold</span>
-                                    <p className="mt-1 text-sm text-gray-500">≈ ${(Number(price) * 0.04).toFixed(2)} USD</p>
-                                    <p className="text-gray-500 text-xs mt-2">
-                                        1 Gold = $0.04 · ≈ ${(Number(price) * GOLD_TO_USD).toFixed(2)} per message
-                                    </p>
-                                </>
-                            ) : (
-                                <span className="text-gray-500 text-lg">No price set</span>
-                            )}
-                        </div>
-                    )}
-                </div>
-
-                {isEditing && (
-                    <div className="flex gap-3 mt-8">
-                        <button
-                            onClick={handleCancel}
-                            className="flex-1 bg-[#111624] hover:bg-gray-700 text-white font-bold py-4 rounded-xl transition-all"
-                        >
-                            Cancel
-                        </button>
-                        <button
-                            onClick={handleSave}
-                            disabled={isSaving}
-                            className="flex-[2] bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl transition-all disabled:opacity-50"
-                        >
-                            {isSaving ? "Saving..." : "Save Changes"}
-                        </button>
-                    </div>
-                )}
             </div>
         </div>
     )
