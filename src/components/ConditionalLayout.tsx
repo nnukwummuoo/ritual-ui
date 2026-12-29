@@ -63,7 +63,7 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
     'T_&_C', 'about', 'auth', 'banned', 'be-a-creator', 'blog', 'buy-gold', 'change-log',
     'collections', 'createcreator', 'creator', 'creators', 'discover', 'explorer', 'fans',
     'feed', 'feedback', 'following', 'gold', 'goldstat', 'guidelines', 'learn-more', 'login',
-    'message', 'mmeko', 'notifications', 'offline', 'page', 'page', 'post', 'quickchat',
+    'message', 'mmeko', 'notifications', 'offline', 'page', 'portfolio', 'post', 'quickchat',
     'privacy-policy', 'refer-and-earn', 'ritual', 'search', 'settings', 'support', 'test-middleware', 'upload',
     'upload-ritual', 'verify-creators', 'vip', 'whats-new',
   ]);

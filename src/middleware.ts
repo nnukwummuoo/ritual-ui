@@ -59,7 +59,7 @@ const RESERVED_ROOTS = new Set([
   'T_&_C', 'about', 'api', 'auth', 'banned', 'be-a-creator', 'blog', 'buy-gold', 'change-log',
   'collections', 'createcreator', 'creator', 'creators', 'discover', 'explorer', 'fans', 'feed',
   'feedback', 'following', 'gold', 'goldstat', 'guidelines', 'learn-more', 'login', 'message',
-  'mmeko', 'notifications', 'offline', 'page', 'page', 'post', 'privacy-policy', 'quickchat',
+  'mmeko', 'notifications', 'offline', 'page', 'portfolio', 'post', 'privacy-policy', 'quickchat',
   'refer-and-earn', 'ritual', 'search', 'settings', 'support', 'test-middleware', 'upload',
   'upload-ritual', 'verify-creators', 'vip', 'whats-new', 'robots.txt', 'sitemap.xml', 'llms.txt',
 ]);
@@ -104,7 +104,7 @@ export async function middleware(request: NextRequest) {
   PUBLIC_PROFILE_ROUTE.test(pathname) ||
   isProfilePath(pathname) ||
   pathname.startsWith('/page/') ||
-  pathname.startsWith('/page/') ||
+  pathname.startsWith('/portfolio/') ||
   pathname.startsWith('/post/') ||
   pathname.startsWith('/blog/') ||
   pathname.startsWith('/ritual/'); 
