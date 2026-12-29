@@ -42,6 +42,9 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
   // Check if it's the message list route
   const isMessageRoute = pathname === '/message';
 
+  // PPV pages hide the mobile bottom nav (desktop layout is unchanged)
+  const isPpvRoute = pathname.startsWith('/settings/ppv');
+
  // Check if it's the notifications route
   const isNotificationsRoute = pathname.startsWith('/notifications');
 
@@ -287,9 +290,9 @@ if (!isAuthenticated && isHomeRoute) {
               </div>
             )}
           </div>
-          {isAuthenticated && !isMessageRoute && <div className="h-24 md:h-0"></div>}
+          {isAuthenticated && !isMessageRoute && !isPpvRoute && <div className="h-24 md:h-0"></div>}
         </div>
-       {isAuthenticated && <BottomNavBar />}
+       {isAuthenticated && !isPpvRoute && <BottomNavBar />}
       </div>
     </main>
   );
