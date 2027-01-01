@@ -165,6 +165,21 @@ const [urlCopied, setUrlCopied] = useState(false);
   const [success, setsuccess] = useState(false);
   const [requested, setrequested] = useState(false);
   const [showRequestDetails, setShowRequestDetails] = useState(false);
+  const [gatePopup, setGatePopup] = useState<null | "gold" | "verify">(null);
+
+  const goToFanVerification = () => {
+    setGatePopup(null);
+    try {
+      const raw = localStorage.getItem("login");
+      if (raw) {
+        const data = JSON.parse(raw);
+        const username = String(data?.username || "").replace(/^@/, "");
+        window.location.href = `/@${username}/fan-verification`;
+        return;
+      }
+    } catch {}
+    window.location.href = "/fan-verification";
+  };
   const [review_click, setreview_click] = useState(false);
   const [viewerLocked, setViewerLocked] = useState(true); // true = not VIP (reviews locked)
   const [dcb, set_dcb] = useState(false);
@@ -487,13 +502,9 @@ const [urlCopied, setUrlCopied] = useState(false);
     const currentUserId = getCurrentUserId();
     const userBalance = parseFloat(profile.balance) || 0;
     const requiredAmount = parseFloat(creator.price) || 0;
-   if (userBalance < requiredAmount) {
-      toast.error(
-        creator.hosttype?.toLowerCase() === "fan call"
-          ? `Insufficient gold! You need at least ${requiredAmount} gold (1 minute) to request a call but only have ${userBalance} gold.`
-          : `Insufficient gold! You need ${requiredAmount} gold but only have ${userBalance} gold.`
-      );
-      setTimeout(() => navigate("/buy-gold"), 2000);
+  if (userBalance < requiredAmount) {
+      setShowRequestDetails(false);
+      setGatePopup("gold");
       return;
     }
     try {
@@ -579,10 +590,10 @@ const [urlCopied, setUrlCopied] = useState(false);
           }
         }
         .mcp-root{--mcp-bg:#080b14;--mcp-bg2:#0b0f1c;--mcp-bg3:#0e1220;--mcp-card:#111624;--mcp-card2:#161b2e;--mcp-border:rgba(255,255,255,0.07);--mcp-border2:rgba(255,255,255,0.04);--mcp-accent:#6c63ff;--mcp-teal:#2dd4bf;--mcp-rose:#f472b6;--mcp-success:#22c55e;--mcp-gold:#f59e0b;--mcp-text:#f1f5f9;--mcp-text2:#94a3b8;--mcp-text3:#475569;background:var(--mcp-bg);color:var(--mcp-text);font-family:'Plus Jakarta Sans',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;max-width:520px;margin:0 auto;}
-        .mcp-nav{position:sticky;top:0;z-index:50;overflow:visible;background:rgba(8,11,20,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--mcp-border);padding:0 16px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+        .mcp-nav{width:100%;box-sizing:border-box;position:sticky;top:0;z-index:50;overflow:visible;background:rgba(8,11,20,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--mcp-border);padding:0 16px;height:54px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .mcp-nav-logo{display:flex;align-items:center;gap:6px;text-decoration:none;flex-shrink:0;}
 .mcp-nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto;}
-@media(max-width:768px){.mcp-nav-actions{transform:translateX(20px);}}
+
         
         .mcp-nav-logo-icon{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#6c63ff,#9b59f5);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:white;}
         .mcp-nav-logo-name{font-size:15px;font-weight:700;color:var(--mcp-text);}
@@ -590,6 +601,17 @@ const [urlCopied, setUrlCopied] = useState(false);
         .mcp-nav-back:hover{color:var(--mcp-text);}
 
         .mcp-nav-share{background:rgba(255,255,255,.06);border:1px solid var(--mcp-border);color:var(--mcp-text2);font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;font-family:inherit;transition:all .2s;}
+        .mcp-menu-dots{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--mcp-border);cursor:pointer;padding:0;transition:background .2s;}
+.mcp-menu-dots:hover{background:rgba(255,255,255,.12);}
+.mcp-menu-pop{position:fixed;right:14px;top:62px;width:262px;z-index:99999;padding:8px;border-radius:18px;background:linear-gradient(180deg,#171b30,#0e1120);border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 60px -12px rgba(0,0,0,.75);transform-origin:top right;animation:mcpMenuIn .16s ease-out;}
+.mcp-menu-pop::before{content:"";position:absolute;top:-6px;right:14px;width:12px;height:12px;background:#171b30;border-left:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.1);transform:rotate(45deg);}
+@keyframes mcpMenuIn{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+.mcp-menu-item{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:12px;background:none;border:none;cursor:pointer;text-align:left;font-family:inherit;transition:background .15s;}
+.mcp-menu-item:hover{background:rgba(255,255,255,.06);}
+.mcp-menu-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.mcp-menu-title{font-size:14px;font-weight:700;color:var(--mcp-text);line-height:1.2;}
+.mcp-menu-sub{font-size:11.5px;color:var(--mcp-text2);margin-top:2px;line-height:1.3;}
+.mcp-menu-sep{height:1px;background:rgba(255,255,255,.08);margin:6px 8px;}
         .mcp-nav-share:hover{color:var(--mcp-text);}
         .mcp-carousel-wrap{position:relative;width:100%;height:340px;background:var(--mcp-bg3);overflow:hidden;}
        .mcp-carousel-track{display:flex;width:100%;height:100%;transition:transform .4s cubic-bezier(.25,.8,.25,1);}
@@ -704,28 +726,54 @@ const [urlCopied, setUrlCopied] = useState(false);
   <button className="mcp-nav-share" onClick={handleShare}>Share</button>
 )}
 {checkuser() && (
-      <div style={{ position: "relative" }}>
+     <div style={{ position: "relative" }}>
         <button
+          className="mcp-menu-dots"
+          aria-label="Page options"
           onClick={(e) => { e.stopPropagation(); setcloseOption(prev => !prev); }}
-          style={{ padding: "8px", background: "var(--mcp-card2)", borderRadius: "50%", border: "none", cursor: "pointer" }}
         >
           <MoreVertical className="w-5 h-5" color="#c2d0e1" />
         </button>
         {closeOption && (
           <>
-            <div style={{ position: "fixed", inset: 0, zIndex: 9998 }} onClick={() => setcloseOption(false)} />
-            <div style={{ position: "fixed", right: 16, top: 60, background: "var(--mcp-card2)", borderRadius: 8, boxShadow: "0 8px 24px rgba(0,0,0,.4)", border: "1px solid rgba(255,255,255,0.15)", zIndex: 99999, minWidth: 140 }}>
-             <button onClick={() => { if (Creator[0]) sessionStorage.setItem("mmeko_edit_page_id", Creator[0]); navigate("/creators/editcreatorpage"); setcloseOption(false); }} style={{ width: "100%", padding: "12px 16px", textAlign: "left", color: "var(--mcp-text)", background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
-                <Pencil className="w-4 h-4" /> Edit
+            <div style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(0,0,0,.35)" }} onClick={() => setcloseOption(false)} />
+            <div className="mcp-menu-pop" onClick={(e) => e.stopPropagation()}>
+              <button
+                className="mcp-menu-item"
+                onClick={() => {
+                  if (Creator[0]) sessionStorage.setItem("mmeko_edit_page_id", Creator[0]);
+                  navigate("/creators/editcreatorpage");
+                  setcloseOption(false);
+                }}
+              >
+                <span className="mcp-menu-ico" style={{ background: "rgba(108,99,255,.15)", color: "#a89cff" }}>
+                  <Pencil className="w-4 h-4" />
+                </span>
+                <span>
+                  <div className="mcp-menu-title">Edit page</div>
+                  <div className="mcp-menu-sub">Update photos, rates and availability</div>
+                </span>
               </button>
-              <button onClick={() => { confirmDelete(); setcloseOption(false); }} style={{ width: "100%", padding: "12px 16px", textAlign: "left", color: "var(--mcp-rose)", background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
-                <Trash2 className="w-4 h-4" /> Delete
+
+              <div className="mcp-menu-sep" />
+
+              <button
+                className="mcp-menu-item"
+                onClick={() => { confirmDelete(); setcloseOption(false); }}
+              >
+                <span className="mcp-menu-ico" style={{ background: "rgba(244,63,94,.14)", color: "var(--mcp-rose)" }}>
+                  <Trash2 className="w-4 h-4" />
+                </span>
+                <span>
+                  <div className="mcp-menu-title" style={{ color: "var(--mcp-rose)" }}>Delete page</div>
+                  <div className="mcp-menu-sub">Remove your page permanently</div>
+                </span>
               </button>
             </div>
           </>
         )}
       </div>
-    )}
+        )}
   </div>
 </nav>
         {/* ── CAROUSEL ── */}
@@ -911,17 +959,10 @@ const [urlCopied, setUrlCopied] = useState(false);
     onClick={() => {
       if (!Cantchat()) { toast.info("This action is meant for fans", { autoClose: 2000 }); return; }
      if (!userid) { toast.info("login to access this operation", { autoClose: 2000 }); return; }
-      const have = parseFloat(profile.balance) || 0;
+     const have = parseFloat(profile.balance) || 0;
       const need = parseFloat(creator.price) || 0;
-      if (have < need) {
-        toast.error(
-          creator.hosttype?.toLowerCase() === "fan call"
-            ? `Insufficient gold! You need at least ${need} gold (1 minute) to request a call but only have ${have} gold.`
-            : `Insufficient gold! You need ${need} gold but only have ${have} gold.`
-        );
-        setTimeout(() => navigate("/buy-gold"), 1500);
-        return;
-      }
+      if (have < need) { setGatePopup("gold"); return; }
+      if (!isFanVerified) { setGatePopup("verify"); return; }
       setShowRequestDetails(true);
     }}
   >
@@ -1266,6 +1307,96 @@ const [urlCopied, setUrlCopied] = useState(false);
           <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black bg-opacity-50 w-full h-full" onClick={() => setrequested(false)}>
             <div className="w-full h-full flex items-center justify-center p-4" onClick={(e) => e.stopPropagation()}>
               <Requestsuccess setrequested={setrequested} />
+            </div>
+          </div>
+        )}
+
+        {gatePopup && (
+          <div
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+            onClick={() => setGatePopup(null)}
+          >
+            <div
+              className="relative w-full max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-[#161a2e] to-[#0b0d1a] p-6 text-center shadow-[0_30px_80px_-20px_rgba(108,99,255,0.6)]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="pointer-events-none absolute -top-16 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-[#6c63ff]/30 blur-3xl" />
+
+              {gatePopup === "gold" ? (() => {
+                const have = parseFloat(profile.balance) || 0;
+                const need = parseFloat(creator.price) || 0;
+                const short = Math.max(need - have, 0);
+                const isCall = creator.hosttype?.toLowerCase() === "fan call";
+                return (
+                  <div className="relative">
+                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-400/10 ring-1 ring-yellow-400/30">
+                      <Image src={goldIcon} alt="Gold" width={34} height={34} />
+                    </div>
+                    <h3 className="text-xl font-extrabold text-white">Not enough Gold</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                      {isCall
+                        ? "A Fan Call needs at least 1 minute of Gold up front."
+                        : "Top up your Gold to send this request."}
+                    </p>
+
+                    <div className="mt-5 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04] text-sm">
+                      <div className="flex items-center justify-between px-4 py-3">
+                        <span className="text-slate-400">Your balance</span>
+                        <span className="font-bold text-white">{have.toLocaleString()} Gold</span>
+                      </div>
+                      <div className="flex items-center justify-between px-4 py-3">
+                        <span className="text-slate-400">{isCall ? "Minimum needed" : "Price"}</span>
+                        <span className="font-bold text-white">{need.toLocaleString()} Gold</span>
+                      </div>
+                      <div className="flex items-center justify-between px-4 py-3">
+                        <span className="text-slate-400">You need</span>
+                        <span className="font-extrabold text-yellow-300">{short.toLocaleString()} more</span>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 flex flex-col gap-3">
+                      <button
+                        onClick={() => { setGatePopup(null); navigate("/buy-gold"); }}
+                        className="w-full rounded-2xl py-3.5 text-sm font-extrabold text-white shadow-[0_14px_34px_-10px_rgba(108,99,255,0.7)]"
+                        style={{ background: "linear-gradient(135deg,#6c63ff,#9b59f5)" }}
+                      >
+                        Buy Gold
+                      </button>
+                      <button
+                        onClick={() => setGatePopup(null)}
+                        className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 text-sm font-bold text-slate-300"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                );
+              })() : (
+                <div className="relative">
+                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#6c63ff]/15 text-3xl ring-1 ring-[#6c63ff]/30">
+                    🛡️
+                  </div>
+                  <h3 className="text-xl font-extrabold text-white">Verify your account first</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    Most creators only accept requests from verified fans. Complete your ID and selfie check once, and it works for every creator on Mmeko.
+                  </p>
+                  <div className="mt-6 flex flex-col gap-3">
+                    <button
+                      onClick={goToFanVerification}
+                      className="w-full rounded-2xl py-3.5 text-sm font-extrabold text-white shadow-[0_14px_34px_-10px_rgba(108,99,255,0.7)]"
+                      style={{ background: "linear-gradient(135deg,#6c63ff,#9b59f5)" }}
+                    >
+                      Verify My Account
+                    </button>
+                    <button
+                      onClick={() => setGatePopup(null)}
+                      className="w-full rounded-2xl border border-white/10 bg-white/5 py-3.5 text-sm font-bold text-slate-300"
+                    >
+                      Not now
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}

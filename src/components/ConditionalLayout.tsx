@@ -25,6 +25,14 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
   const [lastScrollY, setLastScrollY] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [showPromo, setShowPromo] = useState(false);
+  const [isDesktopScreen, setIsDesktopScreen] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktopScreen(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   // Check if it's a QuickChat [userid] route
@@ -208,7 +216,8 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
 
  // If it's a QuickChat [userid] route, admin route, ritual route, or a page with
   // its own top nav (creator pages), render without main layout
-  if (isQuickChatRoute || isAdminRoute || isRitualRoute || hasOwnTopbar) {
+  const isDesktopMessage = isDesktopScreen && pathname.startsWith('/message');
+  if (isQuickChatRoute || isAdminRoute || isRitualRoute || isDesktopMessage || hasOwnTopbar) {
     return <>{children}</>;
   }
 

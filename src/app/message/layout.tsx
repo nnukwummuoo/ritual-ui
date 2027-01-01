@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import MessageLayoutClient from "./MessageLayoutClient";
+import DesktopShell from "./DesktopShell";
 
 export const metadata: Metadata = {
   title: "Messages - Mmeko",
@@ -13,9 +14,11 @@ export default function MessageLayout({
 }>) {
   return (
     <MessageLayoutClient>
-      <div className="h-screen w-full overflow-hidden">
-        {children}
-      </div>
+<DesktopShell>
+        <div className="h-screen w-full overflow-hidden">
+          {children}
+        </div>
+      </DesktopShell>
     </MessageLayoutClient>
   );
 }

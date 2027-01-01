@@ -513,7 +513,11 @@ export const MessageList = () => {
                 <div
                   key={index}
                   onClick={() => handleMessageClick(message.fromid, message.toid)}
-                  className="flex items-center gap-3 p-3 hover:bg-[#111624]/50 rounded-lg cursor-pointer transition-colors"
+                  className={`flex items-center gap-3 p-3 rounded-lg cursor-pointer transition-colors ${
+                    typeof window !== "undefined" && window.location.pathname === `/message/${otherUserId}`
+                      ? "bg-[#6c63ff]/15 ring-1 ring-[#6c63ff]/30"
+                      : "hover:bg-[#111624]/50"
+                  }`}
                 >
                   {/* Avatar */}
                   <div className="relative">

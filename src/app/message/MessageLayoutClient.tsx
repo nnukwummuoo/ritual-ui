@@ -13,7 +13,8 @@ export default function MessageLayoutClient({
     // Check if it's a chat route (/message/[id]) vs message list (/message)
     const isChatRoute = pathname?.includes('/message/') && pathname.split('/').length > 2;
 
-    if (isChatRoute) {
+    const isDesktopView = window.matchMedia("(min-width: 768px)").matches;
+    if (isChatRoute || isDesktopView) {
       // Chat route: Lock scroll
       document.body.classList.add("message-route");
       document.body.classList.add("message-chat-route");
