@@ -22,7 +22,7 @@ export default function RitualEmptyState() {
 
   return (
     <div style={{
-      background: '#07080f', color: '#f0f0f8', minHeight: '100vh',
+      background: '#07080f', color: '#f0f0f8', minHeight: '100%', overflowX: 'hidden',
       fontFamily: "'Plus Jakarta Sans', sans-serif",
     }}>
 
@@ -31,11 +31,12 @@ export default function RitualEmptyState() {
        position: 'sticky', top: 0, zIndex: 40,
         background: 'rgba(7,8,15,.92)', backdropFilter: 'blur(24px)',
         borderBottom: '1px solid rgba(255,255,255,.06)',
-        padding: '0 24px', height: 54,
+       padding: '0 16px', height: 54,
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+        width: '100%', boxSizing: 'border-box', overflow: 'hidden',
         maxWidth: 520, margin: '0 auto',
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+       <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
           <button
             onClick={() => router.back()}
             style={{
@@ -51,7 +52,7 @@ export default function RitualEmptyState() {
             <span style={{ fontSize: 15, fontWeight: 700, color: '#f0f0f8', fontFamily: 'Syne, sans-serif' }}>mmeko</span>
           </div>
         </div>
-        <div style={{ fontSize: 13, fontWeight: 700, display: 'flex', alignItems: 'center', gap: 7, fontFamily: 'Syne, sans-serif', letterSpacing: '.04em', color: '#f0f0f8' }}>
+        <div style={{ fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap', flexShrink: 0, display: 'flex', alignItems: 'center', gap: 7, fontFamily: 'Syne, sans-serif', letterSpacing: '.04em', color: '#f0f0f8' }}>
           <svg width="14" height="14" viewBox="0 0 512 512" fill="none">
             <rect x="60" y="310" width="392" height="60" rx="30" fill="#a89cff" opacity=".7"/>
             <rect x="60" y="390" width="392" height="60" rx="30" fill="#a89cff"/>

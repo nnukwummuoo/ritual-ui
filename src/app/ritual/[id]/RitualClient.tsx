@@ -743,7 +743,7 @@ setStories(all);
     <div className="h-screen bg-black text-white overflow-hidden relative">
 
      {/* FIXED HEADER */}
-      <div className="fixed left-0 right-0 top-0 z-50 bg-gradient-to-b from-black/85 via-black/40 to-transparent">
+      <div className="fixed md:absolute left-0 right-0 top-0 z-30 bg-gradient-to-b from-black/85 via-black/40 to-transparent">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 pb-6 pt-4">
           <button
             onClick={() => router.push('/ritual?view=grid')}
