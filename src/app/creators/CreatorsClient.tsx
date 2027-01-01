@@ -699,7 +699,7 @@ export default function CreatorPage({ fallback }: { fallback?: React.ReactNode }
       {/* Filter button */}
       <button
         onClick={() => setShowFilterModal(true)}
-        className="fixed bottom-28 right-4 z-50 flex items-center gap-2 rounded-full border border-white/15 bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] px-5 py-3.5 text-sm font-bold text-white shadow-[0_14px_34px_-10px_rgba(108,99,255,0.8)] transition-all duration-200 hover:scale-105 hover:brightness-110 active:scale-95 md:right-8"
+        className="fixed bottom-28 right-4 z-50 flex items-center gap-2 rounded-full border border-white/15 bg-gradient-to-r from-[#6c63ff] to-[#9b59f5] px-5 py-3.5 text-sm font-bold text-white shadow-[0_14px_34px_-10px_rgba(108,99,255,0.8)] transition-all duration-200 hover:scale-105 hover:brightness-110 active:scale-95 md:sticky md:bottom-auto md:right-auto md:top-4 md:z-30 md:-mb-12 md:ml-auto md:w-fit"
         aria-label="Open filter"
       >
         <svg className="h-[18px] w-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24">

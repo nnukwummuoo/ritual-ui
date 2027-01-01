@@ -196,7 +196,7 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
   */
 
  // Profile pages keep their own top nav but still get the bottom nav on mobile
-  if (isProfileSlugRoute && isAuthenticated) {
+  if (isProfileSlugRoute && isAuthenticated && !isDesktopScreen) {
     return (
       <>
         {children}
@@ -217,7 +217,10 @@ export default function ConditionalLayout({ children, isAuthenticated }: Conditi
  // If it's a QuickChat [userid] route, admin route, ritual route, or a page with
   // its own top nav (creator pages), render without main layout
   const isDesktopMessage = isDesktopScreen && pathname.startsWith('/message');
-  if (isQuickChatRoute || isAdminRoute || isRitualRoute || isDesktopMessage || hasOwnTopbar) {
+  // On desktop, logged-in users get the normal layout (sidebar, nav card, side cards)
+  // around ritual, profile and creator-page screens too.
+  const wrapOnDesktop = isDesktopScreen && isAuthenticated;
+  if (isQuickChatRoute || isAdminRoute || isDesktopMessage || ((isRitualRoute || hasOwnTopbar) && !wrapOnDesktop)) {
     return <>{children}</>;
   }
 
@@ -286,7 +289,7 @@ if (!isAuthenticated && isHomeRoute) {
               {children}
             </div>
             {/* Show CreatorCards only on home route when authenticated */}
-            {isHomeRoute && isAuthenticated && (
+            {isAuthenticated && !isMessageRoute && (
               <div className="w-full h-full hidden md:block">
                 <div className="sticky top-28 self-start -mr-16 space-y-4">
                   <div className="w-[25rem] mx-auto max-[600px]:w-[90%] rounded-2xl px-4 pt-4 pb-2 bg-[#080b14]">
