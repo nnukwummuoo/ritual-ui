@@ -32,7 +32,7 @@ export default function DesktopShell({ children }: { children: React.ReactNode }
   return (
     <div className="flex h-screen w-full overflow-hidden bg-[#05070f] text-white">
       {/* icon rail */}
-      <nav className="hidden w-[68px] flex-shrink-0 flex-col items-center gap-2 border-r border-white/[0.06] bg-[#05070f] py-5 lg:flex">
+      <nav className="relative z-0 hidden w-[68px] flex-shrink-0 flex-col items-center gap-2 border-r border-white/[0.06] bg-[#05070f] py-5 lg:flex">
         <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#6c63ff] to-[#9b59f5] text-sm font-extrabold">
           M
         </div>
@@ -71,7 +71,7 @@ export default function DesktopShell({ children }: { children: React.ReactNode }
       </aside>
 
       {/* chat */}
-      <section className="relative h-full min-w-0 flex-1 bg-[#080b14]" style={{ transform: "translateZ(0)" }}>
+      <section className="relative z-10 h-full min-w-0 flex-1 bg-[#080b14]" style={{ transform: "translateZ(0)" }}>
         {isList ? (
           <div className="relative flex h-full flex-col items-center justify-center overflow-hidden px-8 text-center">
             <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-[#6c63ff]/15 blur-[100px]" />

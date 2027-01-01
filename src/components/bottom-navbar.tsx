@@ -58,33 +58,21 @@ const reduxName = useSelector(
   }, [reduxAvatar, reduxName]);
 
   return (
-  <button
-    onClick={toggleMenu}
-    className="flex-1 flex flex-col items-center gap-1 relative px-3 py-1 rounded-xl border-none bg-transparent cursor-pointer hover:bg-white/[0.04] transition-all duration-200"
-  >
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-      <circle
-        cx="12"
-        cy="8"
-        r="4"
-        stroke="#64748b"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M4 20c0-4 3.582-7 8-7s8 3 8 7"
-        stroke="#64748b"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-    <span className="text-[9.5px] font-semibold text-[#64748b] whitespace-nowrap">
-      Profile
-    </span>
-  </button>
-);
+    <button
+      onClick={toggleMenu}
+      className="bnav-item flex-1 min-w-0 flex flex-col items-center gap-1 relative px-1 py-2 rounded-2xl border-none bg-transparent cursor-pointer hover:bg-white/[0.05] transition-all duration-200"
+    >
+      <div className="relative bnav-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="8" r="4" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
+      <span className="bnav-label font-semibold text-[#64748b] whitespace-nowrap leading-none">
+        Profile
+      </span>
+    </button>
+  );
 }
 
 // ── Inner nav (uses context so must be inside MenuProvider) ──────────────────
@@ -312,17 +300,36 @@ function BottomNavBarInner() {
      { name: "Profile", route: "", isProfile: true},
   ];
 
-  return (
+return (
     <div className="h-fit mr-6 mt-4 max-[600px]:m-0 fixed right-0 md:-mr-16 md:left-[81.25%] min-[1200px]:left-[70%] max-[768px]:bottom-1 max-[768px]:w-full max-[768px]:right-0 max-[768px]:left-0 z-50">
-<div className="w-[25rem] max-w-full mx-auto max-[600px]:w-[96%] max-[380px]:w-full max-[380px]:rounded-none rounded-2xl px-2 max-[600px]:px-1 pt-3 pb-5 bottom-4"style={{
-          background: "rgba(8,11,20,0.97)",
-          borderTop: "1px solid rgba(255,255,255,0.07)",
+      <div
+        className="bnav-card w-[25rem] max-w-full mx-auto max-[600px]:w-[96%] max-[380px]:w-full max-[380px]:rounded-none rounded-[22px] px-1.5 pt-2 pb-2"
+        style={{
+          background: "linear-gradient(180deg, rgba(18,22,40,0.96), rgba(8,11,20,0.98))",
+          border: "1px solid rgba(255,255,255,0.08)",
+          boxShadow: "0 18px 40px -16px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.05)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
         }}
       >
-        <div className="flex items-center">
-<style>{`@media(min-width:1024px){.bnav-icon svg{width:30px!important;height:30px!important;}}`}</style>
+        <style>{`
+          .bnav-card{container-type:inline-size;}
+          .bnav-icon svg{width:22px!important;height:22px!important;}
+          .bnav-label{font-size:10px;}
+          .bnav-center{width:42px;height:42px;}
+          @container (min-width:380px){
+            .bnav-icon svg{width:26px!important;height:26px!important;}
+            .bnav-label{font-size:11px;}
+            .bnav-center{width:48px;height:48px;}
+          }
+          @container (max-width:320px){
+            .bnav-icon svg{width:19px!important;height:19px!important;}
+            .bnav-label{font-size:9px;}
+            .bnav-center{width:38px;height:38px;}
+          }
+        `}</style>
+
+        <div className="flex items-center gap-0.5">
           {navItems.map((item) => {
             const active = isActive(item.route);
 
@@ -331,21 +338,22 @@ function BottomNavBarInner() {
                 <Link
                   key={item.name}
                   href={item.route}
-                  className="flex-1 flex flex-col items-center gap-1 relative px-3 py-1"
+                  className="bnav-item flex-1 min-w-0 flex flex-col items-center gap-1 relative px-1 pb-2 pt-1"
                 >
-                  {/* Elevated gradient circle */}
                   <div
-                     className="flex items-center justify-center rounded-[14px] -mt-[22px] bnav-icon"
+                    className="bnav-center bnav-icon flex items-center justify-center rounded-[16px] -mt-[26px] transition-transform duration-200 hover:scale-105 active:scale-95"
                     style={{
-                      width: 44,
-                      height: 44,
-                      background: "linear-gradient(135deg, #6c63ff, #9b59f5)",
-                      boxShadow: "0 4px 16px rgba(108,99,255,0.4)",
+                      background: `linear-gradient(135deg, ${accentColor}, color-mix(in srgb, ${accentColor} 65%, #9b59f5))`,
+                      boxShadow: `0 8px 22px -6px color-mix(in srgb, ${accentColor} 70%, transparent), inset 0 1px 0 rgba(255,255,255,0.25)`,
+                      border: "3px solid #080b14",
                     }}
                   >
                     {item.icon && item.icon(active)}
                   </div>
-                  <span className="text-[9.5px] font-semibold text-[#94a3b8] whitespace-nowrap">
+                  <span
+                    className="bnav-label font-semibold whitespace-nowrap leading-none"
+                    style={{ color: active ? accentColor : "#94a3b8" }}
+                  >
                     {item.name}
                   </span>
                 </Link>
@@ -353,30 +361,31 @@ function BottomNavBarInner() {
             }
 
             if (item.isProfile) {
-  return <ProfileMenuBtn key="profile" />;
-}
+              return <ProfileMenuBtn key="profile" />;
+            }
 
             return (
               <Link
                 key={item.name}
                 href={item.route}
-                className="flex-1 flex flex-col items-center gap-1 relative px-3 py-1 rounded-xl hover:bg-white/[0.04] transition-all duration-200"
+                className="bnav-item flex-1 min-w-0 flex flex-col items-center gap-1 relative px-1 py-2 rounded-2xl transition-all duration-200 hover:bg-white/[0.05]"
+                style={{
+                  background: active
+                    ? `color-mix(in srgb, ${accentColor} 14%, transparent)`
+                    : undefined,
+                }}
               >
-                {/* Icon + badge wrapper */}
                 <div className="relative bnav-icon">
-  {item.icon && item.icon(active)}
-
-                  {/* Badge */}
+                  {item.icon && item.icon(active)}
                   {item.badge && item.badge > 0 ? (
                     <div
-                      className="absolute -top-[3px] -right-[3px] min-w-[16px] h-[16px] rounded-lg flex items-center justify-center px-1"
+                      className="absolute -top-[5px] -right-[7px] min-w-[16px] h-[16px] rounded-lg flex items-center justify-center px-1"
                       style={{
-                        background:
-                          "linear-gradient(135deg, #6c63ff, #9b59f5)",
+                        background: "linear-gradient(135deg, #6c63ff, #9b59f5)",
                         fontSize: 9,
                         fontWeight: 700,
                         color: "white",
-                        border: "2px solid #080b14",
+                        border: "2px solid #0b0f1c",
                         boxShadow: "0 2px 8px rgba(108,99,255,0.4)",
                       }}
                     >
@@ -384,29 +393,15 @@ function BottomNavBarInner() {
                     </div>
                   ) : null}
                 </div>
-
-                {/* Label */}
                 <span
-                  className="text-[9.5px] font-semibold whitespace-nowrap transition-colors duration-200"
+                  className="bnav-label font-semibold whitespace-nowrap leading-none transition-colors duration-200"
                   style={{ color: active ? accentColor : inactiveColor }}
                 >
                   {item.name}
                 </span>
-
-                {/* Active dot */}
-                <div
-                  className="absolute bottom-[-6px] left-1/2 -translate-x-1/2 w-1 h-1 rounded-full transition-opacity duration-200"
-                  style={{
-                    background: accentColor,
-                    opacity: active ? 1 : 0,
-                  }}
-                />
               </Link>
             );
           })}
-
-          {/* Profile button — opens side menu */}
-    
         </div>
       </div>
 
@@ -417,7 +412,6 @@ function BottomNavBarInner() {
     </div>
   );
 }
-
 // ── Default export — wraps everything in MenuProvider ────────────────────────
 export default function BottomNavBar() {
   return (
