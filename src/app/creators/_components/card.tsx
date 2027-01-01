@@ -180,7 +180,7 @@ export const CreatorCard = ({
           src={currentSrc}
           width={400}
           height={300}
-          className="object-cover w-full rounded-xl h-64 sm:h-80 md:h-72 transition-transform duration-300 group-hover:scale-105"
+          className="object-cover w-full rounded-xl h-64 sm:h-80 md:h-96 transition-transform duration-300 group-hover:scale-105"
           onError={handleImageError}
         />
         {/* Bottom gradient scrim for legibility */}
