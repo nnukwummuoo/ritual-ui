@@ -7,7 +7,7 @@ import Image from "next/image";
 import { URL as API_BASE } from "@/api/config";
 import { useRouter } from "next/navigation";
 import { MoreVertical, Pencil, Trash2, X } from "lucide-react";
-import goldIcon from "@/icons/goldIcon.svg";
+
 import PacmanLoader1 from "react-spinners/ClockLoader";
 import { toast, ToastContainer } from "material-react-toastify";
 import { Requestinfo } from "@/components/requestFrag/Requestinfo";
@@ -1330,7 +1330,11 @@ const [urlCopied, setUrlCopied] = useState(false);
                 return (
                   <div className="relative">
                     <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-400/10 ring-1 ring-yellow-400/30">
-                      <Image src={goldIcon} alt="Gold" width={34} height={34} />
+                      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" fill="#facc15" stroke="#eab308" strokeWidth="1.5" />
+                        <circle cx="12" cy="12" r="6.5" fill="none" stroke="#ca8a04" strokeWidth="1.2" />
+                        <path d="M12 8.2l1.2 2.4 2.6.4-1.9 1.8.5 2.6L12 14.1l-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z" fill="#ca8a04" />
+                      </svg>
                     </div>
                     <h3 className="text-xl font-extrabold text-white">Not enough Gold</h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-400">
