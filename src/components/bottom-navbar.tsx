@@ -313,8 +313,8 @@ function BottomNavBarInner() {
   ];
 
   return (
-    <div className="h-fit mr-6 mt-4 max-[600px]:m-0 fixed right-0 max-[768px]:bottom-1 max-[768px]:w-full max-[768px]:right-0 max-[768px]:left-0 z-50">
-<div className="w-[25rem] mx-auto max-[600px]:w-[96%] max-[380px]:w-full max-[380px]:rounded-none rounded-2xl px-2 max-[600px]:px-1 pt-3 pb-5 bottom-4 lg:w-[28rem]"style={{
+    <div className="h-fit mr-6 mt-4 max-[600px]:m-0 fixed right-0 md:-mr-16 md:left-[81.25%] min-[1200px]:left-[70%] max-[768px]:bottom-1 max-[768px]:w-full max-[768px]:right-0 max-[768px]:left-0 z-50">
+<div className="w-[25rem] max-w-full mx-auto max-[600px]:w-[96%] max-[380px]:w-full max-[380px]:rounded-none rounded-2xl px-2 max-[600px]:px-1 pt-3 pb-5 bottom-4"style={{
           background: "rgba(8,11,20,0.97)",
           borderTop: "1px solid rgba(255,255,255,0.07)",
           backdropFilter: "blur(20px)",
