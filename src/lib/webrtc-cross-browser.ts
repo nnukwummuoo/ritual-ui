@@ -10,6 +10,10 @@
 /**
  * Browser and device capability detection
  */
+
+import { URL as API_URL } from '@/api/config';
+
+
 export interface BrowserCapabilities {
     isIOS: boolean;
     isAndroid: boolean;
@@ -179,6 +183,30 @@ export const getOptimalConstraints = async () => {
     return { constraints: baseConstraints, capabilities, codecs };
 };
 
+const STUN_FALLBACK: RTCIceServer[] = [
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+];
+
+/** Fetch short-lived STUN/TURN servers from our backend (falls back to STUN only) */
+export const fetchIceServers = async (): Promise<RTCIceServer[]> => {
+    try {
+        const d = JSON.parse(localStorage.getItem('login') || '{}');
+        const token = d?.accesstoken || d?.refreshtoken || '';
+        const res = await fetch(`${API_URL}/api/turn-credentials`, {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!res.ok) throw new Error(`status ${res.status}`);
+        const data = await res.json();
+        if (Array.isArray(data.iceServers) && data.iceServers.length) {
+            return [...STUN_FALLBACK, ...data.iceServers];
+        }
+    } catch (e) {
+        console.warn('⚠️ [WebRTC] Could not fetch TURN credentials, using STUN only:', e);
+    }
+    return STUN_FALLBACK;
+};
+
 /**
  * Creates a universal peer connection with optimal configuration
  * Stores preferred codec for later use in SDP manipulation
@@ -200,33 +228,7 @@ export const createUniversalPeerConnection = async (): Promise<RTCPeerConnection
     console.log('🎥 [Codec] Using:', preferredCodec, 'for', capabilities);
 
     const config: RTCConfiguration = {
-        iceServers: [
-            // Multiple STUN servers for redundancy
-            { urls: 'stun:stun.l.google.com:19302' },
-            { urls: 'stun:stun1.l.google.com:19302' },
-            { urls: 'stun:stun2.l.google.com:19302' },
-
-            // TURN with UDP
-            {
-                urls: 'turn:a.relay.metered.ca:80',
-                username: 'e62583087c262cbfba58afdd',
-                credential: 'cM5CIbxsVPPI5UR5'
-            },
-
-            // TURN with TCP (firewall fallback)
-            {
-                urls: 'turn:a.relay.metered.ca:80?transport=tcp',
-                username: 'e62583087c262cbfba58afdd',
-                credential: 'cM5CIbxsVPPI5UR5'
-            },
-
-            // TURN with TLS on 443 (ultimate fallback - looks like HTTPS)
-            {
-                urls: 'turn:a.relay.metered.ca:443?transport=tcp',
-                username: 'e62583087c262cbfba58afdd',
-                credential: 'cM5CIbxsVPPI5UR5'
-            }
-        ],
+        iceServers: await fetchIceServers(),
         iceCandidatePoolSize: 10,
         bundlePolicy: 'max-bundle',
         rtcpMuxPolicy: 'require',

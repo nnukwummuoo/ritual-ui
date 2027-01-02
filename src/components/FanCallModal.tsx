@@ -144,6 +144,7 @@ export default function FanCallModal({
   const [localStream, setLocalStream] = useState<MediaStream | null>(null);
   const [remoteStream, setRemoteStream] = useState<MediaStream | null>(null);
   const [usersCanSeeEachOther, setUsersCanSeeEachOther] = useState(false);
+  const [mediaConnected, setMediaConnected] = useState(false);
   const [showControls, setShowControls] = useState(true);
   const [showInsecureWarning, setShowInsecureWarning] = useState(false);
   const [mediaError, setMediaError] = useState<string | null>(null);
@@ -565,6 +566,7 @@ export default function FanCallModal({
 
       if (pc.connectionState === 'connected') {
         console.log('✅ [WebRTC] Peer connection established successfully!');
+         setMediaConnected(true);
       } else if (pc.connectionState === 'failed') {
         console.error('❌ [WebRTC] Connection failed - attempting recovery');
         // Try ICE restart first
@@ -1016,6 +1018,7 @@ export default function FanCallModal({
   const handleCleanup = useCallback(() => {
     console.log('🧹 [VideoCall] Cleaning up video call');
     setUsersCanSeeEachOther(false);
+     setMediaConnected(false);
     setCallTimeout(false);
     setCallStartTime(null);
     setInsufficientFunds(false);
@@ -1287,12 +1290,22 @@ export default function FanCallModal({
   }, [remoteStream, isSpeakerEnabled]);
 
   // Set usersCanSeeEachOther when both streams are available
-  useEffect(() => {
-    if (localStream && remoteStream && !usersCanSeeEachOther) {
-      console.log('✅ [VideoCall] Both streams available - users can see each other');
+ useEffect(() => {
+    if (localStream && remoteStream && mediaConnected && !usersCanSeeEachOther) {
+      console.log('✅ [VideoCall] Media connected - users can see each other');
       setUsersCanSeeEachOther(true);
     }
-  }, [localStream, remoteStream, usersCanSeeEachOther]);
+  }, [localStream, remoteStream, mediaConnected, usersCanSeeEachOther]);
+
+  // If media never connects, end the call before anyone is billed
+  useEffect(() => {
+    if (!isOpen || callStatus !== 'connected' || usersCanSeeEachOther) return;
+    const t = setTimeout(() => {
+      console.error('❌ [VideoCall] Could not establish media in time - ending call without charge');
+      handleEndCall();
+    }, 20000);
+    return () => clearTimeout(t);
+  }, [isOpen, callStatus, usersCanSeeEachOther]);
 
   // Socket event listeners - FIXED with proper offer/answer/ICE handling
   useEffect(() => {
