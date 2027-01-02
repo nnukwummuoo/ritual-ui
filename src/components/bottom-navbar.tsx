@@ -301,7 +301,7 @@ function BottomNavBarInner() {
   ];
 
 return (
-    <div className="h-fit mr-6 mt-4 max-[600px]:m-0 fixed right-0 md:-mr-16 md:left-[81.25%] min-[1200px]:left-[70%] max-[768px]:bottom-1 max-[768px]:w-full max-[768px]:right-0 max-[768px]:left-0 z-50">
+    <div className="h-fit mr-6 mt-4 max-[600px]:m-0 fixed right-0 md:mr-5 md:left-[81.25%] min-[1200px]:left-[70%] max-[768px]:bottom-1 max-[768px]:w-full max-[768px]:right-0 max-[768px]:left-0 z-50">
       <div
         className="bnav-card w-[25rem] max-w-full mx-auto max-[600px]:w-[96%] max-[380px]:w-full max-[380px]:rounded-none rounded-[22px] px-1.5 pt-2 pb-2"
         style={{
