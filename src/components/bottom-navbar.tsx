@@ -87,9 +87,12 @@ function BottomNavBarInner() {
         setRailBox(null);
         return;
       }
-      const r = el.getBoundingClientRect();
-      const right = Math.min(r.right, window.innerWidth - 20); // stay clear of the scrollbar
-      setRailBox({ left: Math.round(r.left), width: Math.max(240, Math.round(right - r.left)) });
+     // the first card group inside the column (25rem box with px-4 padding)
+      const box = (el.firstElementChild as HTMLElement | null) ?? el;
+      const r = box.getBoundingClientRect();
+      const left = r.left + 16; // same inset as the "Creators for you" heading
+      const right = Math.min(r.right - 16, window.innerWidth - 20); // stay clear of the scrollbar
+      setRailBox({ left: Math.round(left), width: Math.max(240, Math.round(right - left)) });
     };
     measure();
     const t = setTimeout(measure, 300);
@@ -341,7 +344,11 @@ return (
         <style>{`
           .bnav-card{container-type:inline-size;}
           .bnav-short{display:none;}
-         @container (max-width:340px){
+        @media (min-width:768px) and (max-width:1023px){
+            .bnav-full{display:none;}
+            .bnav-short{display:inline;}
+          }
+          @container (max-width:340px){
             .bnav-full{display:none;}
             .bnav-short{display:inline;}
           }
