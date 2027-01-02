@@ -291,7 +291,7 @@ if (!isAuthenticated && isHomeRoute) {
             {/* Show CreatorCards only on home route when authenticated */}
             {isAuthenticated && !isMessageRoute && (
              <div className="w-full h-full hidden md:block pt-28">
-                <div className="sticky top-28 self-start -mr-16 space-y-4">
+                <div id="desktop-rail" className="sticky top-28 self-start -mr-16 space-y-4">
                   <div className="w-[25rem] mx-auto max-[600px]:w-[90%] rounded-2xl px-4 pt-4 pb-2 bg-[#080b14]">
                     <CreatorCards />
                   </div>

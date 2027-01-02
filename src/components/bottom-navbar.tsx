@@ -77,6 +77,32 @@ const reduxName = useSelector(
 
 // ── Inner nav (uses context so must be inside MenuProvider) ──────────────────
 function BottomNavBarInner() {
+  // Align the desktop bar with the right-hand column (Creators for you / Rituals)
+  const railPathname = usePathname();
+  const [railBox, setRailBox] = useState<{ left: number; width: number } | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      const el = document.getElementById("desktop-rail");
+      if (!el || window.innerWidth < 768) {
+        setRailBox(null);
+        return;
+      }
+      const r = el.getBoundingClientRect();
+      const right = Math.min(r.right, window.innerWidth - 20); // stay clear of the scrollbar
+      setRailBox({ left: Math.round(r.left), width: Math.max(240, Math.round(right - r.left)) });
+    };
+    measure();
+    const t = setTimeout(measure, 300);
+    window.addEventListener("resize", measure);
+    const el = document.getElementById("desktop-rail");
+    const ro = el && typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    if (el && ro) ro.observe(el);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", measure);
+      ro?.disconnect();
+    };
+  }, [railPathname]);
   const pathname = usePathname();
   const dispatch = useDispatch<AppDispatch>();
   const { toggleMenu } = useMenuContext();
@@ -301,9 +327,9 @@ function BottomNavBarInner() {
   ];
 
 return (
-    <div className="h-fit mr-6 mt-4 max-[600px]:m-0 fixed right-0 md:mr-5 md:left-[81.25%] min-[1200px]:left-[70%] max-[768px]:bottom-1 max-[768px]:w-full max-[768px]:right-0 max-[768px]:left-0 z-50">
+    <div className="h-fit mr-6 mt-4 max-[600px]:m-0 fixed right-0 md:mr-5 md:left-[81.25%] min-[1200px]:left-[70%] max-[768px]:bottom-1 max-[768px]:w-full max-[768px]:right-0 max-[768px]:left-0 z-50" style={railBox ? { left: railBox.left, right: "auto", width: railBox.width, marginRight: 0 } : undefined}>
       <div
-        className="bnav-card w-[25rem] max-w-full mx-auto max-[600px]:w-[96%] max-[380px]:w-full max-[380px]:rounded-none rounded-[22px] px-1.5 pt-2 pb-2"
+        className="bnav-card w-[25rem] md:w-full md:mx-0 max-w-full mx-auto max-[600px]:w-[96%] max-[380px]:w-full max-[380px]:rounded-none rounded-[22px] px-1.5 pt-2 pb-2"
         style={{
           background: "linear-gradient(180deg, rgba(18,22,40,0.96), rgba(8,11,20,0.98))",
           border: "1px solid rgba(255,255,255,0.08)",
