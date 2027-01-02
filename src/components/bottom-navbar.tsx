@@ -438,7 +438,7 @@ return (
                   {item.name === "Messages" ? (
                     <>
                      <span className="bnav-full">Messages</span>
-                      <span className="bnav-short">Chat</span>
+                      <span className="bnav-short">Chats</span>
                     </>
                   ) : (
                     item.name
