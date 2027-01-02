@@ -314,6 +314,11 @@ return (
       >
         <style>{`
           .bnav-card{container-type:inline-size;}
+          .bnav-short{display:none;}
+          @media (min-width:768px) and (max-width:1023px){
+            .bnav-full{display:none;}
+            .bnav-short{display:inline;}
+          }
           .bnav-icon svg{width:22px!important;height:22px!important;}
           .bnav-label{font-size:10px;}
           .bnav-center{width:42px;height:42px;}
@@ -399,8 +404,8 @@ return (
                 >
                   {item.name === "Messages" ? (
                     <>
-                      <span className="md:max-[1023px]:hidden">Messages</span>
-                      <span className="hidden md:max-[1023px]:inline">Chat</span>
+                     <span className="bnav-full">Messages</span>
+                      <span className="bnav-short">Chat</span>
                     </>
                   ) : (
                     item.name

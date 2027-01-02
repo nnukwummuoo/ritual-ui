@@ -67,6 +67,9 @@ function RitualRow({
   commentCounts,
   onMore,
   username,
+  onNavigate,
+  canPrev,
+  canNext,
 }: {
   story: Story;
   isActive: boolean;
@@ -76,6 +79,9 @@ function RitualRow({
   likedStories: Set<string>;
   commentCounts: Map<string, number>;
   onMore: (story: Story) => void;
+  onNavigate?: (dir: 1 | -1) => void;
+  canPrev?: boolean;
+  canNext?: boolean;
   username: string; 
 }) {
   const [panelIndex, setPanelIndex] = useState(0);
@@ -378,7 +384,33 @@ const handleLike = async (e: React.MouseEvent) => {
         ))}
       </div>
 
-     {/* ACTION RAIL — right side */}
+     {/* DESKTOP: previous / next ritual */}
+      {isActive && canPrev && (
+        <button
+          onClick={(e) => { e.stopPropagation(); onNavigate?.(-1); }}
+          aria-label="Previous ritual"
+          title="Previous ritual"
+          className="absolute left-1/2 top-[108px] z-20 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md transition-all hover:bg-white/20 md:flex"
+        >
+          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+          </svg>
+        </button>
+      )}
+      {isActive && canNext && (
+        <button
+          onClick={(e) => { e.stopPropagation(); onNavigate?.(1); }}
+          aria-label="Next ritual"
+          title="Next ritual"
+          className="absolute bottom-6 left-1/2 z-20 hidden h-10 w-10 -translate-x-1/2 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-md transition-all hover:bg-white/20 md:flex"
+        >
+          <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+      )}
+
+      {/* ACTION RAIL — right side */}
       <div className="absolute right-3 md:right-6 bottom-24 md:bottom-10 md:top-[112px] z-20 flex flex-col items-center gap-3.5 md:justify-center md:gap-5 md:overflow-y-auto md:px-3 md:py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {isActive && (
           <motion.div
@@ -655,6 +687,11 @@ setStories(all);
 
   const activeStory = stories[activeIndex] || null;
 
+  const navigateRitual = (dir: 1 | -1) => {
+    const next = Math.max(0, Math.min(activeIndex + dir, stories.length - 1));
+    verticalRef.current?.scrollTo({ top: next * window.innerHeight, behavior: 'smooth' });
+  };
+
   if (loading && fallback) return <>{fallback}</>;
 
   if (loading) {
@@ -788,6 +825,9 @@ setStories(all);
         likedStories={likedStories}
         commentCounts={commentCounts}
         onMore={(s) => setMoreMenuStory(s)}
+        onNavigate={navigateRitual}
+        canPrev={idx > 0}
+        canNext={idx < stories.length - 1}
     />
 ))}
       </div>

@@ -55,6 +55,14 @@ const PostCommentSheet: React.FC<Props> = ({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
   useEffect(() => {
     if (isOpen) {
       const t = setTimeout(() => inputRef.current?.focus(), 300);
@@ -92,14 +100,15 @@ const PostCommentSheet: React.FC<Props> = ({
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200]"
           />
 
-          {/* Sheet (sits above the bottom bar) */}
+         {/* Sheet (bottom on mobile, centered on desktop) */}
+          <div className="pointer-events-none fixed inset-0 z-[201] flex items-end justify-center md:items-center md:p-6">
           <motion.div
             key="post-comments-sheet"
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
+            initial={isDesktop ? { opacity: 0, scale: 0.94, y: 12 } : { y: "100%" }}
+            animate={isDesktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
+            exit={isDesktop ? { opacity: 0, scale: 0.94, y: 12 } : { y: "100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed bottom-0 left-0 right-0 bg-gradient-to-b from-gray-900 to-black rounded-t-3xl z-[201] max-h-[80vh] flex flex-col"
+            className="pointer-events-auto flex max-h-[80vh] w-full flex-col rounded-t-3xl bg-gradient-to-b from-gray-900 to-black md:max-w-[520px] md:rounded-3xl md:border md:border-white/10 md:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-white/10">
@@ -229,8 +238,9 @@ const PostCommentSheet: React.FC<Props> = ({
               {value.length > 400 && (
                 <p className="text-xs text-gray-400 mt-2 text-right">{500 - value.length} characters remaining</p>
               )}
-            </form>
+           </form>
           </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>,
