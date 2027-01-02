@@ -32,6 +32,9 @@ export default function MobileSidebar() {
   const [showUploadModal, setShowUploadModal] = useState(false);
   const isCreatorVerified = useSelector((s: RootState) => s.profile.creator_verified) === true;
 
+  const isActiveRoute = (route: string) =>
+    route !== "#" && (route === "/" ? pathname === "/" : pathname.startsWith(route));
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (isOpen && sidebarRef.current && !sidebarRef.current.contains(event.target as Node)) {
@@ -99,34 +102,38 @@ export default function MobileSidebar() {
         </button>
 
         {/* Nav items */}
-        <ul className="sidebar-nav-list">
-          {sideBarItems.map((item) => (
-            <li key={item.name} className="sidebar-nav-item-wrapper">
-              {item.isFilter ? (
-                <button className="sidebar-nav-item" onClick={handleAllClick}>
-                  <span className="sidebar-nav-icon">{item.icon}</span>
-                  <span className="sidebar-nav-label">{item.name}</span>
-                </button>
-              ) : (item as any).isUpload ? (
-                <button
-                  className="sidebar-nav-item"
-                  onClick={() => { if (isOpen) toggle(); setShowUploadModal(true); }}
-                >
-                  <span className="sidebar-nav-icon">{item.icon}</span>
-                  <span className="sidebar-nav-label">{item.name}</span>
-                </button>
-              ) : (
-                <Link
-                  className="sidebar-nav-item"
-                  href={item.route}
-                  onClick={() => { if (isOpen) toggle(); }}
-                >
-                  <span className="sidebar-nav-icon">{item.icon}</span>
-                  <span className="sidebar-nav-label">{item.name}</span>
-                </Link>
-              )}
-            </li>
-          ))}
+      <ul className="sidebar-nav-list">
+          {sideBarItems.map((item) => {
+            const active = isActiveRoute(item.route);
+            const rowClass = `sidebar-nav-item${active ? " is-active" : ""}`;
+            return (
+              <li key={item.name} className="sidebar-nav-item-wrapper">
+                {item.isFilter ? (
+                  <button className={rowClass} onClick={handleAllClick}>
+                    <span className="sidebar-nav-icon">{item.icon}</span>
+                    <span className="sidebar-nav-label">{item.name}</span>
+                  </button>
+                ) : (item as any).isUpload ? (
+                  <button
+                    className="sidebar-nav-item is-cta"
+                    onClick={() => { if (isOpen) toggle(); setShowUploadModal(true); }}
+                  >
+                    <span className="sidebar-nav-icon">{item.icon}</span>
+                    <span className="sidebar-nav-label">{item.name}</span>
+                  </button>
+                ) : (
+                  <Link
+                    className={rowClass}
+                    href={item.route}
+                    onClick={() => { if (isOpen) toggle(); }}
+                  >
+                    <span className="sidebar-nav-icon">{item.icon}</span>
+                    <span className="sidebar-nav-label">{item.name}</span>
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
 
