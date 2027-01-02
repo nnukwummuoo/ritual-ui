@@ -20,6 +20,7 @@ import { useVideoAutoPlay } from "@/hooks/useVideoAutoPlayNew";
 import ExpandableText from "@/components/ExpandableText";
 import { generateInitials } from "@/utils/generateInitials";
 import VIPBadge from "@/components/VIPBadge";
+import PostCommentSheet from "@/components/home/PostCommentSheet";
 import { useAuthToken } from "@/lib/hooks/useAuthToken";
 import { BadgeCheck } from "lucide-react";
 
@@ -1048,266 +1049,85 @@ return (
                         }}
                       />
 
-                      {uiOpen && (
-                        <div className="mt-2 border-t border-gray-700 pt-2">
-                          {uiLoading ? (
-                            <p className="text-sm text-gray-400">Loading comments…</p>
-                          ) : (
-                            <div className="space-y-2">
-                              {uiComments && uiComments.length > 0 ? (
-                                [...uiComments]
-                                  .sort((a, b) => {
-                                    const aRecord = a as Record<string, unknown>;
-                                    const bRecord = b as Record<string, unknown>;
-
-                                    const aVipEndDate = typeof aRecord?.vipEndDate === 'string' ? aRecord.vipEndDate : null;
-                                    const bVipEndDate = typeof bRecord?.vipEndDate === 'string' ? bRecord.vipEndDate : null;
-                                    const aIsVip = Boolean(aRecord?.isVip) && aVipEndDate && new Date(aVipEndDate) > new Date();
-                                    const bIsVip = Boolean(bRecord?.isVip) && bVipEndDate && new Date(bVipEndDate) > new Date();
-
-                                    if (aIsVip && !bIsVip) return -1;
-                                    if (bIsVip && !aIsVip) return 1;
-
-                                    const aTime = typeof aRecord?.commenttime === 'number' ? aRecord.commenttime :
-                                      typeof aRecord?.date === 'number' ? aRecord.date :
-                                        typeof aRecord?.createdAt === 'number' ? aRecord.createdAt :
-                                          typeof aRecord?.commenttime === 'string' ? new Date(aRecord.commenttime).getTime() :
-                                            typeof aRecord?.date === 'string' ? new Date(aRecord.date).getTime() :
-                                              typeof aRecord?.createdAt === 'string' ? new Date(aRecord.createdAt).getTime() : 0;
-
-                                    const bTime = typeof bRecord?.commenttime === 'number' ? bRecord.commenttime :
-                                      typeof bRecord?.date === 'number' ? bRecord.date :
-                                        typeof bRecord?.createdAt === 'number' ? bRecord.createdAt :
-                                          typeof bRecord?.commenttime === 'string' ? new Date(bRecord.commenttime).getTime() :
-                                            typeof bRecord?.date === 'string' ? new Date(bRecord.date).getTime() :
-                                              typeof bRecord?.createdAt === 'string' ? new Date(bRecord.createdAt).getTime() : 0;
-
-                                    return bTime - aTime;
-                                  })
-                                  .map((c, i) => {
-                                    const cRecord = c as Record<string, unknown>;
-                                    return (
-                                      <div key={i} className="text-sm text-gray-200 flex items-start gap-2 relative">
-                                        <div className="relative flex-shrink-0 w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-xs overflow-hidden">
-                                          {(() => {
-                                            const profileImage = typeof cRecord?.commentuserphoto === 'string' ? cRecord.commentuserphoto :
-                                              typeof cRecord?.photo === 'string' ? cRecord.photo :
-                                                typeof cRecord?.photolink === 'string' ? cRecord.photolink :
-                                                  typeof cRecord?.photoLink === 'string' ? cRecord.photoLink : "";
-
-                                            if (profileImage && profileImage.trim() && profileImage !== 'null' && profileImage !== 'undefined') {
-                                              const imageSource = getImageSource(profileImage, 'profile');
-                                              return (
-                                                <img
-                                                  alt="Profile picture"
-                                                  src={imageSource.src}
-                                                  className="object-cover w-full h-full rounded-full"
-                                                  onError={(e) => {
-                                                    const target = e.currentTarget as HTMLImageElement;
-                                                    target.style.display = 'none';
-                                                    const parent = target.parentElement;
-                                                    if (parent) {
-                                                      const fallbackDiv = document.createElement('div');
-                                                      fallbackDiv.className = 'w-full h-full rounded-full bg-gray-600 flex items-center justify-center text-xs text-white font-medium';
-                                                      let initialsText: string = typeof cRecord?.initials === 'string' ? cRecord.initials : '';
-                                                      if (!initialsText) {
-                                                        const firstName = typeof cRecord?.firstname === 'string' ? cRecord.firstname : '';
-                                                        const lastName = typeof cRecord?.lastname === 'string' ? cRecord.lastname : '';
-                                                        if (firstName || lastName) {
-                                                          const nameParts = [firstName, lastName].filter(Boolean);
-                                                          initialsText = nameParts.map(n => n[0]).join('').toUpperCase().slice(0, 2) || '?';
-                                                        } else {
-                                                          const username = typeof cRecord?.commentusername === 'string' ? cRecord.commentusername :
-                                                            typeof cRecord?.username === 'string' ? cRecord.username : 'U';
-                                                          initialsText = username.charAt(0).toUpperCase();
-                                                        }
-                                                      }
-                                                      fallbackDiv.textContent = initialsText;
-                                                      parent.appendChild(fallbackDiv);
-                                                    }
-                                                  }}
-                                                />
-                                              );
-                                            }
-
-                                            return (
-                                              <div className="w-full h-full rounded-full bg-gray-600 flex items-center justify-center text-xs text-white font-medium">
-                                                {(() => {
-                                                  if (typeof cRecord?.initials === 'string') return cRecord.initials;
-                                                  const firstName = typeof cRecord?.firstname === 'string' ? cRecord.firstname : '';
-                                                  const lastName = typeof cRecord?.lastname === 'string' ? cRecord.lastname : '';
-                                                  if (firstName || lastName) {
-                                                    const nameParts = [firstName, lastName].filter(Boolean);
-                                                    return nameParts.map(n => n[0]).join('').toUpperCase().slice(0, 2) || '?';
-                                                  }
-                                                  const username = typeof cRecord?.commentusername === 'string' ? cRecord.commentusername :
-                                                    typeof cRecord?.username === 'string' ? cRecord.username : 'U';
-                                                  return username.charAt(0).toUpperCase();
-                                                })()}
-                                              </div>
-                                            );
-                                          })()}
-                                        </div>
-
-                                        {(() => {
-                                          const isVip = Boolean(cRecord?.isVip);
-                                          const vipEndDate = typeof cRecord?.vipEndDate === 'string' ? cRecord.vipEndDate : null;
-                                          const isVipActive = isVip && vipEndDate && new Date(vipEndDate) > new Date();
-                                          return isVipActive ? (
-                                            <VIPBadge size="md" className="absolute -top-2 left-4 z-10" isVip={isVip} vipEndDate={vipEndDate} />
-                                          ) : null;
-                                        })()}
-                                        <div className="flex-1">
-                                          <div className="flex items-center justify-between">
-                                            <span className="font-medium text-gray-300 inline-flex items-center gap-1">
-  {(() => {
-    const str = (v: unknown) => (typeof v === 'string' ? v : '');
-    return (
-      str(cRecord?.commentusername) ||
-      str(cRecord?.username) ||
-      str(cRecord?.name) ||
-      str(cRecord?.fullname) ||
-      str(cRecord?.fullName) ||
-      str(cRecord?.author) ||
-      'User'
-    );
-  })()}
-  {Boolean(cRecord?.isVerified || cRecord?.creator_verified) && (
-    <BadgeCheck size={15} fill="#6c63ff" className="text-white shrink-0" />
-  )}
-</span>
-                                            <span className="text-xs text-gray-500">
-                                              {(() => {
-                                                const timestamp = cRecord?.commenttime ||
-                                                  cRecord?.date ||
-                                                  cRecord?.createdAt ||
-                                                  cRecord?.timestamp;
-
-                                                if (!timestamp) {
-                                                  return 'Unknown time';
-                                                }
-
-                                                const formatted = formatRelativeTime(timestamp as string | number | Date);
-
-                                                if (formatted === 'Invalid time' || formatted === 'Unknown time') {
-                                                  return 'recently';
-                                                }
-
-                                                return formatted;
-                                              })()}
-                                            </span>
-                                          </div>
-                                          <div className="text-gray-200 mt-1">
-                                            {typeof cRecord?.content === 'string' ? cRecord.content :
-                                              typeof cRecord?.comment === 'string' ? cRecord.comment :
-                                                String(cRecord)}
-                                          </div>
-                                        </div>
-                                      </div>
-                                    );
-                                  })
-                              ) : (
-                                <p className="text-sm text-gray-500">No comments yet.</p>
-                              )}
-                              <div className="flex items-center gap-2 pt-1">
-                                <input
-                                  value={uiInput}
-                                  onChange={(e) => {
-                                    const v = e.target.value;
-                                    setUi((prev) => ({
-                                      ...prev,
-                                      [pid]: { ...(prev[pid] || {}), input: v },
-                                    }));
-                                  }}
-                                  placeholder="Write a comment…"
-                                  className="flex-1 bg-[#080b14] border border-gray-700 rounded px-3 py-2 text-sm outline-none focus:border-gray-500"
-                                />
-                                <button
-                                  disabled={!uiInput?.trim() || uiSending}
-                                  onClick={() => {
-                                    const text = (ui[pid]?.input || '').trim();
-                                    if (!text) return;
-                                    setUi((prev) => ({
-                                      ...prev,
-                                      [pid]: {
-                                        ...(prev[pid] || {}),
-                                        input: "",
-                                        sending: true,
-                                        comments: [
-                                          ...((prev[pid]?.comments as unknown[]) || []),
-                                          {
-                                            content: text,
-                                            comment: text,
-                                            username: [firstname, lastname].filter(Boolean).join(' ') || username || 'you',
-                                            commentusername: [firstname, lastname].filter(Boolean).join(' ') || username || 'you',
-                                            commentuserphoto: photolink || '',
-                                            userid: String(loggedInUserId || selfId || ''),
-                                            createdAt: new Date().toISOString(),
-                                            commenttime: Date.now(),
-                                            temp: true,
-                                            initials: generateInitials(firstname, lastname, username),
-                                            firstname: firstname || '',
-                                            lastname: lastname || ''
-                                          },
-                                        ],
-                                        commentCount: ((prev[pid]?.comments as unknown[]) || []).length + 1,
-                                      },
-                                    }));
-                                    const uid = String(loggedInUserId || selfId || "");
-                                    const localPid = p?.postId || p?.postid || p?.id || p?._id;
-                                    if (uid && localPid && token) {
-                                      (dispatch(postcomment({ userid: uid, postid: localPid, content: text, token: token } as { userid: string; postid: string; content: string; token: string })) as unknown as { unwrap: () => Promise<unknown> })
-                                        .unwrap()
-                                        .then(() => {
-                                          dispatch(getpostcomment({ postid: localPid } as { postid: string }))
-                                            .unwrap()
-                                            .then((commentRes: { comment?: unknown[]; comments?: unknown[] }) => {
-                                              const serverComments = (commentRes && (commentRes.comment || commentRes.comments)) || [];
-                                              setUi((prev) => {
-                                                const currentState = prev[pid] || {};
-                                                return {
-                                                  ...prev,
-                                                  [pid]: {
-                                                    ...currentState,
-                                                    sending: false,
-                                                    comments: serverComments,
-                                                    commentCount: serverComments.length,
-                                                    liked: currentState.liked,
-                                                    likeCount: currentState.likeCount,
-                                                    isFollowing: currentState.isFollowing
-                                                  },
-                                                };
-                                              });
-                                            })
-                                            .catch(() => {
-                                              setUi((prev) => ({
-                                                ...prev,
-                                                [pid]: { ...(prev[pid] || {}), sending: false },
-                                              }));
-                                            });
-                                        })
-                                        .catch(() => {
-                                          setUi((prev) => ({
-                                            ...prev,
-                                            [pid]: { ...(prev[pid] || {}), sending: false },
-                                          }));
-                                        });
-                                    } else {
-                                      setUi((prev) => ({
-                                        ...prev,
-                                        [pid]: { ...(prev[pid] || {}), sending: false },
-                                      }));
-                                    }
-                                  }}
-                                  className="px-3 py-2 text-sm bg-gray-700 hover:bg-gray-600 rounded disabled:opacity-50"
-                                >
-                                  Send
-                                </button>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
+                     <PostCommentSheet
+  isOpen={uiOpen}
+  onClose={() =>
+    setUi((prev) => ({ ...prev, [pid]: { ...(prev[pid] || {}), open: false } }))
+  }
+  comments={(uiComments as unknown[]) || []}
+  loading={uiLoading}
+  value={uiInput}
+  onChange={(v) =>
+    setUi((prev) => ({ ...prev, [pid]: { ...(prev[pid] || {}), input: v } }))
+  }
+  sending={uiSending}
+  onSend={() => {
+    const text = (ui[pid]?.input || '').trim();
+    if (!text) return;
+    setUi((prev) => ({
+      ...prev,
+      [pid]: {
+        ...(prev[pid] || {}),
+        input: "",
+        sending: true,
+        comments: [
+          ...((prev[pid]?.comments as unknown[]) || []),
+          {
+            content: text,
+            comment: text,
+            username: [firstname, lastname].filter(Boolean).join(' ') || username || 'you',
+            commentusername: [firstname, lastname].filter(Boolean).join(' ') || username || 'you',
+            commentuserphoto: photolink || '',
+            userid: String(loggedInUserId || selfId || ''),
+            createdAt: new Date().toISOString(),
+            commenttime: Date.now(),
+            temp: true,
+            initials: generateInitials(firstname, lastname, username),
+            firstname: firstname || '',
+            lastname: lastname || ''
+          },
+        ],
+        commentCount: ((prev[pid]?.comments as unknown[]) || []).length + 1,
+      },
+    }));
+    const uid = String(loggedInUserId || selfId || "");
+    const localPid = p?.postId || p?.postid || p?.id || p?._id;
+    if (uid && localPid && token) {
+      (dispatch(postcomment({ userid: uid, postid: localPid, content: text, token: token } as { userid: string; postid: string; content: string; token: string })) as unknown as { unwrap: () => Promise<unknown> })
+        .unwrap()
+        .then(() => {
+          dispatch(getpostcomment({ postid: localPid } as { postid: string }))
+            .unwrap()
+            .then((commentRes: { comment?: unknown[]; comments?: unknown[] }) => {
+              const serverComments = (commentRes && (commentRes.comment || commentRes.comments)) || [];
+              setUi((prev) => {
+                const currentState = prev[pid] || {};
+                return {
+                  ...prev,
+                  [pid]: {
+                    ...currentState,
+                    sending: false,
+                    comments: serverComments,
+                    commentCount: serverComments.length,
+                    liked: currentState.liked,
+                    likeCount: currentState.likeCount,
+                    isFollowing: currentState.isFollowing
+                  },
+                };
+              });
+            })
+            .catch(() => {
+              setUi((prev) => ({ ...prev, [pid]: { ...(prev[pid] || {}), sending: false } }));
+            });
+        })
+        .catch(() => {
+          setUi((prev) => ({ ...prev, [pid]: { ...(prev[pid] || {}), sending: false } }));
+        });
+    } else {
+      setUi((prev) => ({ ...prev, [pid]: { ...(prev[pid] || {}), sending: false } }));
+    }
+  }}
+/>
                     </div>
                   );
                 })}

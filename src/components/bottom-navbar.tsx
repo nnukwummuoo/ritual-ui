@@ -315,7 +315,7 @@ return (
         <style>{`
           .bnav-card{container-type:inline-size;}
           .bnav-short{display:none;}
-          @media (min-width:768px) and (max-width:1023px){
+         @container (max-width:340px){
             .bnav-full{display:none;}
             .bnav-short{display:inline;}
           }

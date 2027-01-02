@@ -66,6 +66,8 @@ import { getpostcomment, postcomment } from "@/store/comment";
 
 import VIPBadge from "@/components/VIPBadge";
 
+import PostCommentSheet from "@/components/home/PostCommentSheet";
+
 import { checkVipCelebration, markVipCelebrationViewed } from "@/api/vipCelebration";
 
 import PostMediaCollage from "@/components/home/PostMediaCollage";
@@ -3340,7 +3342,7 @@ const isFanPending = isViewingOwnProfile
 
     return (
 
-      <div className="fixed inset-0 z-[100] bg-[#080b14]">
+      <div className="fixed inset-0 z-[100] bg-[#080b14] md:m-auto md:h-[88vh] md:w-[720px] md:max-w-[94vw] md:overflow-hidden md:rounded-3xl md:border md:border-white/10 md:shadow-[0_0_0_100vmax_rgba(0,0,0,0.75)]">
 
         {/* Header */}
 
@@ -3440,7 +3442,7 @@ const isFanPending = isViewingOwnProfile
 
         {/* Posts Content */}
 
-        <div ref={scrollContainerRef} className="h-[calc(100vh-80px)] overflow-y-auto">
+        <div ref={scrollContainerRef} className="h-[calc(100vh-80px)] overflow-y-auto md:h-[calc(88vh-80px)]">
 
           <div className="max-w-2xl mx-auto p-4 space-y-6">
 
@@ -4038,375 +4040,82 @@ const isFanPending = isViewingOwnProfile
 
 
 
-                  {/* Comments Section */}
-
-                  {modalUi[postId]?.open && (
-
-                    <div className="mt-2 border-t border-gray-700 pt-2">
-
-                      {modalUi[postId]?.loadingComments ? (
-
-                        <p className="text-sm text-gray-400">Loading comments…</p>
-
-                      ) : (
-
-                        <div className="space-y-2">
-
-                          {uiComments && uiComments.length > 0 ? (
-
-                            uiComments.map((c: any, i: number) => (
-
-                              <div key={i} className="text-sm text-gray-200 flex items-start gap-2 relative">
-
-                                <div className="relative flex-shrink-0 w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center text-xs overflow-hidden">
-
-                                  {(() => {
-
-                                    const profileImage = c?.commentuserphoto || c?.photo || c?.photolink || c?.photoLink || c?.profileImage || c?.avatar || c?.image;
-
-
-
-                                    if (profileImage && profileImage.trim() && profileImage !== 'null' && profileImage !== 'undefined') {
-
-                                      const imageSource = getImageSource(profileImage, 'profile');
-
-                                      return (
-
-                                        <Image
-
-                                          src={imageSource.src}
-
-                                          alt="Profile picture"
-
-                                          width={32}
-
-                                          height={32}
-
-                                          className="object-cover w-full h-full rounded-full"
-
-                                        />
-
-                                      );
-
-                                    }
-
-
-
-                                    return (
-
-                                      <div className="w-full h-full rounded-full bg-gray-600 flex items-center justify-center text-xs text-white font-medium">
-
-                                        {(() => {
-
-                                          if (c?.initials) return c.initials;
-
-                                          const firstName = c?.firstname || '';
-
-                                          const lastName = c?.lastname || '';
-
-                                          if (firstName || lastName) {
-
-                                            const nameParts = [firstName, lastName].filter(Boolean);
-
-                                            return nameParts.map(n => n[0]).join('').toUpperCase().slice(0, 2) || '?';
-
-                                          }
-
-                                          return (c?.commentusername || c?.username || 'U').charAt(0).toUpperCase();
-
-                                        })()}
-
-                                      </div>
-
-                                    );
-
-                                  })()}
-
-                                </div>
-
-
-
-                                {/* VIP Badge for commenter */}
-
-                                {(() => {
-
-                                  const isVipActive = c?.isVip && c?.vipEndDate && new Date(c.vipEndDate) > new Date();
-
-                                  return isVipActive && (
-
-                                    <VIPBadge size="md" className="absolute -top-2 left-4 z-10" isVip={c.isVip} vipEndDate={c.vipEndDate} />
-
-                                  );
-
-                                })()}
-
-
-
-                                <div className="flex-1">
-
-                                  <div className="flex items-center justify-between">
-
-                                    <span className="font-medium text-gray-300 flex items-center gap-1">
-
-                                      {(() => {
-
-                                        const combinedName = [c?.firstname, c?.lastname].filter(Boolean).join(" ");
-
-                                        return combinedName ||
-
-                                          c?.commentusername ||
-
-                                          c?.fullname ||
-
-                                          c?.fullName ||
-
-                                          c?.name ||
-
-                                          c?.username ||
-
-                                          c?.author ||
-
-                                          'User';
-
-                                      })()}
-
-                                      {/* Creator Verified Badge for commenter */}
-
-                                      {(() => {
-
-                                        const isVerified = c?.isVerified || c?.creator_verified || c?.fan_verified;
-
-                                        return isVerified && (
-
-                                          <BadgeCheck size={15} fill="#6c63ff" className="text-white inline ml-1 align-text-bottom" />
-
-                                        );
-
-                                      })()}
-
-                                    </span>
-
-                                    <span className="text-xs text-gray-500">
-
-                                      {formatRelativeTime(c?.commenttime || c?.createdAt || Date.now())}
-
-                                    </span>
-
-                                  </div>
-
-                                  <div className="text-gray-200 mt-1">
-
-                                    {c?.content || c?.comment || String(c)}
-
-                                  </div>
-
-                                </div>
-
-                              </div>
-
-                            ))
-
-                          ) : (
-
-                            <p className="text-sm text-gray-500">No comments yet.</p>
-
-                          )}
-
-                          <div className="flex items-center gap-2 pt-1">
-
-                            <input
-
-                              value={modalUi[postId]?.input || ""}
-
-                              onChange={(e) => {
-
-                                const v = e.target.value;
-
-                                setModalUi(prev => ({
-
-                                  ...prev,
-
-                                  [postId]: { ...(prev[postId] || {}), input: v },
-
-                                }));
-
-                              }}
-
-                              placeholder="Write a comment…"
-
-                              className="flex-1 bg-[#080b14] border border-gray-700 rounded px-3 py-2 text-sm outline-none focus:border-gray-500"
-
-                            />
-
-                            <button
-
-                              disabled={!modalUi[postId]?.input?.trim() || modalUi[postId]?.sending}
-
-                              onClick={() => {
-
-                                const text = (modalUi[postId]?.input || '').trim();
-
-                                if (!text) return;
-
-
-
-                                // Optimistic comment add
-
-                                setModalUi(prev => ({
-
-                                  ...prev,
-
-                                  [postId]: {
-
-                                    ...(prev[postId] || {}),
-
-                                    input: "",
-
-                                    sending: true,
-
-                                    comments: [
-
-                                      ...((prev[postId]?.comments as any[]) || []),
-
-                                      {
-
-                                        content: text,
-
-                                        comment: text,
-
-                                        // Use current logged-in user's info, not profile owner's
-
-                                        username: `${currentUserProfile.firstname} ${currentUserProfile.lastname}`.trim() || currentUserProfile.username || 'you',
-
-                                        commentusername: `${currentUserProfile.firstname} ${currentUserProfile.lastname}`.trim() || currentUserProfile.username || 'you',
-
-                                        firstname: currentUserProfile.firstname || '',
-
-                                        lastname: currentUserProfile.lastname || '',
-
-                                        commentuserphoto: currentUserProfile.photolink || '',
-
-                                        photolink: currentUserProfile.photolink || '',
-
-                                        initials: generateInitials(currentUserProfile.firstname, currentUserProfile.lastname, currentUserProfile.username),
-
-                                        isVip: vipStatus?.isVip || false,
-
-                                        vipEndDate: vipStatus?.vipEndDate || null,
-
-                                        isVerified: !!(currentUserProfile.creator_verified || (currentUserProfile as any).fan_verified),
-
-                                        creator_verified: currentUserProfile.creator_verified || false,
-
-                                        createdAt: new Date().toISOString(),
-
-                                        commenttime: Date.now(),
-
-                                        temp: true,
-
-                                      },
-
-                                    ],
-
-                                    commentCount: ((prev[postId]?.comments as any[]) || []).length + 1,
-
-                                  },
-
-                                }));
-
-
-
-                                const uid = String(loggedInUserId || localUserid || "");
-
-                                if (uid && postId && token) {
-
-                                  dispatch(postcomment({ userid: uid, postid: postId, content: text, token: token } as any)).unwrap()
-
-                                    .then(() => {
-
-                                      dispatch(getpostcomment({ postid: postId } as any)).unwrap()
-
-                                        .then((commentRes: any) => {
-
-                                          const serverComments = (commentRes && (commentRes.comment || commentRes.comments)) || [];
-
-                                          setModalUi(prev => ({
-
-                                            ...prev,
-
-                                            [postId]: {
-
-                                              ...(prev[postId] || {}),
-
-                                              sending: false,
-
-                                              comments: serverComments,
-
-                                              commentCount: serverComments.length,
-
-                                            },
-
-                                          }));
-
-                                        })
-
-                                        .catch(() => {
-
-                                          setModalUi(prev => ({
-
-                                            ...prev,
-
-                                            [postId]: { ...(prev[postId] || {}), sending: false },
-
-                                          }));
-
-                                        });
-
-                                    })
-
-                                    .catch(() => {
-
-                                      setModalUi(prev => ({
-
-                                        ...prev,
-
-                                        [postId]: { ...(prev[postId] || {}), sending: false },
-
-                                      }));
-
-                                    });
-
-                                } else {
-
-                                  setModalUi(prev => ({
-
-                                    ...prev,
-
-                                    [postId]: { ...(prev[postId] || {}), sending: false },
-
-                                  }));
-
-                                }
-
-                              }}
-
-                              className="px-3 py-2 text-sm bg-gray-700 hover:bg-gray-600 rounded disabled:opacity-50"
-
-                            >
-
-                              Send
-
-                            </button>
-
-                          </div>
-
-                        </div>
-
-                      )}
-
-                    </div>
-
-                  )}
+                
+                 {/* Comments Section */}
+<PostCommentSheet
+  isOpen={!!modalUi[postId]?.open}
+  onClose={() =>
+    setModalUi(prev => ({ ...prev, [postId]: { ...(prev[postId] || {}), open: false } }))
+  }
+  comments={(uiComments as any[]) || []}
+  loading={!!modalUi[postId]?.loadingComments}
+  value={modalUi[postId]?.input || ""}
+  onChange={(v) =>
+    setModalUi(prev => ({ ...prev, [postId]: { ...(prev[postId] || {}), input: v } }))
+  }
+  sending={!!modalUi[postId]?.sending}
+  onSend={() => {
+    const text = (modalUi[postId]?.input || '').trim();
+    if (!text) return;
+    setModalUi(prev => ({
+      ...prev,
+      [postId]: {
+        ...(prev[postId] || {}),
+        input: "",
+        sending: true,
+        comments: [
+          ...((prev[postId]?.comments as any[]) || []),
+          {
+            content: text,
+            comment: text,
+            username: `${currentUserProfile.firstname} ${currentUserProfile.lastname}`.trim() || currentUserProfile.username || 'you',
+            commentusername: `${currentUserProfile.firstname} ${currentUserProfile.lastname}`.trim() || currentUserProfile.username || 'you',
+            firstname: currentUserProfile.firstname || '',
+            lastname: currentUserProfile.lastname || '',
+            commentuserphoto: currentUserProfile.photolink || '',
+            photolink: currentUserProfile.photolink || '',
+            initials: generateInitials(currentUserProfile.firstname, currentUserProfile.lastname, currentUserProfile.username),
+            isVip: vipStatus?.isVip || false,
+            vipEndDate: vipStatus?.vipEndDate || null,
+            isVerified: !!(currentUserProfile.creator_verified || (currentUserProfile as any).fan_verified),
+            creator_verified: currentUserProfile.creator_verified || false,
+            createdAt: new Date().toISOString(),
+            commenttime: Date.now(),
+            temp: true,
+          },
+        ],
+        commentCount: ((prev[postId]?.comments as any[]) || []).length + 1,
+      },
+    }));
+    const uid = String(loggedInUserId || localUserid || "");
+    if (uid && postId && token) {
+      dispatch(postcomment({ userid: uid, postid: postId, content: text, token: token } as any)).unwrap()
+        .then(() => {
+          dispatch(getpostcomment({ postid: postId } as any)).unwrap()
+            .then((commentRes: any) => {
+              const serverComments = (commentRes && (commentRes.comment || commentRes.comments)) || [];
+              setModalUi(prev => ({
+                ...prev,
+                [postId]: {
+                  ...(prev[postId] || {}),
+                  sending: false,
+                  comments: serverComments,
+                  commentCount: serverComments.length,
+                },
+              }));
+            })
+            .catch(() => {
+              setModalUi(prev => ({ ...prev, [postId]: { ...(prev[postId] || {}), sending: false } }));
+            });
+        })
+        .catch(() => {
+          setModalUi(prev => ({ ...prev, [postId]: { ...(prev[postId] || {}), sending: false } }));
+        });
+    } else {
+      setModalUi(prev => ({ ...prev, [postId]: { ...(prev[postId] || {}), sending: false } }));
+    }
+  }}
+/>
 
                 </div>
 
@@ -5038,7 +4747,7 @@ const isFanPending = isViewingOwnProfile
     return (
 
       <>
-        <div className="fixed inset-0 z-[100] bg-[#080b14]">
+      <div className="fixed inset-0 z-[100] bg-[#080b14] md:m-auto md:h-[88vh] md:w-[720px] md:max-w-[94vw] md:overflow-hidden md:rounded-3xl md:border md:border-white/10 md:shadow-[0_0_0_100vmax_rgba(0,0,0,0.75)]">
 
           {/* Header */}
 
@@ -5136,9 +4845,9 @@ const isFanPending = isViewingOwnProfile
 
 
 
-          {/* Posts Content */}
+          {/* Posts exclusive Content */}
 
-          <div ref={scrollContainerRef} className="h-[calc(100vh-80px)] overflow-y-auto">
+          <div ref={scrollContainerRef} className="h-[calc(100vh-80px)] overflow-y-auto md:h-[calc(88vh-80px)]">
 
             <div className="max-w-2xl mx-auto p-4 space-y-6">
 
