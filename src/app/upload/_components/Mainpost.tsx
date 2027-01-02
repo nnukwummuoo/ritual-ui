@@ -183,55 +183,119 @@ export const Mainpost = () => {
   };
 
   return (
-    <div className="bg-[#080b14] text-white p-4 rounded-md space-y-4 max-w-4xl mx-auto border border-gray-700">
-      <div className="flex flex-col gap-3">
-        <textarea
-          className="w-full p-2 text-white bg-transparent border border-gray-600 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="What's hot?!"
-          rows={3}
-          value={postcontent}
-          onChange={(e) => setpostcontent(e.target.value)}
-        />
-        <p className="text-xs text-gray-400">
-          Tip: Add hashtags like #fun #lifestyle to help others discover your posts
-        </p>
+    <div className="mx-auto w-full max-w-2xl space-y-5 text-white">
+      {/* Page heading */}
+      <div className="px-1">
+        <h1 className="text-2xl font-extrabold tracking-tight">Create a post</h1>
+        <p className="mt-1 text-sm text-slate-400">Share a moment with your fans — photos, videos or just words.</p>
+      </div>
 
-        {selectedFiles.length > 0 && (
-          <div className="flex gap-2 overflow-x-auto pb-1">
-            {selectedFiles.map((f, i) => (
-              <div key={i} className="relative flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden bg-black border border-gray-700">
-                {f.type === "image" ? (
-                  <img src={f.previewUrl} className="w-full h-full object-cover" alt="" />
-                ) : (
-                  <video src={f.previewUrl} className="w-full h-full object-cover" muted />
-                )}
-                <button
-                  onClick={() => removeFile(i)}
-                  className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/70 flex items-center justify-center text-white text-xs"
-                >
-                  <FaTimes size={10} />
-                </button>
-              </div>
-            ))}
-            {selectedFiles.length < MAX_FILES && (
-              <label className="flex-shrink-0 w-20 h-20 rounded-lg border-2 border-dashed border-gray-600 flex items-center justify-center cursor-pointer hover:bg-[#111624]">
-                <FaPlus className="text-gray-400" />
-                <input
-                  type="file"
-                  accept="image/*,video/*"
-                  multiple
-                  className="hidden"
-                  onChange={(e) => { handleFilesSelected(e.target.files); e.target.value = ""; }}
-                />
-              </label>
-            )}
+      {/* Composer card */}
+      <div
+        className="relative overflow-hidden rounded-3xl border border-white/[0.08] p-5 shadow-[0_30px_70px_-30px_rgba(0,0,0,0.9)]"
+        style={{ background: "linear-gradient(180deg,#0f1324 0%,#0a0d1a 100%)" }}
+      >
+        <div className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-[#6c63ff]/15 blur-[80px]" />
+        <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "linear-gradient(90deg,#6c63ff,#9b59f5,#2dd4bf)" }} />
+
+        <div className="relative flex flex-col gap-4">
+          {/* Author row */}
+          <div className="flex items-center gap-3">
+            <div
+              className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-extrabold"
+              style={{ background: "linear-gradient(135deg,#6c63ff,#9b59f5)" }}
+            >
+              {(firstname || username || "U").toString().slice(0, 1).toUpperCase()}
+            </div>
+            <div className="min-w-0 leading-tight">
+              <p className="truncate text-sm font-bold text-white">
+                {[firstname, lastname].filter(Boolean).join(" ") || username || "You"}
+              </p>
+              <p className="text-xs text-slate-500">Posting to your followers</p>
+            </div>
           </div>
-        )}
 
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex gap-2">
-            <label className="flex items-center gap-2 px-3 py-2 border border-gray-600 border-dashed rounded-lg cursor-pointer hover:bg-[#111624] text-sm">
-              <FaImage className="text-green-400" />
+          {/* Text */}
+          <div>
+            <textarea
+              className="w-full resize-none rounded-2xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-[15px] leading-relaxed text-white placeholder:text-slate-500 transition focus:border-[#6c63ff]/60 focus:bg-white/[0.05] focus:outline-none focus:ring-4 focus:ring-[#6c63ff]/10"
+              placeholder="What's hot?!"
+              rows={4}
+              value={postcontent}
+              onChange={(e) => setpostcontent(e.target.value)}
+            />
+            <div className="mt-2 flex items-center justify-between gap-3 px-1">
+              <p className="text-xs text-slate-500">
+                Tip: add hashtags like <span className="text-[#a89cff]">#fun</span> <span className="text-[#a89cff]">#lifestyle</span> to get discovered
+              </p>
+              <span className="text-xs tabular-nums text-slate-600">{postcontent.length}</span>
+            </div>
+          </div>
+
+          {/* Media */}
+          {selectedFiles.length === 0 ? (
+            <label className="group flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-white/10 bg-white/[0.02] px-4 py-8 text-center transition hover:border-[#6c63ff]/50 hover:bg-[#6c63ff]/[0.05]">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#6c63ff]/15 text-[#a89cff] transition group-hover:scale-105">
+                <FaImage size={20} />
+              </span>
+              <span className="text-sm font-semibold text-slate-200">Add photos or videos</span>
+              <span className="text-xs text-slate-500">Up to {MAX_FILES} files · images 10MB · videos 50MB</span>
+              <input
+                type="file"
+                accept="image/*,video/*"
+                multiple
+                className="hidden"
+                onChange={(e) => { handleFilesSelected(e.target.files); e.target.value = ""; }}
+              />
+            </label>
+          ) : (
+            <div>
+              <div className="mb-2 flex items-center justify-between px-1">
+                <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Media</span>
+                <span className="text-xs tabular-nums text-slate-500">{selectedFiles.length}/{MAX_FILES}</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+                {selectedFiles.map((f, i) => (
+                  <div key={i} className="group relative aspect-square overflow-hidden rounded-2xl border border-white/10 bg-black">
+                    {f.type === "image" ? (
+                      <img src={f.previewUrl} className="h-full w-full object-cover" alt="" />
+                    ) : (
+                      <video src={f.previewUrl} className="h-full w-full object-cover" muted />
+                    )}
+                    {f.type === "video" && (
+                      <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-full bg-black/65 px-2 py-0.5 text-[10px] font-semibold backdrop-blur">
+                        <FaVideo size={9} /> Video
+                      </span>
+                    )}
+                    <button
+                      onClick={() => removeFile(i)}
+                      aria-label="Remove file"
+                      className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur transition hover:bg-red-500"
+                    >
+                      <FaTimes size={10} />
+                    </button>
+                  </div>
+                ))}
+                {selectedFiles.length < MAX_FILES && (
+                  <label className="flex aspect-square cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-white/10 text-slate-400 transition hover:border-[#6c63ff]/50 hover:bg-[#6c63ff]/[0.05] hover:text-[#a89cff]">
+                    <FaPlus />
+                    <input
+                      type="file"
+                      accept="image/*,video/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => { handleFilesSelected(e.target.files); e.target.value = ""; }}
+                    />
+                  </label>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Footer */}
+          <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+            <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/[0.07]">
+              <FaImage className="text-emerald-400" />
               <span>Photo/Video</span>
               <input
                 type="file"
@@ -241,36 +305,35 @@ export const Mainpost = () => {
                 onChange={(e) => { handleFilesSelected(e.target.files); e.target.value = ""; }}
               />
             </label>
-          </div>
 
-          <button
-            disabled={loading || (!postcontent.trim() && selectedFiles.length === 0)}
-            onClick={handlePostClick}
-            className={`relative overflow-hidden px-6 py-2 font-semibold text-white transition rounded-lg flex items-center justify-center gap-2 min-w-[150px] ${
-              uploadProgress ? "bg-orange-900 disabled:opacity-100" : "bg-orange-600 hover:bg-orange-500 disabled:opacity-60"
-            }`}
-          >
-            <span
-              aria-hidden
-              className="absolute inset-y-0 left-0 bg-orange-500 transition-[width] duration-200 ease-out"
-              style={{ width: `${uploadProgress ? uploadPercent : 0}%` }}
-            />
-            <span className="relative z-10 flex items-center gap-2">
-              {loading && (
-                <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-              )}
-              {uploadProgress
-                ? uploadPercent >= 100
-                  ? "Finishing…"
-                  : `Uploading ${uploadPercent}%${uploadProgress.total > 1 ? ` (${uploadProgress.current}/${uploadProgress.total})` : ""}`
-                : loading
-                ? "Posting"
-                : "Post"}
-            </span>
-          </button>
+            <button
+              disabled={loading || (!postcontent.trim() && selectedFiles.length === 0)}
+              onClick={handlePostClick}
+              className="relative flex min-w-[160px] items-center justify-center gap-2 overflow-hidden rounded-xl px-6 py-2.5 text-sm font-bold text-white shadow-[0_10px_30px_-10px_rgba(108,99,255,0.8)] transition enabled:hover:brightness-110 enabled:active:scale-[0.98] disabled:opacity-50"
+              style={{ background: uploadProgress ? "#3b3480" : "linear-gradient(135deg,#6c63ff,#9b59f5)" }}
+            >
+              <span
+                aria-hidden
+                className="absolute inset-y-0 left-0 transition-[width] duration-200 ease-out"
+                style={{ width: `${uploadProgress ? uploadPercent : 0}%`, background: "linear-gradient(135deg,#6c63ff,#9b59f5)" }}
+              />
+              <span className="relative z-10 flex items-center gap-2">
+                {loading && (
+                  <svg className="h-4 w-4 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                )}
+                {uploadProgress
+                  ? uploadPercent >= 100
+                    ? "Finishing…"
+                    : `Uploading ${uploadPercent}%${uploadProgress.total > 1 ? ` (${uploadProgress.current}/${uploadProgress.total})` : ""}`
+                  : loading
+                  ? "Posting"
+                  : "Post"}
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 

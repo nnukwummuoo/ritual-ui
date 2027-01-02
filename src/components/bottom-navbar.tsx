@@ -393,11 +393,18 @@ return (
                     </div>
                   ) : null}
                 </div>
-                <span
+               <span
                   className="bnav-label font-semibold whitespace-nowrap leading-none transition-colors duration-200"
                   style={{ color: active ? accentColor : inactiveColor }}
                 >
-                  {item.name}
+                  {item.name === "Messages" ? (
+                    <>
+                      <span className="md:max-[1023px]:hidden">Messages</span>
+                      <span className="hidden md:max-[1023px]:inline">Chat</span>
+                    </>
+                  ) : (
+                    item.name
+                  )}
                 </span>
               </Link>
             );

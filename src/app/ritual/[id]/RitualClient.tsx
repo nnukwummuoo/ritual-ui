@@ -188,7 +188,7 @@ const [creatorPhoto, setCreatorPhoto] = useState<string | null>(null);
   if (!el) return;
 
   const onScroll = () => {
-    const idx = Math.round(el.scrollLeft / window.innerWidth);
+    const idx = Math.round(el.scrollLeft / (el.clientWidth || window.innerWidth));
     setPanelIndex(idx);
   };
 
@@ -219,7 +219,7 @@ const [creatorPhoto, setCreatorPhoto] = useState<string | null>(null);
   const goToPanel = (index: number) => {
     const c = Math.max(0, Math.min(index, story.panels.length - 1));
     setPanelIndex(c);
-    trackRef.current?.scrollTo({ left: c * window.innerWidth, behavior: 'smooth' });
+    trackRef.current?.scrollTo({ left: c * (trackRef.current?.clientWidth || window.innerWidth), behavior: 'smooth' });
   };
 
   // Horizontal swipe inside this row
@@ -320,7 +320,7 @@ const handleLike = async (e: React.MouseEvent) => {
           <div
             key={panel.panel_number}
             className="h-full flex-shrink-0 snap-start snap-always relative"
-            style={{ width: '100vw' }}
+            style={{ width: '100%', minWidth: '100%' }}
           >
             {/* Background image */}
             {panel.imageUrl ? (
@@ -364,7 +364,7 @@ const handleLike = async (e: React.MouseEvent) => {
             )}
             {index < story.panels.length - 1 && (
               <button onClick={() => goToPanel(index + 1)}
-  className="absolute right-20 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 items-center justify-center hover:bg-white/20 transition-all hidden md:flex">
+  className="absolute right-32 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 items-center justify-center hover:bg-white/20 transition-all hidden md:flex">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
@@ -379,7 +379,7 @@ const handleLike = async (e: React.MouseEvent) => {
       </div>
 
      {/* ACTION RAIL — right side */}
-      <div className="absolute right-3 md:right-6 bottom-24 md:bottom-1/4 z-20 flex flex-col items-center gap-3.5">
+      <div className="absolute right-3 md:right-6 bottom-24 md:bottom-10 md:top-[112px] z-20 flex flex-col items-center gap-3.5 md:justify-center md:gap-5 md:overflow-y-auto md:px-3 md:py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {isActive && (
           <motion.div
             className="flex cursor-pointer flex-col items-center gap-1"

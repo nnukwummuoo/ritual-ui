@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { X } from 'lucide-react';
@@ -34,7 +35,16 @@ interface UploadChoiceModalProps {
  *      />
  */
 export default function UploadChoiceModal({ isOpen, onClose }: UploadChoiceModalProps) {
-  const router = useRouter();
+ const router = useRouter();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
 
   const go = (path: string) => {
     onClose();
@@ -59,18 +69,31 @@ export default function UploadChoiceModal({ isOpen, onClose }: UploadChoiceModal
             }}
           />
 
-          {/* Sheet */}
+          {/* Sheet (bottom on mobile, centered on desktop) */}
+          <div
+            style={{
+              position: 'fixed', inset: 0, zIndex: 10001,
+              display: 'flex',
+              alignItems: isDesktop ? 'center' : 'flex-end',
+              justifyContent: 'center',
+              pointerEvents: 'none',
+              padding: isDesktop ? 24 : 0,
+            }}
+          >
           <motion.div
-            initial={{ y: '100%' }}
-            animate={{ y: 0 }}
-            exit={{ y: '100%' }}
+            initial={isDesktop ? { opacity: 0, scale: 0.94, y: 12 } : { y: '100%' }}
+            animate={isDesktop ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
+            exit={isDesktop ? { opacity: 0, scale: 0.94, y: 12 } : { y: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 260 }}
             style={{
-              position: 'fixed', bottom: 0, left: 0, right: 0,
-              zIndex: 10001,
+              pointerEvents: 'auto',
+              width: '100%',
+              maxWidth: isDesktop ? 460 : undefined,
               background: 'linear-gradient(180deg,#0e1220 0%,#080b14 100%)',
-              borderRadius: '24px 24px 0 0',
-              padding: '0 20px 40px',
+              borderRadius: isDesktop ? 24 : '24px 24px 0 0',
+              border: isDesktop ? '1px solid rgba(255,255,255,.08)' : undefined,
+              boxShadow: isDesktop ? '0 30px 80px -20px rgba(0,0,0,.85)' : undefined,
+              padding: isDesktop ? '0 24px 28px' : '0 20px 40px',
               fontFamily: "'Plus Jakarta Sans', sans-serif",
               overflow: 'hidden',
             }}
@@ -79,14 +102,15 @@ export default function UploadChoiceModal({ isOpen, onClose }: UploadChoiceModal
             <div style={{
               height: 3,
               background: 'linear-gradient(90deg,#6c63ff,#9b59f5,#2dd4bf)',
-              margin: '0 -20px 24px',
+              margin: isDesktop ? '0 -24px 24px' : '0 -20px 24px',
             }} />
 
             {/* Drag handle */}
             <div style={{
               width: 40, height: 4, borderRadius: 2,
-              background: 'rgba(255,255,255,.12)',
+             background: 'rgba(255,255,255,.12)',
               margin: '0 auto 24px',
+              display: isDesktop ? 'none' : 'block',
             }} />
 
             {/* Header */}
@@ -141,8 +165,9 @@ export default function UploadChoiceModal({ isOpen, onClose }: UploadChoiceModal
                 badge="NEW"
               />
 
-            </div>
+           </div>
           </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>

@@ -186,6 +186,14 @@ const [urlCopied, setUrlCopied] = useState(false);
   const [removeCrush, set_removeCrush] = useState(false);
   const [crush_text, set_crush_text] = useState("Add to Crush");
   const [closeOption, setcloseOption] = useState(false);
+
+  // close the 3-dot menu when clicking anywhere outside it
+  useEffect(() => {
+    if (!closeOption) return;
+    const close = () => setcloseOption(false);
+    document.addEventListener("click", close);
+    return () => document.removeEventListener("click", close);
+  }, [closeOption]);
   const [loading, setLoading] = useState(true);
   const [loading1, setLoading1] = useState(true);
   const [color1] = useState("#d49115");
@@ -736,7 +744,6 @@ const [urlCopied, setUrlCopied] = useState(false);
         </button>
         {closeOption && (
           <>
-            <div style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(0,0,0,.35)" }} onClick={() => setcloseOption(false)} />
             <div className="mcp-menu-pop" onClick={(e) => e.stopPropagation()}>
               <button
                 className="mcp-menu-item"

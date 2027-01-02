@@ -66,22 +66,31 @@ function Upload() {
   // };
 
   return (
-    <div style={{ padding: 10, paddingTop: 40 }}>
+    <div className="px-4 pb-10 pt-6 md:pt-10">
       {ready && !login && (
-        <div className="fixed w-full inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white p-5 px-10 rounded-lg shadow-lg text-center flex flex-col items-center gap-4">
-            <p className="text-lg font-semibold text-gray-800">Please login to continue</p>
-            <Link href={"/auth/login"}
-              className="bg-orange-600 text-white px-4 py-2 rounded font-semibold"
+       <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm">
+          <div className="flex w-full max-w-sm flex-col items-center gap-4 rounded-3xl border border-white/10 bg-gradient-to-b from-[#0f1324] to-[#0a0d1a] p-8 text-center shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85)]">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6c63ff]/15 text-2xl">🔐</div>
+            <div>
+              <p className="text-lg font-extrabold text-white">Please log in to continue</p>
+              <p className="mt-1 text-sm text-slate-400">You need an account to share a post.</p>
+            </div>
+            <Link
+              href={"/auth/login"}
+              className="w-full rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:brightness-110"
+              style={{ background: "linear-gradient(135deg,#6c63ff,#9b59f5)" }}
             >
-              OK
+              Log in
             </Link>
           </div>
         </div>
       )}
       {ready && login && <Mainpost />}
       {!ready && (
-        <div className="w-full flex items-center justify-center py-10 text-gray-400">Checking authentication…</div>
+      <div className="flex w-full items-center justify-center gap-3 py-16 text-sm text-slate-400">
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-slate-600 border-t-[#a89cff]" />
+          Checking your account…
+        </div>
       )}
     </div>
   );
